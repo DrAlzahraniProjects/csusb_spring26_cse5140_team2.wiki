@@ -430,24 +430,15 @@ A table listing every team member with the following columns:
 
 ## 9.2 Weekly Responsibilities & Final Evaluation
 
-The Project Manager must maintain all management documentation throughout the semester.
+The Project Manager is responsible for maintaining the items above throughout the semester. Additionally, at the **end of each major phase (NN, EA, FS)** and before the final submission, the PM must submit a brief performance summary to the instructor.
 
-At the end of each major phase (NN, EA, FS) and before final submission, the PM must submit a performance summary categorizing students into:
+This summary must categorize team members into three groups and provide a clear, evidence-based reason for each categorization:
+- **3 Outstanding Students:** Exemplary contributors in skill, effort, and collaboration.
 
-1. **3 Outstanding Students**
-   - Exceptional skill, effort, and collaboration
+- **3 Underperforming Students** Contributors who are behind on tasks, have poor attendance, or low-quality work.
 
-2. **3 Underperforming Students**
-   - Behind on tasks
-   - Poor attendance
-   - Low-quality work
+- **All Remaining Students** Those performing adequately at expected level.
 
-3. **All Remaining Students**
-   - Performing adequately at expected level
-
-Each categorization must include a clear, evidence-based justification.
-
----
 
 ## 9.3 Inter-Team Competition & Incentive
 
