@@ -290,24 +290,23 @@ No preprocessing is required; the data is provided in a clean, analysis-ready st
 - Analysis of feature importance (e.g., SHAP, permutation importance, or weights).
 - Metrics: Regression (RMSE, MAE, R²). Use R² and MAPE for normalized cross-dataset comparison in the final phase.
 - Results must be reproducible from your team’s Jupyter Notebook on NRP.a
+### 6.2 Phase 2: Evolutionary Algorithms (EA)
 
-# 6.2 Phase 2: Evolutionary Algorithms (EA)
+#### Research Questions
 
-### Research Question
+- **RQ3:** Can evolutionary algorithms improve neural network performance through hyperparameter or feature subset optimization?
 
--**RQ3:** Can evolutionary algorithms improve neural network performance through hyperparameter or feature subset optimization?
+#### Hypothesis (H2)
 
-### **Hypothesis (H2)** EA-optimized models will achieve a statistically significant improvement over the default or hand-tuned NN from Phase 1.
+EA-optimized models will achieve a statistically significant improvement over the default or hand-tuned NN from Phase 1.
 
-###  **Completion Criteria**
+#### Completion Criteria
 
--Implementation of an EA (e.g., Genetic Algorithm) applied to optimize your Phase 1 NN (hyperparameters and/or feature selection).
+- Implementation of an EA (e.g., Genetic Algorithm) applied to optimize your Phase 1 NN (hyperparameters and/or feature selection).
+- Visualization of fitness convergence over generations.
+- Quantified performance gain (delta) between the baseline NN and the EA-optimized NN.
+- Execution under a fixed computational budget (defined population size and number of generations).
 
--Visualization of fitness convergence over generations.
-
--Quantified performance gain (delta) between the baseline NN and the EA-optimized NN.
-
-Execution under a fixed computational budget (defined population size and number of generations). A fixed computational budget will be defined by the instructor (e.g., max 50 generations with a population size of 100).
 
 # 6.3 Phase 3: Fuzzy Systems (FS)
 
