@@ -283,7 +283,7 @@ No preprocessing is required; the data is provided in a clean, analysis-ready st
 
 - **Hypothesis (H1):** A properly tuned neural network will outperform a classical baseline model (e.g., linear or logistic regression).
 
-### **Completion Criteria (What You Must Deliver)**
+### **-Completion Criteria (What You Must Deliver)**
 
 - A fully implemented **NN model** (e.g., using PyTorch).
 - An implemented baseline model (e.g., Linear Regression) for comparison.
