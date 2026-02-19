@@ -277,7 +277,7 @@ No preprocessing is required; the data is provided in a clean, analysis-ready st
 # 6.0 Project Phases & Evaluation
 
 ## **6.1 Phase 1: Neural Networks (NN)** 
-- **Research Questions:**
+-**Research Questions:**
   - **RQ1:** How well can a neural network model predict the target variable from this tabular data?
   - **RQ2:** Which features contribute most to the model's predictive performance?
 
@@ -299,11 +299,11 @@ No preprocessing is required; the data is provided in a clean, analysis-ready st
 
 ### **Hypothesis (H2)** EA-optimized models will achieve a statistically significant improvement over the default or hand-tuned NN from Phase 1.
 
-##  **Completion Criteria**
+###  **Completion Criteria**
 
 -Implementation of an EA (e.g., Genetic Algorithm) applied to optimize your Phase 1 NN (hyperparameters and/or feature selection).
 
---Visualization of fitness convergence over generations.
+-Visualization of fitness convergence over generations.
 
 -Quantified performance gain (delta) between the baseline NN and the EA-optimized NN.
 
