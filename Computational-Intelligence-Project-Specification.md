@@ -414,11 +414,11 @@ A table listing every team member with the following columns:
 - Prerequisites Completion Status (e.g., "All AAAI/NRP Workshops Done"
 
 ## 6️⃣ Weekly Student Progress Sheet (Private)
-###A link to a shared tracking sheet (Excel or Google Sheets).
+### A link to a shared tracking sheet (Excel or Google Sheets).
 
-###This document is strictly confidential and shared only between the Project Manager and the Instructor.
+### This document is strictly confidential and shared only between the Project Manager and the Instructor.
 
-###It must be updated after every official team meeting and must contain the following columns for each student:
+### It must be updated after every official team meeting and must contain the following columns for each student:
 
 - **Student Name**
 - **Assigned Title/Sub-Role & Current Week's Task(s)**
