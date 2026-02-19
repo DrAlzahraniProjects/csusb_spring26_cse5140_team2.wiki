@@ -293,36 +293,21 @@ No preprocessing is required; the data is provided in a clean, analysis-ready st
 
 # 6.2 Phase 2: Evolutionary Algorithms (EA)
 
-## Research Question
+### Research Question
 
-3. **RQ3:** Can evolutionary algorithms improve neural network performance through hyperparameter or feature subset optimization?
+-**RQ3:** Can evolutionary algorithms improve neural network performance through hyperparameter or feature subset optimization?
 
----
+### **Hypothesis (H2)** EA-optimized models will achieve a statistically significant improvement over the default or hand-tuned NN from Phase 1.
 
-## Hypothesis (H2)
+##  **Completion Criteria**
 
-EA-optimized models will achieve a statistically significant improvement over the default or hand-tuned NN from Phase 1.
+-Implementation of an EA (e.g., Genetic Algorithm) applied to optimize your Phase 1 NN (hyperparameters and/or feature selection).
 
----
+--Visualization of fitness convergence over generations.
 
-## Completion Criteria
+-Quantified performance gain (delta) between the baseline NN and the EA-optimized NN.
 
-1. Implementation of an **Evolutionary Algorithm** (e.g., Genetic Algorithm) applied to optimize:
-   - NN hyperparameters
-   - Feature selection (optional)
-
-2. Visualization of fitness convergence over generations.
-
-3. Quantified performance gain (Δ) between:
-   - Baseline NN
-   - EA-optimized NN
-
-4. Execution under a fixed computational budget:
-   - Defined population size
-   - Defined number of generations
-   - Instructor-defined cap (e.g., max 50 generations, population size 100)
-
----
+Execution under a fixed computational budget (defined population size and number of generations). A fixed computational budget will be defined by the instructor (e.g., max 50 generations with a population size of 100).
 
 # 6.3 Phase 3: Fuzzy Systems (FS)
 
@@ -330,13 +315,9 @@ EA-optimized models will achieve a statistically significant improvement over th
 
 4. **RQ4:** Can a fuzzy logic system produce competitive predictive results while offering superior interpretability?
 
----
-
 ## Hypothesis (H3)
 
 Fuzzy systems will trade a marginal amount of predictive accuracy for significantly greater model interpretability and actionable insight.
-
----
 
 ## Completion Criteria
 
