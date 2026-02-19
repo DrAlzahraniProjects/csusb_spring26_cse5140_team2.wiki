@@ -310,13 +310,13 @@ EA-optimized models will achieve a statistically significant improvement over th
 
 ### 6.3 Phase 3: Fuzzy Systems (FS)
 
-### Research Question
+#### Research Question:
 
 - **RQ4:** Can a fuzzy logic system produce competitive predictive results while offering superior interpretability?
 
 #### Hypothesis (H3) Fuzzy systems will trade a marginal amount of predictive accuracy for significantly greater model interpretability and actionable insight.
 
-#### Completion Criteria
+#### Completion Criteria:
 
 - Implementation of a **Fuzzy Inference System** (e.g., using scikit-fuzzy) for prediction.
 
