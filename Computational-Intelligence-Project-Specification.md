@@ -327,35 +327,26 @@ Fuzzy systems will trade a marginal amount of predictive accuracy for significan
 
 - Qualitative analysis of interpretability (clarity and logic of rules).
 
-# 6.4 Final Phase: Integrated Comparison & Reporting
+### 6.4 Final Phase: Integrated Comparison & Reporting
 
-## Research Questions
+#### Research Questions:
 
-5. **RQ5:** What are the practical trade-offs between accuracy, optimization cost, and interpretability for NN, EA, and FS on this problem?
+- **RQ5:** What are the practical trade-offs between accuracy, optimization cost, and interpretability for NN, EA, and FS on this problem?
 
-   > Comparison must use normalized metrics (e.g., R², MAPE) and relative improvement over baselines — not absolute RMSE/MAE values.
+- **Note:** Comparison must use normalized metrics (e.g., R², MAPE) and relative improvement over baselines — not absolute RMSE/MAE values.
 
-6. **RQ6:** Based on the evidence, which CI approach is most suitable for this specific dataset and application context, and why?
+- **RQ6:** Based on the evidence, which CI approach is most suitable for this specific dataset and application context, and why?
 
----
 
-## Completion Criteria
+#### Completion Criteria
 
-1. A side-by-side comparison table of:
-   - Accuracy metrics
-   - Runtime
-   - Resource usage
-   - Interpretability score
+- A side-by-side comparison table of all key metrics (accuracy, runtime, resource usage, interpretability score).
 
-2. Statistical validation of performance differences:
-   - Paired t-test  
-   - OR bootstrap confidence intervals
+- Statistical validation of performance differences (e.g., paired t-test or confidence intervals from bootstrap).
 
-3. A conclusive, evidence-based argument answering RQ5 & RQ6.
+- A conclusive, evidence-based argument answering RQ5 & RQ6
 
-4. A professionally prepared:
-   - Final report  
-   - Presentation slide deck
+- A professionally prepared final report and presentation slide deck.
 
 # 7.0 Final Deliverables (What You Turn In)
 
