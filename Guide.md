@@ -1,0 +1,295 @@
+# 🧠 Phase 1: Neural Networks Implementation Guide
+
+---
+
+## 📌 Overview
+
+Phase 1 establishes a rigorous modeling pipeline using both classical statistical models and neural networks.  
+
+The primary objectives are:
+
+- Maintain strict data split integrity  
+- Build a strong baseline model  
+- Implement and tune a regularized neural network  
+- Evaluate models fairly and without leakage  
+- Interpret and compare results  
+- Produce a fully reproducible analysis notebook  
+
+---
+
+# 📊 Phase 1 Workflow Overview
+
+The diagram below summarizes the complete Phase 1 pipeline.
+
+<p align="center">
+  <img width="256" height="384" alt="Phase 1 flowchart" src="https://github.com/user-attachments/assets/cd1c9f95-f04a-4ee5-ab98-7c4482b58a4e" />
+</p>
+
+This flowchart represents the structured progression from data preparation to final evaluation and analysis.
+
+---
+
+# 📚 Key Concepts
+
+Before beginning implementation, understand the following foundational concepts:
+
+## 🔹 Empirical Risk
+The average prediction error of a model on observed training data.
+
+## 🔹 Data Leakage
+When information from validation or test data unintentionally influences model training.
+
+## 🔹 Baseline Model
+A simple reference model used to evaluate whether more complex models provide meaningful improvements.
+
+## 🔹 Feature Engineering
+The process of transforming raw data into structured input variables that better represent meaningful patterns.
+
+## 🔹 Regularization
+Techniques used to prevent overfitting by controlling model complexity.
+
+## 🔹 Overfitting
+When a model performs well on training data but poorly on unseen data.
+
+## 🔹 Holdout Set
+A portion of data reserved exclusively for final evaluation.
+
+---
+
+# Step 1: Data Preparation & Baseline  
+📅 Deadline: Thursday, Feb 12
+
+This step ensures clean data splits and establishes a performance benchmark.
+
+---
+
+## 1.1 Data Setup
+
+### Objectives
+
+- Load all 1,000,000 rows.
+- Shuffle using a fixed random seed.
+- Split dataset:
+  - 50% → Final Holdout Set (never use until final evaluation)
+  - 50% → Development Data
+
+### Why This Matters
+
+The holdout set simulates real-world deployment.  
+Using it during tuning invalidates evaluation results.
+
+A fixed random seed ensures reproducibility.
+
+---
+
+## 1.2 Development Split
+
+From the 50% development data:
+
+- 2/3 → Training Set
+- 1/3 → Validation Set
+
+### Purpose
+
+| Set | Purpose |
+|------|---------|
+| Training | Learn model parameters |
+| Validation | Hyperparameter tuning |
+| Holdout | Final unbiased evaluation |
+
+Strict separation prevents leakage.
+
+---
+
+## 1.3 Feature Engineering
+
+### Definition
+
+Feature engineering transforms raw inputs into meaningful structured predictors.
+
+### Feature Families
+
+#### Temporal Features
+- Hour of day  
+- Day of week  
+- Month / season  
+- Cyclical encodings  
+
+#### Spatial / Distance Features
+- Geographic coordinates  
+- Distance-based metrics  
+- Local density estimates  
+
+#### Proxy Variables
+Engineered signals approximating latent mechanisms.
+
+### Best Practices
+
+- Avoid target leakage  
+- Normalize if needed  
+- Document transformations  
+- Keep preprocessing reproducible  
+
+---
+
+## 1.4 Baseline Model
+
+### Definition
+
+A simple benchmark model for comparison.
+
+### Models to Implement
+
+- Linear Regression  
+- Ridge Regression  
+- Lasso Regression  
+
+### Evaluation Metrics
+
+- RMSE (Root Mean Squared Error)  
+- MAE (Mean Absolute Error)  
+- R² (Coefficient of Determination)  
+
+### Why Baselines Matter
+
+If the neural network does not outperform the baseline, its complexity may not be justified.
+
+---
+
+# Step 2: Neural Network Implementation  
+📅 Deadline: Thursday, Feb 19
+
+This step builds and tunes a regularized neural network.
+
+---
+
+## 2.1 Architecture Design
+
+### What is a Neural Network?
+
+A layered function approximator that learns nonlinear relationships between inputs and outputs.
+
+### Tabular Neural Network
+
+- Fully connected layers  
+- Nonlinear activation functions  
+- Regularization components  
+
+### Regularization Methods
+
+#### Dropout
+Randomly disables neurons during training to prevent co-adaptation.
+
+#### Weight Decay
+Penalizes large weights to reduce overfitting.
+
+---
+
+## 2.2 Hyperparameter Tuning
+
+### Definition
+
+Hyperparameters are training settings not learned directly.
+
+Examples:
+- Learning rate  
+- Batch size  
+- Dropout rate  
+- Number of layers  
+
+### Rules
+
+- 20–50 trials maximum  
+- Tune only on validation set  
+- Never access holdout set  
+
+Document all tuning decisions.
+
+---
+
+## 2.3 Model Evaluation
+
+After selecting the best validation model:
+
+- Evaluate once on the final holdout set.
+- Report:
+  - RMSE  
+  - MAE  
+  - R²  
+
+### Important
+
+Repeated evaluation on holdout data causes leakage.
+
+---
+
+# Step 3: Analysis & Finalization  
+📅 Deadline: Thursday, Feb 26
+
+---
+
+## 3.1 Feature Importance
+
+### Definition
+
+Measures how much each feature influences predictions.
+
+### Methods
+
+- SHAP values  
+- Permutation importance  
+
+Group correlated features if necessary.
+
+---
+
+## 3.2 Hypothesis Testing (H1)
+
+Primary hypothesis:
+
+> The neural network outperforms the baseline model.
+
+Compare using:
+
+- RMSE  
+- MAE  
+- R²  
+
+Reserve MAPE for later phases.
+
+---
+
+## 3.3 Notebook Finalization
+
+Ensure:
+
+- `NN_Analysis.ipynb` runs end-to-end  
+- Fixed random seeds  
+- Clean modular code  
+- No hard-coded paths  
+- Works in NRP environment  
+- Clear explanations in markdown  
+
+---
+
+# ✅ Success Criteria
+
+Phase 1 is complete when:
+
+- Data splits are reproducible and clean  
+- Baseline is validated  
+- Neural network is properly regularized  
+- Final evaluation is unbiased  
+- Feature importance is interpretable  
+- Notebook executes fully and cleanly  
+
+---
+
+# 🎯 Final Goal
+
+By the end of Phase 1, you should have:
+
+- A reliable experimental framework  
+- A fair comparison between simple and complex models  
+- A robust neural network implementation  
+- A reproducible and documented analysis pipeline  
