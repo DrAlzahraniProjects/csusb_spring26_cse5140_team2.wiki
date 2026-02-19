@@ -82,7 +82,7 @@ A fixed random seed ensures reproducibility.
 
 ---
 
-## 1.2 Development Split
+## Development Split
 
 From the 50% development data:
 
@@ -101,7 +101,7 @@ Strict separation prevents leakage.
 
 ---
 
-## 1.3 Feature Engineering
+## 1.2 Feature Engineering
 
 ### Definition
 
@@ -132,7 +132,7 @@ Engineered signals approximating latent mechanisms.
 
 ---
 
-## 1.4 Baseline Model
+## 1.3 Baseline Model
 
 ### Definition
 
