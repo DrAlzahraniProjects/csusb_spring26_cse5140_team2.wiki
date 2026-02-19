@@ -357,31 +357,8 @@ By **Friday, May 1, 2026**, your team's GitHub repository must contain:
 - An environment_summary.md file that documents the NRP Jupyter image used, the Python version, and the key libraries and their versions (for example, using pip freeze).
 - A README.md file that provides clear instructions for launching the NRP environment and running the project notebooks in the correct order.
 
-
-
-1.  **Final Written Report** A `README.md` file with:
-  - Clear instructions for launching the NRP environment  
-  - Correct execution order of project notebooks  
-
-## Final Written Report (PDF)
-
-A single cohesive document (approximately **10–15 pages**) including:
-
-- Introduction  
-- Methods (NN, EA, FS)  
-- Results & Comparison  
-- Discussion of Trade-offs  
-- Conclusion  
-
----
-
-## Presentation Materials (PDF & Source)
-
-- Final slide deck (PDF)
-- Editable source version (e.g., PowerPoint or Google Slides export)
-- Materials prepared for in-class presentation and live demo
-
----
+1. **Final Written Report (PDF):** A single, cohesive document (approx. 10-15 pages) integrating all phases, with sections for Introduction, Methods (NN, EA, FS), Results & Comparison, Discussion of Trade-offs, and Conclusion.
+2. **Presentation Materials (PDF & Source):** The final slide deck for your in-class presentation and live demo.
 
 # 8.0 Grading Breakdown
 
