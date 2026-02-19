@@ -278,10 +278,11 @@ No preprocessing is required; the data is provided in a clean, analysis-ready st
 
 ## 6.1 Phase 1: Neural Networks (NN)
 
--**Research Questions**
-   -**RQ1:** How well can a neural network model predict the target variable from this tabular data?
+    - **Research Questions:**
 
-    -**RQ2:** Which features contribute most to the model's predictive performance?
+        - **RQ1:** How well can a neural network model predict the target variable from this tabular data?
+
+        - **RQ2:** Which features contribute most to the model's predictive performance?
 
 -**Hypothesis (H1)**A properly tuned neural network will outperform a classical base line model (e.g., linear or logistic regression)
 
