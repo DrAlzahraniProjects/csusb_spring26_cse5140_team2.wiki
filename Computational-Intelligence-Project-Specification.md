@@ -283,17 +283,13 @@ No preprocessing is required; the data is provided in a clean, analysis-ready st
 
 - **Hypothesis (H1):** A properly tuned neural network will outperform a classical baseline model (e.g., linear or logistic regression).
 
--**Completion Criteria (What You Must Deliver)**
+### **Completion Criteria (What You Must Deliver)**
 
-    -A fully implemented **NN model** (e.g., using PyTorch).
-
-  -An implemented **baseline model** (e.g., Linear Regression) for comparison.
-
-  -Analysis of feature importance (e.g., SHAP, permutation importance, or weights).
-
-  -Metrics: Regression (RMSE, MAE, R²). Use R² and MAPE for normalized cross‑dataset comparison in the final phase.
-
-  -Results must be reproducible from your team’s Jupyter Notebook on **NRP.ai**.
+- A fully implemented **NN model** (e.g., using PyTorch).
+- An implemented baseline model (e.g., Linear Regression) for comparison.
+- Analysis of feature importance (e.g., SHAP, permutation importance, or weights).
+- Metrics: Regression (RMSE, MAE, R²). Use R² and MAPE for normalized cross-dataset comparison in the final phase.
+- Results must be reproducible from your team’s Jupyter Notebook on NRP.a
 
 # 6.2 Phase 2: Evolutionary Algorithms (EA)
 
