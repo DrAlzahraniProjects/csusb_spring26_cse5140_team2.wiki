@@ -382,24 +382,13 @@ Effective management is critical to the success of this large-scale team project
 By the end of the first week of the project phase, the Project Manager must create the initial organizational post in the **designated Canvas Discussion topic for their team (Team1 or Team2)**. This post must contain a clear "Project Management Table" with the following six components:
 
 ## 1️⃣ Weekly Team Meeting Details
+- A permanent Zoom link for all weekly team meetings.
 
-- Permanent Zoom link
-- Explicit day and time  
-  (e.g., *Every Wednesday, 12:00 PM – 1:00 PM*)
-
----
+- Explicitly stated day and time (e.g., "Every Wednesday, 12:00 PM - 1:00 PM").
 
 ## 2️⃣ Project Repository
 
-- Link to instructor-provided GitHub repository
-- Repository must store:
-  - Code
-  - Notebooks
-  - Diagrams
-  - Documentation
-  - Reports
-
----
+- Link to the instructor-provided GitHub repository designated for your team. This repo will store all project assets: code, Jupyter notebooks, diagrams, documentation, and reports.
 
 ## 3️⃣ Team Communication Channel
 
