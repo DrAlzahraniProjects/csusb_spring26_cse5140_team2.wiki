@@ -352,28 +352,16 @@ Fuzzy systems will trade a marginal amount of predictive accuracy for significan
 
 By **Friday, May 1, 2026**, your team's GitHub repository must contain:
 
----
+1. **Code & Reproducibility:**
+- Well-documented Jupyter Notebooks (NN_Analysis.ipynb, EA_Optimization.ipynb, FS_Model.ipynb, and Final_Comparison.ipynb) that execute end-to-end on NRP JupyterHub.
+- An environment_summary.md file that documents the NRP Jupyter image used, the Python version, and the key libraries and their versions (for example, using pip freeze).
+- A README.md file that provides clear instructions for launching the NRP environment and running the project notebooks in the correct order.
 
-## Code & Reproducibility
 
-- Well-documented Jupyter Notebooks:
-  - `NN_Analysis.ipynb`
-  - `EA_Optimization.ipynb`
-  - `FS_Model.ipynb`
-  - `Final_Comparison.ipynb`
-  
-  All notebooks must execute end-to-end on **NRP JupyterHub**.
 
-- An `environment_summary.md` file documenting:
-  - NRP Jupyter image used  
-  - Python version  
-  - Key libraries and versions (e.g., output of `pip freeze`)
-
-- A `README.md` file with:
+1.  **Final Written Report** A `README.md` file with:
   - Clear instructions for launching the NRP environment  
   - Correct execution order of project notebooks  
-
----
 
 ## Final Written Report (PDF)
 
