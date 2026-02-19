@@ -442,25 +442,12 @@ This summary must categorize team members into three groups and provide a clear,
 
 ## 9.3 Inter-Team Competition & Incentive
 
-A formal competition exists between **Team 1 and Team 2**.
+A formal competition exists between **Team 1 and Team 2.** The winning team will be determined by the instructor based on the overall quality, innovation, and results of the final integrated project.
 
-The winning team is determined by the instructor based on:
+**Incentive:** Every student categorized as "Outstanding" in the final project manager's evaluation on the **winning team** will receive **10 extra points** (applied to their project grade) as a bonus for exemplary contribution to the collective achievement.
 
-- Overall quality
-- Innovation
-- Final integrated results
-
----
-
-### 🎯 Incentive
-
-Every student categorized as **Outstanding** on the winning team will receive:
-
-- **+10 bonus points** applied to their project grade
-
----
-
-> Only students formally identified as **Outstanding** are eligible for the bonus.
-> Students categorized as Underperforming or Adequate do not receive bonus points.
+**Note:** Only students formally identified as "Outstanding" in the final performance summary are eligible for the bonus. Students categorized as "Underperforming" or "Normal/Adequate" on the winning team do not receive the point bonus.
 
 
+
+**This document is your primary guide. Refer to it throughout the semester.**
