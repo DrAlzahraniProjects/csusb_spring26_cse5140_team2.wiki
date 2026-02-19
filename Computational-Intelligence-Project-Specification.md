@@ -364,37 +364,12 @@ By **Friday, May 1, 2026**, your team's GitHub repository must contain:
 
 The project grade (**30% of course grade**) is distributed as follows:
 
----
+- **Technical Implementation & Correctness (40%):** Successful, functional implementation of all three CI methods (NN, EA, FS). Code quality and adherence to specifications
+- **Analysis & Evaluation (30%)**: Depth of analysis, rigor of evaluation metrics, quality of statistical comparison, and strength of conclusions drawn from the data.
+- **Reproducibility & Documentation (20%):** Completeness of the final report, clarity of notebooks, and the ability to replicate all results using the provided Jupyter notebooks on NRP JupyterHub. 
+- **Teamwork & Presentation (10%):** Effectiveness of collaboration, fulfillment of individual roles, and professionalism of the final presentation and demo.
+<p style="color:red;">Students who do not use the required class engineering tools or fail to demonstrate expected competency (GitHub, MS Teams, NRP, CyberInfrastructure Expert Level, or Technology Expert Level) may receive up to a **50% reduction in total project points**.</p>
 
-## Grade Distribution
-
-1. **Technical Implementation & Correctness (40%)**
-   - Functional implementation of NN, EA, and FS
-   - Code quality
-   - Adherence to project specifications
-
-2. **Analysis & Evaluation (30%)**
-   - Depth of analysis
-   - Rigor of evaluation metrics
-   - Statistical comparison quality
-   - Strength of conclusions
-
-3. **Reproducibility & Documentation (20%)**
-   - Completeness of final report
-   - Clarity of notebooks
-   - Ability to replicate results on NRP JupyterHub
-
-4. **Teamwork & Presentation (10%)**
-   - Collaboration effectiveness
-   - Fulfillment of assigned roles
-   - Professionalism of final presentation and demo
-
----
-
-> **Important:**  
-Students who do not use the required class engineering tools or fail to demonstrate expected competency (GitHub, MS Teams, NRP, CyberInfrastructure Expert Level, or Technology Expert Level) may receive up to a **50% reduction in total project points**.
-
----
 
 # 9.0 Project Management Requirements
 
