@@ -276,6 +276,7 @@ No preprocessing is required; the data is provided in a clean, analysis-ready st
 
 # 6.0 Project Phases & Evaluation
 
+##6.1 Phase 1: Neural Networks (NN) 
 - **Research Questions:**
   - **RQ1:** How well can a neural network model predict the target variable from this tabular data?
   - **RQ2:** Which features contribute most to the model's predictive performance?
@@ -284,21 +285,15 @@ No preprocessing is required; the data is provided in a clean, analysis-ready st
 
 -**Completion Criteria (What You Must Deliver)**
 
-1. A fully implemented **NN model** (e.g., using PyTorch).
+  -A fully implemented **NN model** (e.g., using PyTorch).
 
-2. An implemented **baseline model** (e.g., Linear Regression) for comparison.
+  -An implemented **baseline model** (e.g., Linear Regression) for comparison.
 
-3. Analysis of feature importance (e.g., SHAP, permutation importance, or weights).
+  -Analysis of feature importance (e.g., SHAP, permutation importance, or weights).
 
-4. Evaluation metrics:
-   - RMSE  
-   - MAE  
-   - R²  
-   - MAPE (for normalized cross-dataset comparison in the final phase)
+  -Metrics: Regression (RMSE, MAE, R²). Use R² and MAPE for normalized cross‑dataset comparison in the final phase.
 
-5. Results must be reproducible from your team’s Jupyter Notebook on **NRP.ai**.
-
----
+  -Results must be reproducible from your team’s Jupyter Notebook on **NRP.ai**.
 
 # 6.2 Phase 2: Evolutionary Algorithms (EA)
 
