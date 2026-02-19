@@ -375,20 +375,11 @@ may receive up to a <strong>50% reduction in total project points</strong>.
 </p>
 
 # 9.0 Project Management Requirements
-
-Effective management is critical to the success of this large-scale team project.
-
-The **Project Manager (PM)** is responsible for the administrative and coordination tasks outlined below.
-
----
+Effective management is critical to the success of this large-scale team project. The **Project Manager (PM)** for each team is responsible for the administrative and coordination tasks outlined below.
 
 ## 9.1 Initial Setup: Project Management Table
 
-By the end of Week 1, the Project Manager must create an organizational post in the designated **Canvas Discussion topic** for their team.
-
-The post must include a **Project Management Table** containing the following components:
-
----
+By the end of the first week of the project phase, the Project Manager must create the initial organizational post in the **designated Canvas Discussion topic for their team (Team1 or Team2)**. This post must contain a clear "Project Management Table" with the following six components:
 
 ## 1️⃣ Weekly Team Meeting Details
 
