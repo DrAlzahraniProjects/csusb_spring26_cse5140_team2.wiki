@@ -381,63 +381,52 @@ Effective management is critical to the success of this large-scale team project
 
 By the end of the first week of the project phase, the Project Manager must create the initial organizational post in the **designated Canvas Discussion topic for their team (Team1 or Team2)**. This post must contain a clear "Project Management Table" with the following six components:
 
-## 1️⃣ Weekly Team Meeting Details
+## 1️⃣ Weekly Team Meeting Details:
 - A permanent Zoom link for all weekly team meetings.
 
-- Explicitly stated day and time (e.g., "Every Wednesday, 12:00 PM - 1:00 PM").
+- **Explicitly stated day and time** (e.g., "Every Wednesday, 12:00 PM - 1:00 PM").
 
-## 2️⃣ Project Repository
+## 2️⃣ Project Repository:
 
-- Link to the instructor-provided GitHub repository designated for your team. This repo will store all project assets: code, Jupyter notebooks, diagrams, documentation, and reports.
+- Link to the **instructor-provided GitHub repository** designated for your team. This repo will store all project assets: code, Jupyter notebooks, diagrams, documentation, and reports.
 
-## 3️⃣ Team Communication Channel
+## 3️⃣ Team Communication Channel:
 
-- Link to official Microsoft Teams channel
-- Required platform for:
-  - Messaging
-  - Quick questions
-  - File sharing
+- Link to the **official Microsoft Teams channel** created for your team. This is the required platform for all day-to-day instant messaging, quick questions, and file sharing between team members.
 
----
+## 4️⃣ Weekly Progress Demo Schedule:
 
-## 4️⃣ Weekly Progress Demo Schedule
+The Project Manager leads a 10‑minute update using the team's current Jupyter notebook.
 
-- 10-minute update led by the Project Manager using the team’s current notebook
+- **Team 1:** Tuesdays, 5:00 PM - 5:10 PM.
 
-- **Team 1:** Tuesdays, 5:00 PM – 5:10 PM  
-- **Team 2:** Thursdays, 5:00 PM – 5:10 PM  
+- **Team 2:** Thursdays, 5:00 PM - 5:10 PM.
 
----
+## 5️⃣ Student Task Allocation Table:
 
-## 5️⃣ Student Task Allocation Table
+A table listing every team member with the following columns:
 
-Must include columns for each team member:
-
-- Student Name  
-- CSUSB Email  
-- Assigned Engineering Title & Sub-Role  
-- GitHub Contribution Status  
-- Status of Incremental Testing  
-- Prerequisites Completion Status  
-
----
+- Student Name
+- CSUSB Email
+- Assigned Engineering Title & Sub-Role
+- GitHub Contribution Status (e.g., "Active", "Commit Frequency: Low")
+- Status of Incremental Testing (e.g., "NN Phase Testing Complete")
+- Prerequisites Completion Status (e.g., "All AAAI/NRP Workshops Done"
 
 ## 6️⃣ Weekly Student Progress Sheet (Private)
+###A link to a shared tracking sheet (Excel or Google Sheets).
 
-- Link to shared tracking sheet (Excel or Google Sheets)
-- Confidential — shared only with PM and Instructor
-- Updated after every official meeting
+###This document is strictly confidential and shared only between the Project Manager and the Instructor.
 
-Required columns:
+###It must be updated after every official team meeting and must contain the following columns for each student:
 
-- Student Name  
-- Assigned Role & Weekly Task(s)  
-- Meeting Attendance (Present / Absent / Late)  
-- Task Status (Not Started / In Progress / Blocked / Completed)  
-- Contribution Summary  
-- Blockers / Issues  
+- **Student Name**
+- **Assigned Title/Sub-Role & Current Week's Task(s)**
+- **Meeting Attendance: **(Mark as Present, Absent, or Late).
+- **Task Completion Status:** (Use: Not Started / In Progress / Blocked / Completed).
+- **Contribution Summary:** A brief, factual note on work completed or presented during the week.
+- **Blockers/Issues:** Any problems preventing progress that require instructor attention.
 
----
 
 ## 9.2 Weekly Responsibilities & Final Evaluation
 
