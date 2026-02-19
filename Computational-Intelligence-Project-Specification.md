@@ -368,8 +368,11 @@ The project grade (**30% of course grade**) is distributed as follows:
 - **Analysis & Evaluation (30%)**: Depth of analysis, rigor of evaluation metrics, quality of statistical comparison, and strength of conclusions drawn from the data.
 - **Reproducibility & Documentation (20%):** Completeness of the final report, clarity of notebooks, and the ability to replicate all results using the provided Jupyter notebooks on NRP JupyterHub. 
 - **Teamwork & Presentation (10%):** Effectiveness of collaboration, fulfillment of individual roles, and professionalism of the final presentation and demo.
-<p style="color:red;">Students who do not use the required class engineering tools or fail to demonstrate expected competency (GitHub, MS Teams, NRP, CyberInfrastructure Expert Level, or Technology Expert Level) may receive up to a **50% reduction in total project points**.</p>
-
+<font color="red">
+Note: Students who do not use the required class engineering tools or fail to demonstrate expected competency 
+(GitHub, MS Teams, NRP, CyberInfrastructure Expert Level, or Technology Expert Level) 
+may receive up to a <strong>50% reduction in total project points</strong>.
+</font>
 
 # 9.0 Project Management Requirements
 
