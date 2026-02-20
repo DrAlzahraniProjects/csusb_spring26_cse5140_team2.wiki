@@ -67,14 +67,14 @@ The FAQ is considered part of the official project specification. In cases of am
 </td>
 <td style="text-align: center; width: 50%; font-size: 18px;">
 
-<img src="https://github.com/Lettie-a-code/CSE4005-PA/blob/main/projectSteps.png"  alt="Project Steps" width="400">
+<img src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/projectSteps2.png"  alt="Project Steps" width="400">
 </td>
 </tr>
 </table>
 <a id="1"></a>
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
-# 🧠 1.0 Project Overview & Objective
+# 1.0 Project Overview & Objective
 <div style="border-top: 8px solid black; margin: 20px 0;"></div>
 
 This is the core, hands-on component of **CSE 5140**. You will work in a large team to design, implement, and rigorously compare the three main pillars of **Computational Intelligence**:
@@ -97,7 +97,7 @@ The project culminates in:
 - 📄 A comprehensive final report  
 - 🎤 A team presentation  
 
-# 📅 2.0 Project Timeline & Key Dates
+# 2.0 Project Timeline & Key Dates
 
 All major deliverables are due at **11:59 PM on the specified Friday**.
 
