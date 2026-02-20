@@ -156,10 +156,10 @@ You are required to use the following stack, as covered in the prerequisites:
 3. **Reproducibility & Deployment**
    - All project phases must be implemented and executed using **NRP JupyterHub** with the **NRP Stack PyTorch2** environment.
    - To ensure fairness and reproducibility:
-     - Final experiments, comparative runs, and all reported results must be executed on NRP.
-     - All teams will use the same NRP compute configuration (GPU, CPU, and RAM), which is pre-selected and managed by the instructor.
-     - Jupyter notebooks must execute end-to-end without manual intervention (e.g., no interactive tuning during final runs).
-   - Docker is not required and will not be used for this project.
+     - **Final experiments, comparative runs, and all reported results must be executed on NRP.**
+     - **All teams will use the same NRP compute configuration (GPU, CPU, and RAM), which is pre-selected and managed by the instructor.**
+     - **Jupyter notebooks must execute end-to-end without manual intervention (e.g., no interactive tuning during final runs).**
+   - **Docker is not required and will not be used for this project.**
 
 4. **High-Performance Execution**
    - NRP.ai (National Research Platform)
