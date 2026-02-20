@@ -264,7 +264,7 @@ Fuzzy systems will trade a marginal amount of predictive accuracy for significan
 
 - **RQ5:** What are the practical trade-offs between accuracy, optimization cost, and interpretability for NN, EA, and FS on this problem?
 
-- **Note:** Comparison must use normalized metrics (e.g., R², MAPE) and relative improvement over baselines — not absolute RMSE/MAE values.
+ **Note:** Comparison must use normalized metrics (e.g., R², MAPE) and relative improvement over baselines — not absolute RMSE/MAE values.
 
 - **RQ6:** Based on the evidence, which CI approach is most suitable for this specific dataset and application context, and why?
 
