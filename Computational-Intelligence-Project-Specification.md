@@ -195,7 +195,7 @@ No preprocessing is required; the data is provided in a clean, analysis-ready st
 
 ---
 
-##  **Fairness Protocol**: For a level comparison, both teams will:
+ **Fairness Protocol**: For a level comparison, both teams will:
 
 1.  Use an equivalent feature set  (e.g., temporal features, distance/duration metrics)  
 
