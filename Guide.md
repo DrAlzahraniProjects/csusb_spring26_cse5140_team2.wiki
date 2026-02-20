@@ -22,7 +22,7 @@ The primary objectives are:
 The diagram below summarizes the complete Phase 1 pipeline.
 
 <p align="center">
-  <img width="256" height="384" alt="Phase 1 flowchart" src="https://github.com/user-attachments/assets/cd1c9f95-f04a-4ee5-ab98-7c4482b58a4e" />
+  <img width="384" height="576" alt="Phase 1 flowchart" src="https://github.com/user-attachments/assets/cd1c9f95-f04a-4ee5-ab98-7c4482b58a4e" />
 </p>
 
 This flowchart represents the structured progression from data preparation to final evaluation and analysis.
