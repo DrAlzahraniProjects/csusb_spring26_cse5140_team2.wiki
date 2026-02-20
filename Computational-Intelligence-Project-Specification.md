@@ -146,35 +146,29 @@ One critical leadership roe is filled by appointment:
 
 You are required to use the following stack, as covered in the prerequisites:
 
-- **Development**
-  - Python
-  - Jupyter Notebook
+1. **Development**
+   - Python
+   - Jupyter Notebook
 
-- **Version Control & Collaboration**
-  - GitHub – team repository supplied by the instructor
+2. **Version Control & Collaboration**
+   - GitHub — a team repository supplied by the instructor
 
-- **Reproducibility & Deployment**
-  - All project phases must be implemented and executed using:
-    - **NRP JupyterHub**
-    - **NRP Stack PyTorch2 environment**
+3. **Reproducibility & Deployment**
+   - All project phases must be implemented and executed using **NRP JupyterHub** with the **NRP Stack PyTorch2** environment.
+   - To ensure fairness and reproducibility:
+     - Final experiments, comparative runs, and all reported results must be executed on NRP.
+     - All teams will use the same NRP compute configuration (GPU, CPU, and RAM), which is pre-selected and managed by the instructor.
+     - Jupyter notebooks must execute end-to-end without manual intervention (e.g., no interactive tuning during final runs).
+   - Docker is not required and will not be used for this project.
 
-  - To ensure fairness and reproducibility:
-    - **Final experiments, comparative runs, and all reported results must be executed on NRP.**
-    - **All teams will use the same NRP compute configuration (GPU, CPU, RAM), pre-selected and managed by the instructor.**
-    - **Jupyter notebooks** must execute end-to-end without manual intervention (e.g., no interactive tuning during final runs).
+4. **High-Performance Execution**
+   - NRP.ai (National Research Platform)
 
-  **Docker is not required and will not be used for this project.**
+5. **AI Assistance**
+   - CSUSB ChatGPT Edu (for coding help, research, writing, and brainstorming)
 
-- **High-Performance Execution**
-  - [NRP.ai](https://nrp.ai) (National Research Platform)
-
-- **AI Assistance**
-  - CSUSB ChatGPT Edu (for coding help, research, writing, and brainstorming)
-
-- **Restrictions**
-  - Students may not request additional compute resources or alternative NRP images without explicit instructor approval.
-
----
+6. **Compute Resource Policy**
+   - Students may not request additional compute resources or alternative NRP images without explicit instructor approval.
 
 ## Infrastructure Rules
 
