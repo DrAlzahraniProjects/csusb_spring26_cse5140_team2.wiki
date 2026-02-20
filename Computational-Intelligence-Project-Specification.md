@@ -140,7 +140,7 @@ One critical leadership roe is filled by appointment:
 
 - **Owns** Meeting schedules, progress tracking, weekly update delivery, final presentation/demo, and performance evaluations
 
-**Role Assignment:**Specific title and sub-role assignments for each student will be announced by the project manager, taking individual strengths and preferences into account where possible.
+*Role Assignment:** Specific title and sub-role assignments for each student will be announced by the project manager, taking individual strengths and preferences into account where possible.
 
 # 🖥️ 4.0 Technologies & Infrastructure
 
