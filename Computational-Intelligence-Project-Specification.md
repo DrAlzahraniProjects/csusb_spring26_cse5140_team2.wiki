@@ -66,7 +66,7 @@ The FAQ is considered part of the official project specification. In cases of am
 
 </td>
 <td style="text-align: center; width: 50%; font-size: 18px;">
-### Project Steps
+
 <img src="https://github.com/Lettie-a-code/CSE4005-PA/blob/main/projectSteps.png"  alt="Project Steps" width="400">
 </td>
 </tr>
@@ -134,10 +134,12 @@ All major deliverables are due at **11:59 PM on the specified Friday**.
 One critical leadership roe is filled by appointment:
 **Project Manager (1 per team)**
 
--**Primary:** Facilitates all team communication, maintains the master project timeline, and serves as the main point of contact for the instructor.
--**Presentation & Demo Leadership:** The PM is directly responsible for delivering the weekly progress updates to the instructor and leading the final team presentation and live demonstration. They will coordinate with Support Engineers (Visualization Specialist, Documentation Lead) to prepare these materials. 
+- **Primary:** Facilitates all team communication, maintains the master project timeline, and serves as the main point of contact for the instructor.
+
+- **Presentation & Demo Leadership:** The PM is directly responsible for delivering the weekly progress updates to the instructor and leading the final team presentation and live demonstration. They will coordinate with Support Engineers (Visualization Specialist, Documentation Lead) to prepare these materials. 
+
 - **Owns** Meeting schedules, progress tracking, weekly update delivery, final presentation/demo, and performance evaluations
----
+
 ** Role Assignment:**Specific title and sub-role assignments for each student will be announced by the project manager, taking individual strengths and preferences into account where possible.
 
 # 🖥️ 4.0 Technologies & Infrastructure
