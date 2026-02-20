@@ -170,7 +170,7 @@ You are required to use the following stack, as covered in the prerequisites:
 6. **Compute Resource Policy**
    - Students may not request additional compute resources or alternative NRP images without explicit instructor approval.
 
-# Infrastructure Rules
+### Infrastructure Rules
 
 - Each student has an individual [NRP.ai (National Research Platform)](https://nrp.ai) account under the instructor’s namespace.
 - Final experiments and comparative runs **must be executed on** [NRP.ai (National Research Platform)](https://nrp.ai) to ensure a fair and consistent computational environment. Local prototyping is permitted, but final results must come from NRP.
@@ -297,6 +297,8 @@ The project grade (**30% of course grade**) is distributed as follows:
 - **Analysis & Evaluation (30%)**: Depth of analysis, rigor of evaluation metrics, quality of statistical comparison, and strength of conclusions drawn from the data.
 - **Reproducibility & Documentation (20%):** Completeness of the final report, clarity of notebooks, and the ability to replicate all results using the provided Jupyter notebooks on NRP JupyterHub. 
 - **Teamwork & Presentation (10%):** Effectiveness of collaboration, fulfillment of individual roles, and professionalism of the final presentation and demo.
+
+
 $$
 \begin{aligned}
 \color{red}{\text{Note: Students who do not use the required class engineering tools}} \\
