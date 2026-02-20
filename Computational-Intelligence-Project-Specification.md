@@ -112,7 +112,7 @@ All major deliverables are due at **11:59 PM** on the specified Friday.
 | **In-Class** | Final Team Presentation & Live Demo                    | **Week of May 5 – May 7, 2026**      |
 
 
-# 👥 3.0 Team Structure & Ro
+# 👥 3.0 Team Structure & Roles
 
 -The class is divided into two large project teams: **Team 1(Groups 1-3)** and **Team 2 (Groups 4-6)**.  
 - To streamline collaboration and align with industry practice, all technical members will hold one of three primary engineering titles. 
@@ -133,6 +133,7 @@ All major deliverables are due at **11:59 PM** on the specified Friday.
 ---
 
 ## 3.2 Project Leadership Role
+One critical leadership roe is filled by appointment:
 **Project Manager (1 per team)**
 
 -**Primary:** Facilitates all team communication, maintains the master project timeline, and serves as the main point of contact for the instructor.
