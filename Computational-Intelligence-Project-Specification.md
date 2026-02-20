@@ -283,10 +283,11 @@ By **Friday, May 1, 2026**, your team's GitHub repository must contain:
 
 1. **Code & Reproducibility:**
 - Well-documented Jupyter Notebooks (NN_Analysis.ipynb, EA_Optimization.ipynb, FS_Model.ipynb, and Final_Comparison.ipynb) that execute end-to-end on NRP JupyterHub.
-- An 'environment_summary.md' file that documents the NRP Jupyter image used, the Python version, and the key libraries and their versions (for example, using pip freeze).
-- A 'README.md' file that provides clear instructions for launching the NRP environment and running the project notebooks in the correct order.
+- An `environment_summary.md` file that documents the NRP Jupyter image used, the Python version, and the key libraries and their versions (for example, using `pip freeze`).
+- A `README.md` file that provides clear instructions for launching the NRP environment and running the project notebooks in the correct order.
 
-1. **Final Written Report (PDF):** A single, cohesive document (approx. 10-15 pages) integrating all phases, with sections for Introduction, Methods (NN, EA, FS), Results & Comparison, Discussion of Trade-offs, and Conclusion.
+1. **Final Written Report (PDF):** A single, cohesive document (approx. 10-15 pages) integrating all phases, with sections for Introduction, Me
+thods (NN, EA, FS), Results & Comparison, Discussion of Trade-offs, and Conclusion.
 2. **Presentation Materials (PDF & Source):** The final slide deck for your in-class presentation and live demo.
 
 # 8.0 Grading Breakdown
