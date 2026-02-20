@@ -142,7 +142,7 @@ One critical leadership roe is filled by appointment:
 
 **Role Assignment:** Specific title and sub-role assignments for each student will be announced by the project manager, taking individual strengths and preferences into account where possible.
 
-#  4.0 Technologies & Infrastructure
+# 4.0 Technologies & Infrastructure
 
 You are required to use the following stack, as covered in the prerequisites:
 
