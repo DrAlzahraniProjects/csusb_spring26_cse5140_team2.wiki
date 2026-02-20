@@ -114,9 +114,7 @@ All major deliverables are due at **11:59 PM on the specified Friday**.
 
 # 👥 3.0 Team Structure & Roles
 
--The class is divided into two large project teams: **Team 1 (Groups 1-3)** and **Team 2 (Groups 4-6)**.  
-- To streamline collaboration and align with industry practice, all technical members will hold one of three primary engineering titles. 
-- Each title encompasses specialized sub-roles that define your core responsibilities.
+-The class is divided into two large project teams: **Team 1 (Groups 1-3)** and **Team 2 (Groups 4-6)**. To streamline collaboration and align with industry practice, all technical members will hold one of three primary engineering titles. Each title encompasses specialized sub-roles that define your core responsibilities.
 
 ---
 ## 3.1 Engineering Title Structure
