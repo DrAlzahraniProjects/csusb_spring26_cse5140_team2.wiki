@@ -229,9 +229,8 @@ All project phases must be implemented and executed using:
 
 # Infrastructure Rules
 
-- Each student has an individual **NRP.ai account** under the instructor’s namespace.
-- Final experiments and comparative runs **must be executed on NRP** to ensure a fair and consistent computational environment.
-- Local prototyping is permitted, but final results must come from NRP.
+- Each student has an individual [NRP.ai (National Research Platform)](https://nrp.ai) account under the instructor’s namespace.
+- Final experiments and comparative runs **must be executed on** [NRP.ai (National Research Platform)](https://nrp.ai) to ensure a fair and consistent computational environment. Local prototyping is permitted, but final results must come from NRP.
 - Use your team's GitHub repository for all code, notebooks, documentation.
 
 # 5.0 Datasets
