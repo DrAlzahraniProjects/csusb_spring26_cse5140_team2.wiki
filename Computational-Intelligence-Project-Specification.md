@@ -65,7 +65,7 @@ The FAQ is considered part of the official project specification. In cases of am
 9. [⚙️ Step 9.0: Project Management Requirements](#90-project-management-requirements)
 
 </td>
-<td style="text-align: center; width: 50%; font-size: 18px;">
+<td style="text-align: center; width: 80%; font-size: 18px;">
 
 <img src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/projectSteps2.png"  alt="Project Steps" width="400">
 </td>
