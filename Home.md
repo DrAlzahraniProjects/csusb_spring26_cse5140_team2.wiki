@@ -5,7 +5,7 @@
 
 ---
 
-## Team 2 Home Page
+### Team 2 Home Page
 
 Welcome to Team 2 project workspace for **CSE 5140 – Computational Intelligence.**
 
