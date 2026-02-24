@@ -19,7 +19,9 @@ This semester-long project is the core hands-on component of the course and repr
 
 📄 Full Project Specification
 
-:link: [Team 2 GitHub Wiki](https://github.com/Lettie-a-code/CSE-5120_Homework_2_codes_files/wiki)
+##**Link to Lab
+
+:link: [Team 2 GitHub Wiki](https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/wiki/Lab)
 
 ---
 🚲 Our Dataset (Team 2)
