@@ -8,9 +8,6 @@
 4. [Project Structure](#-project-structure)
 5. [Lab Tasks](#-lab-tasks)
 6. [Results & Analysis](#-results--analysis)
-7. [Deliverables](#-deliverables)
-8. [Academic Integrity](#-academic-integrity)
-9. [Submission](#-submission)
 
 ---
 
