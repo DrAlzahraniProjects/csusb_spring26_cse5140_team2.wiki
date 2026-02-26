@@ -107,9 +107,9 @@ Strict separation prevents leakage.
 
 Feature engineering transforms raw inputs into meaningful structured predictors.
 
-### Feature Families
-<img width="1536" height="1024" alt="ChatGPT Image Feb 26, 2026, 09_40_09 AM" src="https://github.com/user-attachments/assets/1f19d753-375e-471f-8716-3b579af6ef5c" />
+<img width="768" height="512" alt="ChatGPT Image Feb 26, 2026, 09_40_09 AM" src="https://github.com/user-attachments/assets/1f19d753-375e-471f-8716-3b579af6ef5c" />
 
+### Feature Families
 #### Temporal Features
 - Hour of day  
 - Day of week  
