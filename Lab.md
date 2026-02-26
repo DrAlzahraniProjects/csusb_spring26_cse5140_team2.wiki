@@ -1,8 +1,24 @@
 # 🧪 Lab – CSE 5140 (Spring 2026) – Team 2
 
-Welcome to the Lab page for **CSE 5140 – Artificial Intelligence**  
-California State University, San Bernardino  
-Spring 2026 – Team 2
+## 📑 Table of Contents
+
+1. [Phase 1 Flowchart](#phase-1-flowchart)
+2. [Overview](#-overview)
+3. [Lab Environment Setup](#-lab-environment-setup)
+4. [Project Structure](#-project-structure)
+5. [Lab Tasks](#-lab-tasks)
+6. [Results & Analysis](#-results--analysis)
+7. [Deliverables](#-deliverables)
+8. [Academic Integrity](#-academic-integrity)
+9. [Submission](#-submission)
+
+---
+
+## 🖼 Phase 1 Flowchart
+
+<p align="center">
+  <img width="384" height="576" alt="Phase 1 flowchart" src="https://github.com/user-attachments/assets/cd1c9f95-f04a-4ee5-ab98-7c4482b58a4e" />
+</p>
 
 ---
 
@@ -146,48 +162,7 @@ Include:
 - Model limitations
 - Possible improvements
 
----
 
-## 📈 Visualization Example
-
-```python
-import matplotlib.pyplot as plt
-
-plt.plot(history.history['loss'])
-plt.title('Model Loss')
-plt.xlabel('Epoch')
-plt.ylabel('Loss')
-plt.show()
-```
 
 ---
 
-## 📝 Deliverables
-
-Each lab submission must include:
-
-- ✔ Completed notebook/script
-- ✔ Clean and commented code
-- ✔ Visualizations
-- ✔ Written analysis
-- ✔ Conclusion section
-
----
-
-## 📚 Academic Integrity
-
-All submitted work must be original.  
-Collaboration is allowed for discussion, but code submissions must be your own.
-
----
-
-## 👥 Team Members
-
-- Member 1
-- Member 2
-- Member 3
-- Member 4
-
----
-
----
