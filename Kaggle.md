@@ -117,12 +117,12 @@ Popular libraries already installed:
 No need to install anything on your laptop.
 
 Example:
-"""python
+<pre>```python
 import pandas as pd
 
 df = pd.read_csv('/kaggle/input/titanic/train.csv')
 df.head()
-"""
+```</pre>
 4️⃣ Courses (Very Beginner Friendly)
 
 Kaggle offers short free courses:
@@ -223,11 +223,11 @@ Example: Titanic dataset
 
 Step 2 – Explore the Data
 
-"""python
+<pre>```python
 df.info()
 df.describe()
 df.isnull().sum()
-"""
+```</pre>
 Step 3 – Clean the Data
 
 * Fill missing values
@@ -237,16 +237,16 @@ Step 3 – Clean the Data
 * Encode categorical variables
 
 Step 4 – Build a Model
-"""python
+```python
 from sklearn.ensemble import RandomForestClassifier
 
 model = RandomForestClassifier()
 model.fit(X_train, y_train)
-"""
+```</pre>
 Step 5 – Evaluate Model
-"""Python
+<pre>```python
 model.score(X_test, y_test)
-"""
+```</pre>
 Step 6 – Submit Predictions (for competitions)
 🏅 Kaggle Ranking System
 
