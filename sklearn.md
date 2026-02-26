@@ -9,7 +9,7 @@ Given that this project is involving a neural network, it will be utilizing skle
 Below are examples of sklearn being used
 
 Here's one for data splits
-```
+```python
 from sklearn.model_selection import train_test_split
 from sklearn.datasets import load_iris
 
@@ -28,7 +28,7 @@ print("Test size:", X_test.shape)
 ```
 
 And another for linear regression
-```
+```python
 import numpy as np
 from sklearn.datasets import fetch_california_housing
 from sklearn.model_selection import train_test_split
