@@ -1,5 +1,9 @@
 # 🧪 Lab – CSE 5140 (Spring 2026) – Team 2
 
+<table style="width: 100%;">
+<tr>
+<td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
+
 ## 📑 Table of Contents
 
 1. [Phase 1 Flowchart](#phase-1-flowchart)
@@ -10,6 +14,8 @@
 6. [Results & Analysis](#-results--analysis)
 
 ---
+</td>
+<td style="text-align: center; width: 50%; font-size: 18px;">
 
 ## 🖼 Phase 1 Flowchart
 
@@ -17,6 +23,9 @@
   <img width="384" height="576" alt="Phase 1 flowchart" src="https://github.com/user-attachments/assets/cd1c9f95-f04a-4ee5-ab98-7c4482b58a4e" />
 </p>
 
+</td>
+</tr>
+</table>
 ---
 
 ## 📌 Overview
