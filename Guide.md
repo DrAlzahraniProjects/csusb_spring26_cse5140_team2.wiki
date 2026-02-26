@@ -155,6 +155,10 @@ A simple benchmark model for comparison.
 
 If the neural network does not outperform the baseline, its complexity may not be justified.
 
+
+<img width="768" height="512" alt="ChatGPT Image Feb 26, 2026, 09_54_00 AM" src="https://github.com/user-attachments/assets/f51b26fc-d803-4037-882e-46e215f1b75d" />
+
+
 ---
 
 # Step 2: Neural Network Implementation  
