@@ -226,7 +226,8 @@ Repeated evaluation on holdout data causes leakage.
 
 ### Flowchart Of Neural Network Workflow 
 
-![Uploading ChatGPT Image Feb 26, 2026, 09_49_15 AM.png…]()
+
+<img width="768" height="512" alt="ChatGPT Image Feb 26, 2026, 09_49_15 AM" src="https://github.com/user-attachments/assets/44dbf2b2-87c1-4d3d-86d2-0dee60d46a1a" />
 
 
 # Step 3: Analysis & Finalization  
