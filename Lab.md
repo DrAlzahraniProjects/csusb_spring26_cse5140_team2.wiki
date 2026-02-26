@@ -124,18 +124,23 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 Implement and compare models such as:
 
-- Logistic Regression
-- Decision Trees
-- Random Forest
+- Linear Regression 
+- Lasso Regression (with cross validation)
+- Ridge Regression (with cross validation)
 - Neural Networks
 
 Example:
 
 ```python
-from sklearn.tree import DecisionTreeClassifier
+from sklearn.linear_model import RidgeCV
 
-model = DecisionTreeClassifier()
-model.fit(X_train, y_train)
+ridge_cv = RidgeCV(
+    alphas=alphas,                 # Candidate alpha values to evaluate
+    cv=5,                          # 5-fold cross-validation
+    scoring="neg_mean_squared_error"  # Use negative MSE (sklearn maximizes score)
+)
+
+ridge_cv.fit(x_Linear, y_train_log)
 ```
 
 ---
@@ -144,16 +149,19 @@ model.fit(X_train, y_train)
 
 Evaluate models using:
 
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Confusion Matrix
+- Mean Absolute Error (MAE)
+- Mean Squared Error (MSE)
+- Root Mean Squared Error (RMSE)
+- R^2
 
 ```python
-from sklearn.metrics import classification_report
+from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 
-print(classification_report(y_test, y_pred))
+mse_Ridge = mean_squared_error(y_test_log, y_predRidge)  # calculates the mean squared error on the test set 
+print("Ridge Regression test MSE:", mse_Ridge)
+
+rmse_Ridge = mean_squared_error(y_test_log, y_predRidge, squared = False)  # calculates the root mean squared error on the test set 
+print("Ridge Regression test RMSE:", rmse_Ridge)
 ```
 
 ---
