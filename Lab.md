@@ -171,8 +171,8 @@ print("Ridge Regression test RMSE:", rmse_Ridge)
 Include:
 
 - Performance comparison table
-- Confusion matrix plots
-- Discussion of strengths and weaknesses
+- Hypothesis Test Statistic Table (test statistic: Baseline Performance - NN Performance)
+- Interpretation of Test Statistics 
 - Model limitations
 - Possible improvements
 
