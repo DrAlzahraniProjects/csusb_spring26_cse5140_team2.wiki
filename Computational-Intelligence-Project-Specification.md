@@ -21,7 +21,7 @@ This hands-on team project for CSE 5140 involves designing, implementing, and co
 
 ---
 
-###Overview of Neural Networks, Evolutionary Algorithms, and Fuzzy Systems
+### 💡Overview of Neural Networks, Evolutionary Algorithms, and Fuzzy Systems
 
 Artificial neural networks are information processing systems, whose structure and operation principles are inspired by the nervous system and the brain of animals, and humans. They consist of a large number of fairly simple units, the so-called neurons, which are working in parallel. These neurons communicate by sending information in the form of activation signals, along directed connections, to each other (1, p. 8). 
  
