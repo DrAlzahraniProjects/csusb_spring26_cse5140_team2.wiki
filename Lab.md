@@ -128,13 +128,13 @@ The following columns were removed:
 ## 3.2 Engineered Features
 
 ### Spatial Features
-
+Here we extract more informative spatial features from the original start and end latitude and longitude features.
 - `distance_km`
-- `from_station_idx`
+- `delta_lat`
 - `to_station_idx`
 
 ### Temporal Features
-
+The intuition behind transforming temporal features is to extract information that otherwise is not captured very well by the numeric value attached to the original feature. For example, the hours 23:00 and 0:00 are quite close to each other on a clock but not numerically, or Sunday and Monday may be close to each other on a calendar but not when represented numerically. That is why we chose to use a cyclical time encoding to capture the cyclical nature of time. Furthermore, we also engineered indicator features for periods where high traffic is expected.
 - `hour_sin`
 - `hour_cos`
 - `is_rush_hour`
