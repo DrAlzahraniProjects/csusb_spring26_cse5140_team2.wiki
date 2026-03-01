@@ -33,26 +33,15 @@ This flowchart represents the structured progression from data preparation to fi
 
 Before beginning implementation, understand the following foundational concepts:
 
-## 🔹 Empirical Risk
-The average prediction error of a model on observed training data.
-
-## 🔹 Data Leakage
-When information from validation or test data unintentionally influences model training.
-
-## 🔹 Baseline Model
-A simple reference model used to evaluate whether more complex models provide meaningful improvements.
-
-## 🔹 Feature Engineering
-The process of transforming raw data into structured input variables that better represent meaningful patterns.
-
-## 🔹 Regularization
-Techniques used to prevent overfitting by controlling model complexity.
-
-## 🔹 Overfitting
-When a model performs well on training data but poorly on unseen data.
-
-## 🔹 Holdout Set
-A portion of data reserved exclusively for final evaluation.
+| Concept            | Definition                                                                 |
+|--------------------|----------------------------------------------------------------------------|
+| Empirical Risk     | The average prediction error of a model on observed training data.        |
+| Data Leakage       | When validation or test data unintentionally influences model training.   |
+| Baseline Model     | A simple reference model used to compare improvements from complex models.|
+| Feature Engineering| Transforming raw data into structured input variables representing patterns.|
+| Regularization     | Techniques to prevent overfitting by controlling model complexity.        |
+| Overfitting        | When a model performs well on training data but poorly on unseen data.    |
+| Holdout Set        | A portion of data reserved exclusively for final evaluation.              |
 
 ---
 
