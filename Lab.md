@@ -4,15 +4,27 @@
 <tr>
 <td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
 
-## 📑 Table of Contents
+# 📑 Table of Contents
 
-1. [Phase 1 Flowchart](#phase-1-flowchart)
-2. [Overview](#-overview)
-3. [Lab Environment Setup](#-lab-environment-setup)
-4. [Project Structure](#-project-structure)
-5. [Lab Tasks](#-lab-tasks)
-6. [Results & Analysis](#-results--analysis)
-
+1. [Lab Overview](#-1-lab-overview)  
+2. [Data Preparation](#-2-data-preparation)  
+   - [Reproducibility](#21-reproducibility)  
+   - [Data Splitting Strategy](#22-data-splitting-strategy)  
+3. [Feature Engineering](#-3-feature-engineering)  
+   - [Dropped Columns](#31-dropped-columns)  
+   - [Engineered Features](#32-engineered-features)  
+4. [Baseline Models](#-4-baseline-models)  
+5. [Neural Network Model](#-5-neural-network-model)  
+   - [Architecture](#51-architecture)  
+   - [Model Implementation](#52-model-implementation)  
+   - [Optimizer Configuration](#53-optimizer-configuration)  
+   - [Training Loop](#54-training-loop)  
+6. [Hyperparameter Tuning](#-6-hyperparameter-tuning)  
+7. [Final Holdout Evaluation](#-7-final-holdout-evaluation)  
+8. [Permutation Feature Importance](#-8-permutation-feature-importance)  
+9. [Hypothesis Testing](#-9-hypothesis-testing)  
+10. [Final Conclusions](#-10-final-conclusions)  
+11. [Key Lessons](#-key-lessons)  
 ---
 </td>
 <td style="text-align: center; width: 50%; font-size: 18px;">
