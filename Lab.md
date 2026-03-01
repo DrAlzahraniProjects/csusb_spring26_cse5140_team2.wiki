@@ -166,6 +166,37 @@ $$y = \log(\text{trip duration})$$
 
 $$Loss = \sum (y_i - \hat{y}_i)^2 + \alpha \sum \beta_j^2$$
 
+### Implementation of Ridge Regression with Cross Validation for tuning $$\alpha$$
+```python
+# Create a grid of alpha values (regularization strengths)
+# Log-spaced from 10^-3 to 10^3 with 50 candidate values
+alphas = np.logspace(-3, 3, 50)
+
+# Initialize Ridge regression with built-in cross-validation
+ridge_cv = RidgeCV(
+    alphas=alphas,                 # Candidate alpha values to evaluate
+    cv=5,                          # 5-fold cross-validation
+    scoring="neg_mean_squared_error"  # Use negative MSE (sklearn maximizes score)
+)
+
+# Fit Ridge model on training data (log-transformed target)
+ridge_cv.fit(x_Linear, y_train_log)
+
+# Print the alpha value that achieved the best cross-validation performance
+print("Best alpha selected:", ridge_cv.alpha_)
+
+# Compute and print R² on the training data
+print("R^2 value is:", ridge_cv.score(x_Linear, y_train_log))
+
+# Evaluate on test set
+y_predRidge = ridge_cv.predict(x_Linear_test)
+
+mse_Ridge = mean_squared_error(y_test_log, y_predRidge)
+print("Ridge Regression test MSE:", mse_Ridge)
+
+rmse_Ridge = mean_squared_error(y_test_log, y_predRidge, squared=False)
+print("Ridge Regression test RMSE:", rmse_Ridge)
+```
 ---
 
 ## Lasso Loss Function
