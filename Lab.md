@@ -199,10 +199,42 @@ print("Ridge Regression test RMSE:", rmse_Ridge)
 ```
 ---
 
-## Lasso Loss Function
 
 $$Loss = \sum (y_i - \hat{y}_i)^2 + \alpha \sum |\beta_j|$$
 
+#### Implementation of Lasso Regression 
+
+```python
+# Create a grid of alpha values (regularization strengths)
+# Log-spaced from 10^-3 to 10^3 with 50 candidate values
+alphas = np.logspace(-3, 3, 50)
+
+# Initialize Lasso regression with built-in cross-validation
+lasso_cv = LassoCV(
+    alphas=alphas,                  # Candidate alpha values
+    cv=5,                           # 5-fold cross-validation
+    random_state=SEED,
+    max_iter=10000
+)
+
+# Fit Lasso model on training data (log-transformed target)
+lasso_cv.fit(x_Linear, y_train_log)
+
+# Print best alpha selected by cross-validation
+print("Best alpha selected:", lasso_cv.alpha_)
+
+# Compute and print R² on training data
+print("R^2 value is:", lasso_cv.score(x_Linear, y_train_log))
+
+# Evaluate on test set
+y_predLasso = lasso_cv.predict(x_Linear_test)
+
+mse_Lasso = mean_squared_error(y_test_log, y_predLasso)
+print("Lasso Regression test MSE:", mse_Lasso)
+
+rmse_Lasso = mean_squared_error(y_test_log, y_predLasso, squared=False)
+print("Lasso Regression test RMSE:", rmse_Lasso)
+```
 ---
 
 ## Baseline Results (Final Holdout)
