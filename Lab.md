@@ -166,7 +166,7 @@ $$y = \log(\text{trip duration})$$
 
 $$Loss = \sum (y_i - \hat{y}_i)^2 + \alpha \sum \beta_j^2$$
 
-### Implementation of Ridge Regression with Cross Validation for tuning $$\alpha$$
+#### Implementation of Ridge Regression with Cross Validation for tuning $$\alpha$$
 ```python
 # Create a grid of alpha values (regularization strengths)
 # Log-spaced from 10^-3 to 10^3 with 50 candidate values
