@@ -158,7 +158,7 @@ We trained the following baseline models:
 
 ### Target Variable
 
-\[y = \log(\text{trip duration})\]
+$$y = \log(\text{trip duration})$$
 
 ---
 
