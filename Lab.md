@@ -28,155 +28,352 @@
 </table>
 ---
 
-## 📌 Overview
-
-This lab focuses on implementing, analyzing, and evaluating AI models and techniques discussed in class.  
-Each lab will involve:
-
-- Data preprocessing
-- Model implementation
-- Performance evaluation
-- Analysis and discussion of results
-- Documentation of findings
-
-All work should be properly structured, reproducible, and clearly documented.
+# 🧪 Lab: Neural Network Analysis for Trip Duration Prediction
 
 ---
 
-## 🛠 Lab Environment Setup
-
-### 1️⃣ Requirements
-
-Ensure the following tools are installed:
-
-- Python 3.10+
-- pip
-- Jupyter Notebook or VS Code
-- Git
-
-### 2️⃣ Install Required Libraries
-
-```bash
-pip install numpy pandas matplotlib seaborn scikit-learn jupyter
-```
-
-If deep learning is required:
-
-```bash
-pip install torch torchvision
-```
+## 👥 Team Information
+**Course:** CSE 5140  
+**Semester:** Spring 2026  
+**Project:** Trip Duration Prediction  
+**Model Type:** Regression (Neural Network vs Linear Baselines)
 
 ---
 
-## 📂 Project Structure
+# 📌 1. Lab Overview
 
-```
-project/
-│
-├── data/                 # Dataset files
-├── notebooks/            # Jupyter notebooks
-├── src/                  # Python scripts
-├── results/              # Model outputs and plots
-├── README.md
-└── requirements.txt
-```
+In this lab, we build and evaluate a **Neural Network regression model** to predict the **log-transformed trip duration** using engineered spatial and temporal features.
+
+This lab demonstrates:
+
+- Reproducible experimentation
+- Proper train/validation/holdout splitting
+- Feature engineering for tabular data
+- Baseline linear modeling
+- Neural network architecture design
+- Hyperparameter tuning
+- Final holdout evaluation
+- Permutation feature importance
+- Statistical hypothesis testing
 
 ---
 
-## 🧠 Lab Tasks
+# 📂 2. Data Preparation
 
-### 🔹 Task 1: Data Loading & Exploration
+## 2.1 Reproducibility
 
-- Load dataset
-- Display summary statistics
-- Check for missing values
-- Visualize feature distributions
-
-Example:
+To ensure consistent results across runs, we fix random seeds across all libraries.
 
 ```python
-import pandas as pd
-
-df = pd.read_csv("data/dataset.csv")
-df.head()
+SEED = 42
+random.seed(SEED)
+np.random.seed(SEED)
+torch.manual_seed(SEED)
+torch.cuda.manual_seed_all(SEED)
+torch.backends.cudnn.deterministic = True
+torch.backends.cudnn.benchmark = False
 ```
 
 ---
 
-### 🔹 Task 2: Data Preprocessing
+## 2.2 Data Splitting Strategy
 
-- Handle missing values
-- Normalize/standardize features
-- Encode categorical variables
-- Split dataset (Train/Test)
+We enforce strict separation:
+
+- **50% → Final Holdout (never used during model development)**
+- **50% → Model Development**
+  - Training Set
+  - Validation Set
 
 ```python
-from sklearn.model_selection import train_test_split
-
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
+df, df_final_holdout = train_test_split(
+    df,
+    test_size=0.5,
+    random_state=SEED
 )
 ```
 
+This prevents data leakage and ensures unbiased final evaluation.
+
 ---
 
-### 🔹 Task 3: Model Implementation
+# 🛠 3. Feature Engineering
 
-Implement and compare models such as:
+## 3.1 Dropped Columns
 
-- Linear Regression 
-- Lasso Regression (with cross validation)
-- Ridge Regression (with cross validation)
-- Neural Networks
+The following columns were removed:
 
-Example:
+- `trip_id`
+- `starttime`
+- `stoptime`
+
+**Reason:**
+- Prevent leakage
+- Remove non-predictive identifiers
+
+---
+
+## 3.2 Engineered Features
+
+### Spatial Features
+
+- `distance_km`
+- `from_station_idx`
+- `to_station_idx`
+
+### Temporal Features
+
+- `hour_sin`
+- `hour_cos`
+- `is_rush_hour`
+
+These features capture:
+
+- Physical travel distance
+- Station-level behavior
+- Cyclical time-of-day patterns
+- Rush hour congestion
+
+---
+
+# 📊 4. Baseline Models
+
+We trained the following baseline models:
+
+- Linear Regression
+- Ridge Regression (L2 Regularization)
+- Lasso Regression (L1 Regularization)
+
+### Target Variable
+
+\[
+y = \log(\text{trip duration})
+\]
+
+---
+
+## Ridge Loss Function
+
+\[
+Loss = \sum (y_i - \hat{y}_i)^2 + \alpha \sum \beta_j^2
+\]
+
+---
+
+## Lasso Loss Function
+
+\[
+Loss = \sum (y_i - \hat{y}_i)^2 + \alpha \sum |\beta_j|
+\]
+
+---
+
+## Baseline Results (Final Holdout)
+
+| Model  | RMSE | MAE | R² |
+|--------|------|------|------|
+| Linear | ≈ 0.333 | ≈ 0.247 | ≈ 0.64 |
+| Ridge  | ≈ 0.333 | ≈ 0.247 | ≈ 0.64 |
+| Lasso  | ≈ 0.333 | ≈ 0.247 | ≈ 0.64 |
+
+### Observation
+
+Regularization did not significantly change performance.  
+The dataset exhibits largely linear structure.
+
+---
+
+# 🧠 5. Neural Network Model
+
+## 5.1 Architecture
+
+```
+Input → 128 → 64 → 1
+```
+
+- Activation: ReLU  
+- Dropout: 0.3  
+- Output: Single regression value  
+
+---
+
+## 5.2 Model Implementation
 
 ```python
-from sklearn.linear_model import RidgeCV
+class TripDurationNN(nn.Module):
+    def __init__(self, input_dim):
+        super().__init__()
+        self.model = nn.Sequential(
+            nn.Linear(input_dim, 128),
+            nn.ReLU(),
+            nn.Dropout(0.3),
+            nn.Linear(128, 64),
+            nn.ReLU(),
+            nn.Dropout(0.3),
+            nn.Linear(64, 1)
+        )
 
-ridge_cv = RidgeCV(
-    alphas=alphas,                 # Candidate alpha values to evaluate
-    cv=5,                          # 5-fold cross-validation
-    scoring="neg_mean_squared_error"  # Use negative MSE (sklearn maximizes score)
+    def forward(self, x):
+        return self.model(x)
+```
+
+---
+
+## 5.3 Optimizer Configuration
+
+```python
+optimizer = torch.optim.Adam(
+    model.parameters(),
+    lr=1e-3,
+    weight_decay=1e-4
 )
-
-ridge_cv.fit(x_Linear, y_train_log)
 ```
+
+- Optimizer: Adam  
+- Learning Rate: 0.001  
+- Weight Decay: 0.0001  
+- Batch Size: 256  
 
 ---
 
-### 🔹 Task 4: Evaluation
-
-Evaluate models using:
-
-- Mean Absolute Error (MAE)
-- Mean Squared Error (MSE)
-- Root Mean Squared Error (RMSE)
-- R^2
+## 5.4 Training Loop
 
 ```python
-from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+for epoch in range(num_epochs):
+    model.train()
+    for X_batch, y_batch in train_loader:
+        optimizer.zero_grad()
+        outputs = model(X_batch)
+        loss = criterion(outputs, y_batch)
+        loss.backward()
+        optimizer.step()
+```
 
-mse_Ridge = mean_squared_error(y_test_log, y_predRidge)  # calculates the mean squared error on the test set 
-print("Ridge Regression test MSE:", mse_Ridge)
+Validation loss was monitored separately.
 
-rmse_Ridge = mean_squared_error(y_test_log, y_predRidge, squared = False)  # calculates the root mean squared error on the test set 
-print("Ridge Regression test RMSE:", rmse_Ridge)
+---
+
+# 🔎 6. Hyperparameter Tuning
+
+We performed:
+
+- 30-trial Random Search
+- Tuned:
+  - Hidden dimension
+  - Dropout
+  - Learning rate
+  - Weight decay
+
+Only the validation set was used during tuning.  
+The final holdout set remained untouched.
+
+---
+
+## Best Configuration
+
+| Parameter | Value |
+|-----------|--------|
+| Hidden Dimension | 256 |
+| Dropout | 0.2 |
+| Learning Rate | 0.0001 |
+| Weight Decay | 0.001 |
+
+Best validation MSE (log space):
+
+```
+0.07835
 ```
 
 ---
 
-## 📊 Results & Analysis
+# 🧪 7. Final Holdout Evaluation
 
-Include:
+Procedure:
 
-- Performance comparison table
-- Hypothesis Test Statistic Table (test statistic: Baseline Performance - NN Performance)
-- Interpretation of Test Statistics 
-- Model limitations
-- Possible improvements
+1. Load best tuned model  
+2. Evaluate once on untouched holdout set  
+3. Compute final RMSE  
 
+No additional tuning was performed after evaluation.
 
+This guarantees an unbiased performance estimate.
 
 ---
 
+# 📈 8. Permutation Feature Importance
+
+**Method:**
+
+1. Shuffle one feature at a time  
+2. Measure increase in RMSE  
+3. Do not retrain the model  
+
+### Key Finding
+
+`distance_km` is the most important feature.
+
+This confirms:
+
+- Travel distance is the dominant predictor of duration  
+- Other engineered features provide secondary refinements  
+
+---
+
+# 📐 9. Hypothesis Testing
+
+## Hypotheses
+
+\[
+H_0: \text{Neural Network and Ridge have equal prediction error}
+\]
+
+\[
+H_1: \text{Neural Network has lower prediction error}
+\]
+
+---
+
+## Statistical Test
+
+- Paired t-test  
+- Per-sample absolute log errors  
+- Final holdout set only  
+
+### Decision Rule
+
+Reject \(H_0\) if:
+
+- Mean error difference > 0  
+- One-sided p-value < 0.05  
+
+---
+
+## Conclusion
+
+The Neural Network significantly outperforms baseline linear models.
+
+This indicates:
+
+- Nonlinear interactions improve prediction accuracy  
+- Increased model capacity provides measurable benefit  
+
+---
+
+# 🏁 10. Final Conclusions
+
+- Baseline linear models provide a strong benchmark.  
+- Neural networks improve performance via nonlinear modeling.  
+- Proper holdout separation prevents leakage.  
+- Hyperparameter tuning significantly impacts performance.  
+- Distance is the primary predictive feature.  
+- Statistical testing validates model improvement.  
+
+---
+
+# 📚 Key Lessons
+
+- Always maintain a strict final holdout set.  
+- Feature engineering is critical for tabular models.  
+- Regularization must be justified with performance evidence.  
+- Neural networks require structured tuning.  
+- Statistical validation strengthens experimental claims.  
