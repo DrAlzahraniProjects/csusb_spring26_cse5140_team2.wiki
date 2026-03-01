@@ -162,10 +162,13 @@ $$y = \log(\text{trip duration})$$
 
 ---
 
-## Ridge Loss Function
+## Ridge Regression Loss Function
 
 $$Loss = \sum (y_i - \hat{y}_i)^2 + \alpha \sum \beta_j^2$$
 
+- **Ridge Regression** is a linear regression method that adds **L2 regularization**, penalizing large coefficients to reduce overfitting and improve generalization.
+
+- It is especially useful when features are highly correlated, as it shrinks coefficients toward zero (but not exactly zero), helping stabilize the model without performing feature selection.
 #### Implementation of Ridge Regression with Cross Validation for tuning $$\alpha$$
 ```python
 # Create a grid of alpha values (regularization strengths)
@@ -199,9 +202,12 @@ print("Ridge Regression test RMSE:", rmse_Ridge)
 ```
 ---
 
-
+## Lasso Loss Function
 $$Loss = \sum (y_i - \hat{y}_i)^2 + \alpha \sum |\beta_j|$$
+- **Lasso Regression** is a linear regression method that adds **L1 regularization**, penalizing the absolute values of coefficients to reduce overfitting and improve model simplicity.
 
+- Unlike Ridge, Lasso can shrink some coefficients exactly to zero, effectively performing **automatic feature selection** and producing a more interpretable model.
+ 
 #### Implementation of Lasso Regression 
 
 ```python
