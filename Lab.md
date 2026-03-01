@@ -164,17 +164,13 @@ $$y = \log(\text{trip duration})$$
 
 ## Ridge Loss Function
 
-\[
-Loss = \sum (y_i - \hat{y}_i)^2 + \alpha \sum \beta_j^2
-\]
+$$Loss = \sum (y_i - \hat{y}_i)^2 + \alpha \sum \beta_j^2$$
 
 ---
 
 ## Lasso Loss Function
 
-\[
-Loss = \sum (y_i - \hat{y}_i)^2 + \alpha \sum |\beta_j|
-\]
+$$Loss = \sum (y_i - \hat{y}_i)^2 + \alpha \sum |\beta_j|$$
 
 ---
 
