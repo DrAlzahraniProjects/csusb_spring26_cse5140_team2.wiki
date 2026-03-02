@@ -22,7 +22,7 @@ The primary objectives are:
 
 # 📑 Table of Contents
 
-1. [Step 1: Data Preparation & Baseline](#-1-step-1-data-preperation--baseline)
+1. [Step 1: Data Preparation & Baseline](#-1-step-1-data-preparation--baseline)
    - [Data Setup](#11-data-setup)
    - [Feature Engineering](#12-feature-engineering)
    - [Baseline Model](#13-baseline-model)
@@ -30,12 +30,12 @@ The primary objectives are:
    - [Architecture Design](#21-architecture-design)
    - [Hyperparameter Tuning](#22-hyperparamter-tuning)
    - [Model Evaluation](#23-model-evaluation)
-3. [Step 3: Analysis & Finalization](#-3-step-3-Analysis--Finalization)  
+3. [Step 3: Analysis & Finalization](#-3-step-3-analysis--finalization)  
    - [Feature Importance](#31-feature-importance)  
    - [Hypothesis Testing (H1)](#32-hypothesis-testing-(h1))
    - [Notebook Finalization](#33-notebook-finalization)
-4. [Success Criteria](#-4-success-criteria)
-5. [Final Goal](#-5-final-goal)
+4. [Success Criteria](#4-success-criteria)
+5. [Final Goal](#5-final-goal)
 
 ---
 </td>
