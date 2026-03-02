@@ -88,7 +88,7 @@ torch.backends.cudnn.benchmark = False
 
 ---
 
-## 2.2 Data Splitting Strategy
+## 1.1 Data Splitting Strategy
 
 We enforce strict separation:
 
@@ -96,12 +96,36 @@ We enforce strict separation:
 - **50% → Model Development**
   - Training Set
   - Validation Set
+```python
+# Separate features (X) from the target variable.
+# Drop 'tripduration', 'trip_id', 'starttime', and 'stoptime' so it is not used as an input feature.
+x = df.drop(columns = ['tripduration','trip_id','starttime','stoptime'])
+
+# Extract target variable (trip duration).
+# This will be used as the response variable for modeling.
+y = df['tripduration']
+```
+
 
 ```python
-df, df_final_holdout = train_test_split(
-    df,
-    test_size=0.5,
-    random_state=SEED
+# Split the dataset into training and testing subsets.
+# - x_train, y_train: used for model training
+# - x_val, y_val: used for validation and tuning
+# - x_test, y_test: final testing during development
+# First split: 70% train, 30% temp (val + test)
+x_train, x_temp, y_train, y_temp = train_test_split(
+    x, y,
+    test_size=0.30,
+    random_state=42,
+    shuffle=True
+)
+
+# Second split: split 30% into 15% val, 15% test
+x_val, x_test, y_val, y_test = train_test_split(
+    x_temp, y_temp,
+    test_size=0.50,   # 50% of 30% = 15%
+    random_state=42,
+    shuffle=True
 )
 ```
 
