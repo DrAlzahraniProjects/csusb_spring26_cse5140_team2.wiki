@@ -398,13 +398,9 @@ This confirms:
 
 ## Hypotheses
 
-\[
-H_0: \text{Neural Network and Ridge have equal prediction error}
-\]
+$H_0: \text{Neural Network and Ridge have equal prediction error}$
 
-\[
-H_1: \text{Neural Network has lower prediction error}
-\]
+$H_1: \text{Neural Network has lower prediction error}$
 
 ---
 
