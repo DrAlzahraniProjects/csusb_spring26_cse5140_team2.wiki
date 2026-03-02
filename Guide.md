@@ -39,7 +39,7 @@ The primary objectives are:
 <tr>
 <td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
 
-# 📑 Table of Contents
+# 📑 Phase 1: Table of Contents
 
 1. [Step 1: Data Preparation & Baseline](#step-1-data-preparation--baseline)
    - [Data Setup](#11-data-setup)
