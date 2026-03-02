@@ -1,3 +1,11 @@
+CSE 5140 Computational Intelligence Project Guide
+🧠 What Is This Project?
+This project is a structured, research-oriented comparison of the three core Computational Intelligence paradigms:
+
+Neural Networks (NN)
+Evolutionary Algorithms (EA)
+Fuzzy Systems (FS)
+
 # 🧠 Phase 1: Neural Networks Implementation Guide
 
 ---
