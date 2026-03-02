@@ -16,6 +16,31 @@ The primary objectives are:
 - Produce a fully reproducible analysis notebook  
 
 ---
+<table style="width: 100%;">
+<tr>
+<td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
+
+# 📑 Table of Contents
+
+1. [Step 1: Data Preparation & Baseline](#-1-step-1-data-preperation-&-baseline)
+   - [Data Setup](#11-data-setup)
+   - [Feature Engineering](#12-feature-engineering)
+   - [Baseline Model](#13-baseline-model)
+2. [Step 2: Neural Network Implementation](#-2-step-2-neural-network-implentation)  
+   - [Architecture Design](#21-architecture-design)
+   - [Hyperparameter Tuning](#22-hyperparamter-tuning)
+   - [Model Evaluation](#23-model-evaluation)
+3. [Step 3: Analysis & Finalization](#-3-step-3-Analysis-&-Finalization)  
+   - [Feature Importance](#31-feature-importance)  
+   - [Hypothesis Testing (H1)](#32-hypothesis-testing-(h1))
+   - [Notebook Finalization](#33-notebook-finalization)
+4. [Success Criteria](#-4-success-criteria)
+5. [Final Goal](#-5-final-goal)
+
+---
+</td>
+<td style="text-align: center; width: 50%; font-size: 18px;">
+
 
 # 📊 Phase 1 Workflow Overview
 
@@ -26,6 +51,10 @@ The diagram below summarizes the complete Phase 1 pipeline.
 </p>
 
 This flowchart represents the structured progression from data preparation to final evaluation and analysis.
+
+</td>
+</tr>
+</table>
 
 ---
 
