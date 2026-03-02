@@ -343,7 +343,10 @@ By the end of Phase 1, you should have:
 - A reproducible and documented analysis pipeline
 
 # 🧠 Phase 2: Evolutionary Algorithms Implementation Guide
-     Coming Soon
+
+coming soon
+ 
 
 # 🧠 Phase 3: Fuzzy Systems Implementation Guide
-     Coming Soon
+
+coming soon
