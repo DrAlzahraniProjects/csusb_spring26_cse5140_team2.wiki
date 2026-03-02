@@ -88,7 +88,41 @@ torch.backends.cudnn.benchmark = False
 
 ---
 
-## 1.1 Data Splitting Strategy
+## 2.2 Dropped Columns
+
+The following columns were removed from the feature dataset:
+
+- `trip_id`
+- `starttime`
+- `stoptime`
+- `tripduration` *(removed from features only)*
+
+### Reason
+
+- **Prevent data leakage**  
+  The target variable (`tripduration`) must not be included as an input feature during model training.
+
+- **Remove non-predictive identifiers**  
+  `trip_id` is a unique identifier and does not provide useful information for predicting trip duration.
+
+- **Exclude raw timestamp fields**  
+  `starttime` and `stoptime` contain temporal data that may introduce redundancy or unintended leakage unless transformed into engineered features (e.g., hour of day or weekday).
+
+The remaining columns are used as input features (**X**), while `tripduration` is separated as the target variable (**y**).
+
+```python
+# Separate features (X) from the target variable.
+# Drop 'tripduration', 'trip_id', 'starttime', and 'stoptime'
+# so they are not used as input features.
+x = df.drop(columns=['tripduration', 'trip_id', 'starttime', 'stoptime'])
+
+# Extract target variable (trip duration).
+# This will be used as the response variable for modeling.
+y = df['tripduration']
+```
+
+---
+## 2.3 Data Splitting Strategy
 
 We enforce strict separation:
 
@@ -96,16 +130,6 @@ We enforce strict separation:
 - **50% → Model Development**
   - Training Set
   - Validation Set
-```python
-# Separate features (X) from the target variable.
-# Drop 'tripduration', 'trip_id', 'starttime', and 'stoptime' so it is not used as an input feature.
-x = df.drop(columns = ['tripduration','trip_id','starttime','stoptime'])
-
-# Extract target variable (trip duration).
-# This will be used as the response variable for modeling.
-y = df['tripduration']
-```
-
 
 ```python
 # Split the dataset into training and testing subsets.
@@ -134,20 +158,6 @@ This prevents data leakage and ensures unbiased final evaluation.
 ---
 
 # 🛠 3. Feature Engineering
-
-## 3.1 Dropped Columns
-
-The following columns were removed:
-
-- `trip_id`
-- `starttime`
-- `stoptime`
-
-**Reason:**
-- Prevent leakage
-- Remove non-predictive identifiers
-
----
 
 ## 3.2 Engineered Features
 
