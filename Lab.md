@@ -226,7 +226,7 @@ print("Best alpha selected:", ridge_cv.alpha_)
 print("R^2 value is:", ridge_cv.score(x_Linear, y_train_log))
 
 # Evaluate on test set
-y_predRidge = ridge_cv.predict(x_Linear_test)
+y_predRidge = ridge_cv.predict(x_Linear_val)
 
 mse_Ridge = mean_squared_error(y_val_log, y_predRidge)
 print("Ridge Regression test MSE:", mse_Ridge)
@@ -267,7 +267,7 @@ print("Best alpha selected:", lasso_cv.alpha_)
 print("R^2 value is:", lasso_cv.score(x_Linear, y_train_log))
 
 # Evaluate on test set
-y_predLasso = lasso_cv.predict(x_Linear_test)
+y_predLasso = lasso_cv.predict(x_Linear_val)
 
 mse_Lasso = mean_squared_error(y_val_log, y_predLasso)
 print("Lasso Regression test MSE:", mse_Lasso)
