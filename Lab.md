@@ -159,7 +159,7 @@ This prevents data leakage and ensures unbiased final evaluation.
 
 # 🛠 3. Feature Engineering
 
-## 3.2 Engineered Features
+## 3.1 Engineered Features
 
 ### Spatial Features
 Here we extract more informative spatial features from the original start and end latitude and longitude features.
