@@ -228,10 +228,10 @@ print("R^2 value is:", ridge_cv.score(x_Linear, y_train_log))
 # Evaluate on test set
 y_predRidge = ridge_cv.predict(x_Linear_test)
 
-mse_Ridge = mean_squared_error(y_test_log, y_predRidge)
+mse_Ridge = mean_squared_error(y_val_log, y_predRidge)
 print("Ridge Regression test MSE:", mse_Ridge)
 
-rmse_Ridge = mean_squared_error(y_test_log, y_predRidge, squared=False)
+rmse_Ridge = mean_squared_error(y_val_log, y_predRidge, squared=False)
 print("Ridge Regression test RMSE:", rmse_Ridge)
 ```
 ---
@@ -269,10 +269,10 @@ print("R^2 value is:", lasso_cv.score(x_Linear, y_train_log))
 # Evaluate on test set
 y_predLasso = lasso_cv.predict(x_Linear_test)
 
-mse_Lasso = mean_squared_error(y_test_log, y_predLasso)
+mse_Lasso = mean_squared_error(y_val_log, y_predLasso)
 print("Lasso Regression test MSE:", mse_Lasso)
 
-rmse_Lasso = mean_squared_error(y_test_log, y_predLasso, squared=False)
+rmse_Lasso = mean_squared_error(y_val_log, y_predLasso, squared=False)
 print("Lasso Regression test RMSE:", rmse_Lasso)
 ```
 ---
