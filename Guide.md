@@ -344,7 +344,10 @@ By the end of Phase 1, you should have:
 
 # 🧠 Phase 2: Evolutionary Algorithms Implementation Guide
 
-Coming soon!
+**Flow Chart**
+
+<p align="center">
+<img src="https://github.com/Lettie-a-code/CSE-5120_Homework_2_codes_files/blob/main/formatImage3.png">
  
 
 # 🧠 Phase 3: Fuzzy Systems Implementation Guide
