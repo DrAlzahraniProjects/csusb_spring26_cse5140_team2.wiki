@@ -347,7 +347,7 @@ By the end of Phase 1, you should have:
 **Flow Chart**
 
 <p align="center">
-<img src="https://github.com/Lettie-a-code/CSE-5120_Homework_2_codes_files/blob/main/formatImage_5.png">
+<img src="https://github.com/Lettie-a-code/CSE-5120_Homework_2_codes_files/blob/main/flowChart_ea.png">
 
 
 
