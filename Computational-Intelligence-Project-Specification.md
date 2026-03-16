@@ -67,7 +67,7 @@ The FAQ is considered part of the official project specification. In cases of am
 </td>
 <td style="text-align: center; width: 80%; font-size: 18px;">
 
-<img src="https://github.com/Lettie-a-code/CSE-5120_Homework_2_codes_files/blob/main/projectSteps.png"  alt="Project Steps" width="400">
+<img src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/wiki_images/projectSteps.png"  alt="Project Steps" width="400">
 </td>
 </tr>
 </table>
