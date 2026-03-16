@@ -67,68 +67,55 @@ print("Intercept:", model.intercept_)
 ```       
 
 
-## sklearn in Evolutionary Algorithm (Phase 2)
+## Phase 2: sklearn Support for the Evolutionary Algorithm
 
-In Phase 2 of this project, sklearn continues to be used as a supporting library while implementing the Evolutionary Algorithm (EA). While the EA is responsible for optimizing neural network configurations, sklearn is used for data preparation and model evaluation.
+In Phase 2 of the project, sklearn continues to play an important supporting role while the Evolutionary Algorithm (EA) is used to improve neural network configurations. The EA searches for better model settings, while sklearn provides reliable tools for preparing data and evaluating model performance.
 
-Specifically, sklearn is used for:
+Together, these tools help ensure that models are tested in a consistent and fair way.
 
-* dataset splitting for training and validation
-* evaluation metrics used during EA fitness evaluation
-* baseline machine learning models for comparison
+---
 
-These tools allow the Evolutionary Algorithm to evaluate candidate neural networks using standardized machine learning metrics.
+### Data Preparation
 
-## Evaluation Metrics for EA
+Before the Evolutionary Algorithm begins testing different model configurations, the dataset must be organized properly. Sklearn helps divide the dataset into separate portions for training and validation.
 
-During the evolutionary optimization process, sklearn metrics are used to evaluate the performance of candidate models. These metrics act as the **fitness evaluation** for the algorithm.
+This process allows the model to be trained on one portion of the data and evaluated on another portion it has not seen before. Doing this helps prevent overfitting and provides a more accurate measure of how well the model performs.
 
-Two primary metrics used are:
+---
 
-* **R² Score (`r2_score`)** – measures how well predictions match the true values
-* **Mean Absolute Percentage Error (`mean_absolute_percentage_error`)** – measures prediction error as a percentage
+### Model Evaluation
 
-Example:
+During the Evolutionary Algorithm process, many candidate models are generated and tested. To determine which models perform best, sklearn provides evaluation metrics that measure prediction accuracy.
 
-```python
-from sklearn.metrics import r2_score, mean_absolute_percentage_error
+The main evaluation metrics used in this project are:
 
-r2 = r2_score(y_val, predictions)
-mape = mean_absolute_percentage_error(y_val, predictions)
+* **R² (R-squared):** Measures how well the model explains the variation in the data.
+* **Mean Absolute Percentage Error (MAPE):** Measures the average percentage difference between predicted values and actual values.
 
-print("Validation R²:", r2)
-print("Validation MAPE:", mape)
-```
+These metrics allow the project to compare different model configurations in a clear and standardized way.
 
-## Baseline Model for Comparison
+---
 
-Before applying the Evolutionary Algorithm, a traditional machine learning model can be trained using sklearn. This provides a baseline to compare against the EA-optimized neural network.
+### Baseline Models
 
-Example using Random Forest Regression:
+Sklearn is also used to create baseline machine learning models. A baseline model is a standard model used for comparison.
 
-```python
-from sklearn.ensemble import RandomForestRegressor
+By comparing the results of the Evolutionary Algorithm with these baseline models, it becomes easier to determine whether the optimization process improves performance.
 
-model = RandomForestRegressor(
-    n_estimators=20,
-    max_depth=15,
-    random_state=42,
-    n_jobs=-1
-)
+---
 
-model.fit(X_train, y_train)
+### Role of sklearn in the EA Workflow
 
-predictions = model.predict(X_val)
-```
+Within the overall project workflow, sklearn provides the tools needed to support the optimization process.
 
-The predictions are then evaluated using sklearn metrics such as `r2_score` and `mean_absolute_percentage_error`.
+Its main contributions include:
 
-## Role of sklearn in the EA Workflow
+* preparing and organizing the dataset
+* dividing data for training and validation
+* measuring model performance with standardized metrics
+* providing baseline models for comparison
 
-Within the Evolutionary Algorithm workflow, sklearn supports the optimization process by providing:
+While the Evolutionary Algorithm focuses on improving model configurations, sklearn ensures that each model is evaluated consistently and reliably.
 
-* consistent dataset splitting
-* standardized evaluation metrics
-* baseline models for benchmarking
+Together, these tools help create a structured and reproducible machine learning workflow for the project.
 
-While the Evolutionary Algorithm handles mutation, crossover, and population evolution, sklearn ensures that each candidate model is evaluated using reliable and widely used machine learning tools.
