@@ -400,7 +400,7 @@ By the end of Phase 1, you should have:
 </table>
 
 ---
-# 🟢 1. Introduction to Evolutionary Algorithms
+# 🟢Step 1: Introduction to Evolutionary Algorithms
 ## 1.1 What Is an Algorithm?
 
 * ✅ An **algorithm** is a clear, step-by-step set of instructions used to solve a problem.
