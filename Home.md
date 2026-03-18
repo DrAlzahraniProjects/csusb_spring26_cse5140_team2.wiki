@@ -1,7 +1,7 @@
 # 🧠  CSE 5140 – Computational Intelligence Project
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/main/wiki_images/homePageLink.png">
+<img src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/homePageLink.png">
 </p>
 
 ---
