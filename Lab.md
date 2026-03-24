@@ -453,6 +453,7 @@ The neural network performs best because it fits the data more accurately and ca
 
 
 <img width="883" height="658" alt="image" src="https://github.com/user-attachments/assets/eb524273-54f4-420a-84c2-4fc7812ade5a" />
+
 ## MAPE (%) by Model
 
 The figure shows how accurate each model is using **MAPE (Mean Absolute Percentage Error)** — lower is better.
@@ -463,7 +464,9 @@ Key points:
 - This suggests the neural network is **more accurate** at predicting trip duration.
 
 Discussion:
-The neural network clearly performs better than the linear models because it reduces prediction error by a noticeable amount.
+- The neural network clearly performs better than the linear models because it reduces prediction error by a noticeable amount.
+
+
 ---
 
 ## Statistical Test
