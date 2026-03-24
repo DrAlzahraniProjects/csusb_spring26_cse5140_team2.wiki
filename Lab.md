@@ -1,5 +1,10 @@
 # 🧪 Lab – CSE 5140 (Spring 2026) – Team 2
 
+- **[Phase 1: Neural Networks (NN)](#-phase-1-neural-networks-implementation-guide)**
+- **[Phase 2: Evolutionary Algorithms (EA)](#-phase-2-evolutionary-algorithms-implementation-guide)**
+- **[Phase 3: Fuzzy Systems (FS)](#-phase-3-fuzzy-systems-implementation-guide)**
+
+
 <table style="width: 100%;">
 <tr>
 <td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
@@ -513,3 +518,14 @@ This indicates:
 - Regularization must be justified with performance evidence.  
 - Neural networks require structured tuning.  
 - Statistical validation strengthens experimental claims.  
+
+---
+
+
+# Phase 2 Evolutionary Algorithms
+coming soon
+
+---
+
+# Phase 3 fuzzy systems implementation
+coming soon
