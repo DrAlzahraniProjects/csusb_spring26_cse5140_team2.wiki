@@ -437,6 +437,34 @@ $H_0: \text{Neural Network and Ridge have equal prediction error}$
 $H_1: \text{Neural Network has lower prediction error}$
 
 ---
+<img width="883" height="658" alt="image" src="https://github.com/user-attachments/assets/64eff474-e4dd-48f4-ba92-9255b8a3973f" />
+
+## R² (log) by Model
+
+The figure shows how well each model explains the variation in trip duration using R² (higher is better).
+
+Key points:
+- **Linear Regression, Ridge, and Lasso** all have similar R² values (~0.64), meaning they explain about **64% of the variance**.
+- The **Neural Network** has a higher R² (~0.74–0.75), so it explains **more of the data’s variation**.
+- This indicates the neural network captures patterns better than the linear models.
+
+Discussion:
+The neural network performs best because it fits the data more accurately and can model **nonlinear relationships**, leading to improved performance.
+
+
+<img width="883" height="658" alt="image" src="https://github.com/user-attachments/assets/eb524273-54f4-420a-84c2-4fc7812ade5a" />
+## MAPE (%) by Model
+
+The figure shows how accurate each model is using **MAPE (Mean Absolute Percentage Error)** — lower is better.
+
+Key points:
+- **Linear Regression, Ridge, and Lasso** all have very similar errors (~29–30%), meaning they perform almost the same.
+- The **Neural Network** has a lower MAPE (~22–23%), so it makes **smaller prediction errors**.
+- This suggests the neural network is **more accurate** at predicting trip duration.
+
+Discussion:
+The neural network clearly performs better than the linear models because it reduces prediction error by a noticeable amount.
+---
 
 ## Statistical Test
 
