@@ -350,16 +350,16 @@ By the end of Phase 1, you should have:
 
 # 📑 Phase 2: Table of Contents
 
-1. [Step 1: Introduction to Evolutionary Algorithms](#step-1-introduction-to-evolutionary-algorithms)
+1. [Step 1: Introduction to Evolutionary Algorithms](#Step-1-introduction-to-evolutionary-algorithms)
    - [What Is an Algorithm?](#11-what-is-an-algorithm-?)
    - [What Is an Evolutionary Algorithm (EA)?](#12-what-is-an-evolutionary-algorithm-EA-?)
-2. [Step 2: Biological Foundations](#step-2-biological-foundations)
+2. [Step 2: Biological Foundations](#Step-2-biological-foundations)
    - [Natural Selection](#21-natural-selection)
    - [Population](#22-population)
    - [Chromosome and Genes](#23-chromosome-and-genes)
    - [Mutation](#24-mutation)
    - [Crossover](#25-crossover)
-3. [Step 3: Types of Evolutionary Algorithms](#step-3-types-of-evolutionary-algorithms)
+3. [Step 3: Types of Evolutionary Algorithms](#Step-3-types-of-evolutionary-algorithms)
    - [Genetic Algorithms (GA)](#31-genetic-algorithms-GA)  
    - [Genetic Programming (GP)](#32-hypothesis-testing-GP)
    - [Evolution Strategies (ES)](#33-evolution-strategies-ES)
@@ -399,7 +399,7 @@ By the end of Phase 1, you should have:
 </tr>
 </table>
 
-# step-1-introduction-to-evolutionary-algorithms
+# Step-1-introduction-to-evolutionary-algorithms
 
 ## what-is-an-algorithm-?
 
@@ -411,7 +411,7 @@ By the end of Phase 1, you should have:
 
 ----
 
-# step-2-biological-foundations
+# Step-2-biological-foundations
 
 <table style="width: 100%;">
 <tr>
@@ -442,7 +442,7 @@ By the end of Phase 1, you should have:
 </tr>
 </table>
 
-#step-3-types-of-evolutionary-algorithms
+# Step-3-types-of-evolutionary-algorithms
 
 <table style="width: 100%;">
 <tr>
