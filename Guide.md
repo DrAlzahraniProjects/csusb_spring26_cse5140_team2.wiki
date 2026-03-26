@@ -399,7 +399,7 @@ By the end of Phase 1, you should have:
 </tr>
 </table>
 
-# Step 1 Introduction to Evolutionary Algorithms
+# 🧠Step 1 Introduction to Evolutionary Algorithms
 
 ## What is an Algorithm?
 
@@ -409,12 +409,15 @@ By the end of Phase 1, you should have:
 
 👉 An **evolutionary algorithm** is a way for a computer to solve problems by copying how living things evolve over time.
 
-# Step 2: Biological Foundations
+----
+
+# 🧠Step 2: Biological Foundations
+
 <table style="width: 100%;">
 <tr>
 <td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
 
-### Biological Foundations
+### Biological Evolutionary Concepts
 
 👉 **Natural Selection:** The process of choosing the best solutions.
 
@@ -432,7 +435,6 @@ By the end of Phase 1, you should have:
 </td>
 <td style="text-align: center; width: 50%; font-size: 18px;">
 
-### Biological Foundations
 
 <img src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/evoAlgo_bioFoundation.png" alt="Biological  implementation steps" width="400">
 
@@ -440,8 +442,31 @@ By the end of Phase 1, you should have:
 </tr>
 </table>
 
+# 🧠Step 3: Types of Evolutionary Algorithms 
+
+<table style="width: 100%;">
+<tr>
+<td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
+
+### Algorithms
+
+👉 **Genetic Algorithms (GA):** Solve problems by evolving coded solutions using selection, crossover, and mutation.
+
+👉 **Genetic Programming(GP):** Evolves computer programs to automatically solve problems.
+
+👉 **Evolutionary Strategies:** Optimizes numerical values by adjusting and improving parameters over time.
+
+</td>
+<td style="text-align: center; width: 50%; font-size: 18px;">
 
 
+<img src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/elvoAlgo_types.png" alt="Algorithms" width="400">
+
+</td>
+</tr>
+</table>
+
+---
 # 🧠 Phase 3: Fuzzy Systems Implementation Guide
 
 Coming soon!
