@@ -399,7 +399,7 @@ By the end of Phase 1, you should have:
 </tr>
 </table>
 
-#Step 1 Introduction to Evolutionary Algorithms
+# Step 1 Introduction to Evolutionary Algorithms
 
 ## What is an Algorithm?
 
@@ -414,16 +414,17 @@ By the end of Phase 1, you should have:
 <tr>
 <td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
 
-###Biological Foundations
+### Biological Foundations
+
 👉 **Natural Selection:** The process of choosing the best solutions.
 
 👉 **Population:** A group of possible solutions to a problem.
 
 👉 **Chromosome** and **Genes:** The way a solution is represented.
 
--Chromosome = a complete solution 
+- Chromosome = a complete solution 
 
--Genes = parts of that solution
+- Genes = parts of that solution
 
 👉 **Mutation:** Small random changes made to a solution.
 
