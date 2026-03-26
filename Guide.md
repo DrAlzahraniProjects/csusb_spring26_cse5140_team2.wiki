@@ -392,7 +392,7 @@ By the end of Phase 1, you should have:
 **Flow Chart**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Lettie-a-code/CSE-5120_Homework_2_codes_files/main/ea_algorithm_rev.png" style="max-width:100%; height:auto;">
+  <img src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/evolAlgo_tableOfContents.png" style="max-width:100%; height:auto;">
 </p> 
 
 </td>
