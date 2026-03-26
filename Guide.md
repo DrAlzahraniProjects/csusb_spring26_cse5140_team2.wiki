@@ -399,19 +399,19 @@ By the end of Phase 1, you should have:
 </tr>
 </table>
 
-# 🧠Step 1 Introduction to Evolutionary Algorithms
+# step-1-introduction-to-evolutionary-algorithms
 
-## What is an Algorithm?
+## what-is-an-algorithm-?
 
 👉 An **algorithm** is a step-by-step process a computer follows to solve a problem or make a decision.
 
-## What is an Evolutionary Algorithm?
+## what-is-an-evolutionary-algorithm-EA-?
 
 👉 An **evolutionary algorithm** is a way for a computer to solve problems by copying how living things evolve over time.
 
 ----
 
-# 🧠Step 2: Biological Foundations
+# step-2-biological-foundations
 
 <table style="width: 100%;">
 <tr>
@@ -442,7 +442,7 @@ By the end of Phase 1, you should have:
 </tr>
 </table>
 
-# 🧠Step 3: Types of Evolutionary Algorithms 
+#step-3-types-of-evolutionary-algorithms
 
 <table style="width: 100%;">
 <tr>
