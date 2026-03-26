@@ -399,6 +399,43 @@ By the end of Phase 1, you should have:
 </tr>
 </table>
 
+#Step 1 Introduction to Evolutionary Algorithms
+
+## What is an Algorithm?
+
+👉 An **algorithm** is a step-by-step process a computer follows to solve a problem or make a decision.
+
+## What is an Evolutionary Algorithm?
+
+👉 An **evolutionary algorithm** is a way for a computer to solve problems by copying how living things evolve over time.
+
+<table style="width: 100%;">
+<tr>
+<td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
+#Step 2: Biological Foundations
+
+👉 **Natural Selection** 
+
+👉 **Population**
+
+👉 **Chromosome** and **Genes**
+
+👉 **Mutation**
+
+👉 **Crossover**
+</td>
+<td style="text-align: center; width: 50%; font-size: 18px;">
+
+### Biological Foundations
+
+<img src="https://github.com/Lettie-a-code/CSE-5120_Homework_2_codes_files/blob/main/OCR_implementationSteps.png" alt="OCR implementation steps" width="400">
+
+</td>
+</tr>
+</table>
+
+
+
 # 🧠 Phase 3: Fuzzy Systems Implementation Guide
 
 Coming soon!
