@@ -409,26 +409,31 @@ By the end of Phase 1, you should have:
 
 👉 An **evolutionary algorithm** is a way for a computer to solve problems by copying how living things evolve over time.
 
+# Step 2: Biological Foundations
 <table style="width: 100%;">
 <tr>
 <td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
-#Step 2: Biological Foundations
 
-👉 **Natural Selection** 
+###Biological Foundations
+👉 **Natural Selection:** The process of choosing the best solutions.
 
-👉 **Population**
+👉 **Population:** A group of possible solutions to a problem.
 
-👉 **Chromosome** and **Genes**
+👉 **Chromosome** and **Genes:** The way a solution is represented.
 
-👉 **Mutation**
+-Chromosome = a complete solution 
 
-👉 **Crossover**
+-Genes = parts of that solution
+
+👉 **Mutation:** Small random changes made to a solution.
+
+👉 **Crossover** Combining parts of two good solutions to create a new one.
 </td>
 <td style="text-align: center; width: 50%; font-size: 18px;">
 
 ### Biological Foundations
 
-<img src="https://github.com/Lettie-a-code/CSE-5120_Homework_2_codes_files/blob/main/OCR_implementationSteps.png" alt="OCR implementation steps" width="400">
+<img src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/evoAlgo_bioFoundation.png" alt="Biological  implementation steps" width="400">
 
 </td>
 </tr>
