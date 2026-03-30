@@ -544,9 +544,9 @@ In this project, the EA is used to search for:
 - the L2 regularization strength
 - and optionally which input features to keep
 
-The project spec says Team 2 should compare CI methods on the Chicago Divvy bike dataset, use the first 1 million rows, keep final experiments reproducible, and compare methods with validation-safe tuning and final test evaluation. fileciteturn0file2 fileciteturn0file1
+The project spec says Team 2 should compare CI methods on the Chicago Divvy bike dataset, use the first 1 million rows, keep final experiments reproducible, and compare methods with validation-safe tuning and final test evaluation. 
 
-The course FAQ also says EA is a good fit when the search space mixes continuous choices and discrete choices, and when feature selection may be combined with hyperparameter tuning. fileciteturn1file0
+The course FAQ also says EA is a good fit when the search space mixes continuous choices and discrete choices, and when feature selection may be combined with hyperparameter tuning.
 
 ## Big-picture flow
 
@@ -639,7 +639,7 @@ print("NROWS:", df.shape[0])
 - `DATA_URL` stores the dataset link.
 - `DATA_HASH` stores a checksum. A checksum is like a fingerprint for the file.
 - `pooch.retrieve(...)` downloads the file and checks that it matches the expected fingerprint.
-- `NROWS = 1_000_000` limits the dataset to the first one million rows, matching the project rule. fileciteturn0file2
+- `NROWS = 1_000_000` limits the dataset to the first one million rows, matching the project rule. 
 - `pd.read_csv(..., compression="gzip")` reads the compressed CSV file.
 - `print(...)` shows how many rows were loaded.
 
@@ -833,7 +833,7 @@ This is the heart of the feature engineering step. It turns raw trip data into m
 
 **Why this analysis matters**
 
-The project plan says Team 2 should create temporal and spatial feature families and then use them in the models. This feature engineering cell does exactly that. fileciteturn0file0
+The project plan says Team 2 should create temporal and spatial feature families and then use them in the models. This feature engineering cell does exactly that. 
 
 ## Cell 14: Build features and separate target
 
@@ -891,9 +891,9 @@ print("Test size:", X_test.shape)
 - Validation data helps pick the best settings during tuning.
 - Test data is saved for final judging at the end.
 
-That matches the course FAQ idea that validation should be used for tuning and the final test set should stay untouched until the end. fileciteturn1file11
+That matches the course FAQ idea that validation should be used for tuning and the final test set should stay untouched until the end.
 
-One thing to notice: this notebook uses a **70 / 15 / 15** split, which matches the project spec example. fileciteturn0file2
+One thing to notice: this notebook uses a **70 / 15 / 15** split, which matches the project spec example. 
 
 ## Cell 17: Random seed tools
 
@@ -991,7 +991,7 @@ def build_model(params, input_dim):
 - `Adam(learning_rate=...)` chooses the learning speed.
 - `model.compile(optimizer=optimizer, loss="mse")` tells the model to minimize mean squared error.
 
-This design follows the project guidance that the neural network should use regularization like dropout and weight decay. fileciteturn0file0 fileciteturn0file1
+This design follows the project guidance that the neural network should use regularization like dropout and weight decay. 
 
 ## Cell 21: EA settings, search space, and genetic operators
 
@@ -1227,9 +1227,9 @@ def crossover(parent1, parent2):
   - For hyperparameters, it swaps values randomly.
   - For the feature mask, it uses one-point crossover, meaning it cuts at one place and swaps the tails.
 
-This matches textbook EA building blocks: encoding, initial population, fitness function, selection, mutation, crossover, and termination criterion. fileciteturn1file3
+This matches textbook EA building blocks: encoding, initial population, fitness function, selection, mutation, crossover, and termination criterion. 
 
-The code uses one-point crossover for feature masks and mutation by flipping bits, which are classic EA ideas. fileciteturn1file17 fileciteturn1file12
+The code uses one-point crossover for feature masks and mutation by flipping bits, which are classic EA ideas.
 
 ## Cell 22: TensorFlow import repeated
 
@@ -1389,7 +1389,7 @@ def evaluate_individual(individual, X_train, y_train, X_val, y_val):
 - Compute validation R² and MAPE.
 - Return `(r2, mape)`.
 
-The notebook uses **validation R² as the main fitness score** and tracks **MAPE** as a second measure. That follows the team plan and FAQ. fileciteturn0file0 fileciteturn1file0
+The notebook uses **validation R² as the main fitness score** and tracks **MAPE** as a second measure. That follows the team plan and FAQ. 
 
 **Important note:** the model is trained with a fixed `epochs=EPOCHS` and no early stopping. That keeps the code simple, but it can increase the risk of overfitting.
 
@@ -1420,7 +1420,7 @@ Tournament selection works like a mini contest.
 - Copy the winner into the selected list.
 - Repeat until enough parents are chosen.
 
-The textbook notes that tournament selection is a common and efficient EA selection method. fileciteturn1file6
+The textbook notes that tournament selection is a common and efficient EA selection method.
 
 ## Cell 30: Utility imports
 
@@ -1528,7 +1528,7 @@ def reproduce(selected, population, fitnesses):
 - After that, mutation is applied.
 - The finished child is added to the new population.
 
-Elitism is one of the standard EA ideas mentioned in the textbook and the course material. fileciteturn1file6
+Elitism is one of the standard EA ideas mentioned in the textbook and the course material.
 
 ## Cell 35: Main evolutionary loop
 
@@ -1743,8 +1743,7 @@ def run_ea():
 - Save the model to `results/best_model.h5`.
 - Save metadata such as best fitness, runtime, evaluation count, hyperparameters, and feature mask into `results/best_model_info.json`.
 
-This follows the project requirement to log convergence, compute usage, and final chosen settings. fileciteturn0file0
-
+This follows the project requirement to log convergence, compute usage, and final chosen settings. 
 **One design choice to notice**
 
 The best final model is retrained on `X_train` only, not on `X_train + X_val`. That is okay, but some teams would retrain on both after tuning to squeeze out a little more performance.
@@ -2001,7 +2000,7 @@ except:
   - a 95% confidence interval
   - a one-sided p-value
 
-This matches the FAQ guidance that performance differences should be checked with repeated evaluation or bootstrap confidence intervals. fileciteturn1file0
+This matches the FAQ guidance that performance differences should be checked with repeated evaluation or bootstrap confidence intervals.
 
 <img width="1206" height="216" alt="image" src="https://github.com/user-attachments/assets/7519fb44-984c-4a45-a00d-ebd9e6903849" />
 
@@ -2131,7 +2130,7 @@ This is the final test-set performance comparison.
   - MAPE on the original scale
 - Then it builds a table called `performance_df`.
 
-The FAQ says R² is good for unitless comparison and MAPE is useful across scales, with care taken for small denominators. This cell follows that advice by masking tiny true values when computing MAPE. fileciteturn1file11
+The FAQ says R² is good for unitless comparison and MAPE is useful across scales, with care taken for small denominators. This cell follows that advice by masking tiny true values when computing MAPE. 
 
 ## Cell 48: Make a bar chart for model comparison
 
@@ -2199,15 +2198,6 @@ Both models demonstrate comparable performance, and the improvements in the fina
 ## Short summary
 
 This notebook builds a stronger neural network by using an evolutionary algorithm as a search strategy. It creates many candidate neural-network setups, tests them on validation data, keeps the better ones, mixes and mutates them, and repeats. After that, it saves the best model, checks convergence plots, and compares the EA-tuned model against the earlier Phase 1 neural network using bootstrap analysis and final test metrics.
-
-## Suggested wiki image captions
-
-- Figure 1. Overview of the EA process used to tune the neural network.
-- Figure 2. Feature engineering steps used to transform raw Divvy trip data.
-- Figure 3. Validation R² across generations.
-- Figure 4. Validation MAPE across generations.
-- Figure 5. Final test-set comparison between the EA-tuned model and the Phase 1 neural network.
-
 
 <a id="phase-3"></a>
 # Phase 3 Fuzzy Systems
