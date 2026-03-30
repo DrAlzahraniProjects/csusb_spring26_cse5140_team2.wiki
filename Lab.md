@@ -1749,6 +1749,10 @@ The best final model is retrained on `X_train` only, not on `X_train + X_val`. T
 
 ## Cell 36: Run the EA and draw a combined convergence plot
 
+<img width="554" height="453" alt="image" src="https://github.com/user-attachments/assets/1a50fe25-50d8-4c1c-b468-7f0f8dabef53" />
+
+*Figure. Combined convergence plot showing R² increasing and MAPE decreasing across generations.*
+
 ```python
 best, fitness, r2_hist, mape_hist, val_r2, val_mape = run_ea()
 
