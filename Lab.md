@@ -2209,3 +2209,7 @@ This notebook builds a stronger neural network by using an evolutionary algorith
 - Figure 3. Validation R² across generations.
 - Figure 4. Validation MAPE across generations.
 - Figure 5. Final test-set comparison between the EA-tuned model and the Phase 1 neural network.
+
+
+<a id="phase-3"></a>
+# Phase 3 Fuzzy Systems
