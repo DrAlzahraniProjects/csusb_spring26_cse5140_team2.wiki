@@ -523,216 +523,350 @@ This indicates:
 
 
 # Phase 2 Evolutionary Algorithms
-# EA Optimization Notebook Wiki
+# EA Optimization Notebook Explained
 
-> **Audience:** High school level
-> **Purpose:** Explain what the `EA_optimization.py` notebook is doing, one section at a time, in simple language.
-
----
-
-## Page Title
-
-**EA Optimization for Neural Networks: Simple Line-by-Line Guide**
-
----
+> This page explains the `EA_optimization.ipynb` notebook in simple language. It is written so someone with a high-school background can follow the big ideas and the code.
 
 ## What this notebook is trying to do
 
-This notebook builds a **neural network** that predicts bike trip duration, then uses an **evolutionary algorithm (EA)** to automatically search for better settings.
+The notebook uses an **evolutionary algorithm (EA)** to improve a neural network. Instead of hand-picking one neural network setup, it tries many setups, keeps the better ones, mixes them, mutates them a little, and repeats. That is similar to natural selection.
 
-Think of it like this:
+In this project, the EA is used to search for:
 
-* A neural network is the **student** trying to solve the problem.
-* The evolutionary algorithm is the **coach** that keeps testing better study strategies.
-* Each round, the coach keeps the best strategies, mixes them together, adds a little randomness, and tries again.
+- the number of hidden layers
+- the number of neurons in each layer
+- the batch size
+- the activation function
+- the learning rate
+- the dropout amount
+- the L2 regularization strength
+- and optionally which input features to keep
 
-This matches the course goal of comparing computational intelligence methods like **neural networks** and **evolutionary algorithms** in a reproducible way.
+The project spec says Team 2 should compare CI methods on the Chicago Divvy bike dataset, use the first 1 million rows, keep final experiments reproducible, and compare methods with validation-safe tuning and final test evaluation. fileciteturn0file2 fileciteturn0file1
 
----
+The course FAQ also says EA is a good fit when the search space mixes continuous choices and discrete choices, and when feature selection may be combined with hyperparameter tuning. fileciteturn1file0
 
-## Big Picture Workflow
+## Big-picture flow
 
-1. Load the first **1,000,000 rows** of data.
-2. Create useful features from the raw bike trip data.
-3. Split the data into **train**, **validation**, and **test** sets.
-4. Build a neural network from a set of hyperparameters.
-5. Let the EA try many different hyperparameter combinations.
-6. Score each candidate using **validation R²**.
-7. Keep the best settings, create new candidates, and repeat.
-8. Save the best final model.
+1. Download and load the first 1,000,000 rows of the dataset.
+2. Create better input features from the raw trip data.
+3. Split the data into training, validation, and test sets.
+4. Define a neural network builder.
+5. Define the EA search space and rules.
+6. Create a population of candidate solutions.
+7. Evaluate each candidate by training a model and checking validation R² and MAPE.
+8. Use tournament selection, crossover, mutation, and elitism to make a new generation.
+9. Repeat for several generations.
+10. Train the best final model again and save it.
+11. Compare the EA-tuned model with the Phase 1 neural network on the test set.
 
----
+## Placeholders for figures
 
-# Section-by-Section Explanation
+[FIGURE PLACEHOLDER: evolutionary algorithm overview diagram]
+[FIGURE PLACEHOLDER: feature engineering pipeline diagram]
+[FIGURE PLACEHOLDER: train / validation / test split diagram]
+[FIGURE PLACEHOLDER: neural network architecture diagram]
+[FIGURE PLACEHOLDER: EA convergence plot for R²]
+[FIGURE PLACEHOLDER: EA convergence plot for MAPE]
+[FIGURE PLACEHOLDER: final model comparison bar chart]
 
-## 1) File header
-
-```python
-#!/usr/bin/env python
-# coding: utf-8
-```
-
-### What this means
-
-* The first line tells systems this file can run as a Python script.
-* The second line says the file uses UTF-8 text encoding.
-
-### Simple caption
-
-**Caption:** These lines are like the notebook's ID card. They tell the computer how to read the file.
-
----
-
-## 2) Glossary and notebook summary
-
-The notebook starts with long markdown explanations about:
-
-* EA terms like **population**, **mutation**, **elitism**, and **fitness**
-* evaluation metrics like **MSE**, **RMSE**, **MAE**, and **R²**
-* the Phase 2 goal: improve a neural network using evolutionary search
-
-### Why this section matters
-
-This is not executable code, but it explains the rules of the project before the real coding begins.
-
-### Simple caption
-
-**Caption:** This part is the notebook's “vocabulary list” and “game plan.”
-
----
-
-## 3) Imports for data loading and timing
+## Cell 8: Imports for data download and timing
 
 ```python
 import pooch
 import pandas as pd
 import time
-import numpy as np
 ```
 
-### What each line does
+**Line-by-line explanation**
 
-* `pooch` downloads the dataset safely.
-* `pandas` loads and manages table-shaped data.
-* `time` measures runtime.
-* `numpy` handles arrays and math.
+- `import pooch` brings in a tool that can safely download files.
+- `import pandas as pd` loads pandas, which is used for tables and datasets.
+- `import time` lets the notebook measure runtime.
 
-### Why this section matters
-
-Before doing machine learning, the notebook needs tools for:
-
-* downloading data
-* reading files
-* measuring speed
-* doing numerical calculations
-
-### Simple caption
-
-**Caption:** These imports are the toolbox the notebook needs before it can start working.
-
----
-
-## 4) Tracking compute budget
+## Cell 9: Global counters for compute budget tracking
 
 ```python
 MODEL_EVAL_COUNT = 0
 START_TIME = None
-MAX_EVALUATIONS = 200
+
+MAX_EVALUATIONS = 200  # fixed compute budget
 ```
 
-### What this does
+**Line-by-line explanation**
 
-* `MODEL_EVAL_COUNT = 0` starts a counter for how many models have been tested.
-* `START_TIME = None` prepares a variable for timing the run.
-* `MAX_EVALUATIONS = 200` prevents the notebook from testing unlimited models.
+- `MODEL_EVAL_COUNT = 0` starts a counter for how many models have been trained.
+- `START_TIME = None` reserves a place for timing if needed later.
+- `MAX_EVALUATIONS = 200` sets a hard budget so the EA does not run forever.
 
-### Why this matters
-
-Evolutionary algorithms can become expensive. This notebook uses a **fixed compute budget**, which is important for fairness and reproducibility in the class project.
-
-### Simple caption
-
-**Caption:** This section is the notebook's spending limit. It stops the search from running forever.
-
----
-
-## 5) Reproducible dataset loading
+## Cell 10: Basic numerical libraries
 
 ```python
+import numpy as np
+import pandas as pd
+```
+
+This cell imports NumPy and pandas again. That is not harmful, but it is a little repetitive.
+
+## Cell 11: Dataset download and loading
+
+```python
+# Reproducible dataset loading: download (via GitHub Release), verify SHA256, and load first 1M rows per project spec
+# Remote dataset (GitHub Release v1.0) and SHA256 for integrity verification
 DATA_URL = "https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/releases/download/v1.0/data.csv.gz"
 DATA_HASH = "sha256:a56165ac7d7282a701e33a7c07ff6b3a9025f24c5bf84ce9462ab50f7ccd91cc"
 
+# Download (if needed) and verify dataset checksum
 file_path = pooch.retrieve(url=DATA_URL, known_hash=DATA_HASH)
+
+# Per project spec: limit to first 1,000,000 rows
 NROWS = 1_000_000
+
+# Load compressed CSV (gzip) from verified path
 df = pd.read_csv(file_path, nrows=NROWS, compression="gzip")
+
 print("NROWS:", df.shape[0])
 ```
 
-### Line-by-line explanation
+**What each part does**
 
-* `DATA_URL = ...` gives the download link for the dataset.
-* `DATA_HASH = ...` stores the expected SHA256 checksum.
-* `pooch.retrieve(...)` downloads the file and verifies it is correct.
-* `NROWS = 1_000_000` limits the notebook to the first million rows.
-* `pd.read_csv(...)` loads the compressed CSV file into a DataFrame.
-* `print(...)` shows how many rows were loaded.
+- `DATA_URL` stores the dataset link.
+- `DATA_HASH` stores a checksum. A checksum is like a fingerprint for the file.
+- `pooch.retrieve(...)` downloads the file and checks that it matches the expected fingerprint.
+- `NROWS = 1_000_000` limits the dataset to the first one million rows, matching the project rule. fileciteturn0file2
+- `pd.read_csv(..., compression="gzip")` reads the compressed CSV file.
+- `print(...)` shows how many rows were loaded.
 
-### Why this matters
-
-This is a **reproducibility block**:
-
-* same source
-* same row count
-* same verified file
-* same experiment every time
-
-### Simple caption
-
-**Caption:** This code makes sure everyone uses the exact same data, not a different or damaged file.
-
----
-
-## 6) Feature engineering pipeline
-
-The notebook explains that it builds smarter features from the raw bike trip data.
-
-### Examples mentioned in the notebook
-
-* **Manhattan distance**
-* `delta_lat`
-* `delta_lon`
-* `capacity_diff`
-* `capacity_ratio`
-* cyclical time encodings
-
-### Why this matters
-
-Raw columns are often not enough. Feature engineering gives the model more meaningful patterns to learn from.
-
-### Simple example code
+## Cell 13: Feature engineering functions
 
 ```python
-# Example idea: create directional movement features
-# (illustration only)
-df["delta_lat"] = df["end_lat"] - df["start_lat"]
-df["delta_lon"] = df["end_lng"] - df["start_lng"]
+def manhattan_distance(lat1, lon1, lat2, lon2):
+    """ Takes as input start (latitude, longitude) and end (latitude, longitude) --> outputs manhattan distance """
+    """ Manhattan Distance = |end_latitude - start_latitude| + |end_longitude - start_longitude|"""
+    """ Logic is bike trips happen on Chicago road-network and we believe this is the most appropriate distance function"""
+    
+    # Compute absolute differences in latitude and longitude (in degrees)
+    dlat = np.abs(lat1 - lat2)
+    dlon = np.abs(lon1 - lon2)
+    
+    # Convert degree differences to kilometers.
+    # 1 degree latitude ≈ 111 km.
+    lat_km = dlat * 111
+    
+    # Longitude distance depends on latitude (Earth curvature adjustment).
+    lon_km = dlon * 111 * np.cos(np.radians((lat1 + lat2) / 2))
+    
+    # Manhattan distance = north-south distance + east-west distance
+    return lat_km + lon_km
+
+
+# -------------------------------------------------
+# TRAIN PREPROCESSING
+# -------------------------------------------------
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+
+
+def build_features(X):
+    """
+    Convert raw trip data into engineered model-ready features.
+    Returns only the transformed feature DataFrame.
+    """
+    
+    import numpy as np
+    import pandas as pd
+    from sklearn.preprocessing import StandardScaler, OneHotEncoder
+
+    X = X.copy()
+
+    # -------------------------------------------------
+    # 1️⃣ Drop irrelevant columns
+    # -------------------------------------------------
+    drop_cols = [
+        "level_0",
+        "index",
+        "from_station_name",
+        "to_station_name",
+        'trip_id','starttime','stoptime',
+    ]
+    X = X.drop(columns=[c for c in drop_cols if c in X.columns])
+
+    # -------------------------------------------------
+    # 2️⃣ Distance & Direction
+    # -------------------------------------------------
+    X["distance_km"] = manhattan_distance(
+        X["latitude_start"],
+        X["longitude_start"],
+        X["latitude_end"],
+        X["longitude_end"]
+    )
+
+    X["delta_lat"] = X["latitude_end"] - X["latitude_start"]
+    X["delta_lon"] = X["longitude_end"] - X["longitude_start"]
+
+    # -------------------------------------------------
+    # 3️⃣ Capacity Features
+    # -------------------------------------------------
+    X["capacity_diff"] = X["dpcapacity_end"] - X["dpcapacity_start"]
+    X["capacity_ratio"] = X["dpcapacity_end"] / (X["dpcapacity_start"] + 1e-6)
+
+    # -------------------------------------------------
+    # 4️⃣ Cyclical Time Encoding
+    # -------------------------------------------------
+    X["hour_sin"] = np.sin(2 * np.pi * X["hour"] / 24)
+    X["hour_cos"] = np.cos(2 * np.pi * X["hour"] / 24)
+
+    X["month_sin"] = np.sin(2 * np.pi * X["month"] / 12)
+    X["month_cos"] = np.cos(2 * np.pi * X["month"] / 12)
+
+    X["week_sin"] = np.sin(2 * np.pi * X["week"] / 52)
+    X["week_cos"] = np.cos(2 * np.pi * X["week"] / 52)
+
+    # -------------------------------------------------
+    # 5️⃣ Behavioral Indicators
+    # -------------------------------------------------
+    X["is_weekend"] = X["day"].isin([5, 6]).astype(int)
+    X["is_rush_hour"] = X["hour"].isin([7,8,9,16,17,18,19]).astype(int)
+
+    # -------------------------------------------------
+    # 6️⃣ Weather Features
+    # -------------------------------------------------
+    X["temp_squared"] = X["temperature"] ** 2
+    X["is_cold"] = (X["temperature"] < 5).astype(int)
+    X["is_hot"] = (X["temperature"] > 30).astype(int)
+
+    # -------------------------------------------------
+    # 7️⃣ Same Station Flag
+    # -------------------------------------------------
+    X["same_station"] = (
+        X["from_station_id"] == X["to_station_id"]
+    ).astype(int)
+
+    # -------------------------------------------------
+    # 8️⃣ One-Hot Encoding
+    # -------------------------------------------------
+    categorical_cols = ["usertype", "gender", "events"]
+    encoder = OneHotEncoder(handle_unknown="ignore", sparse=False)
+
+    encoded_array = encoder.fit_transform(X[categorical_cols])
+    encoded_df = pd.DataFrame(
+        encoded_array,
+        columns=encoder.get_feature_names_out(categorical_cols),
+        index=X.index
+    )
+
+    X = X.drop(columns=categorical_cols)
+    X = pd.concat([X, encoded_df], axis=1)
+
+    # -------------------------------------------------
+    # 9️⃣ Drop redundant raw features
+    # -------------------------------------------------
+    redundant_cols = [
+        "latitude_start",
+        "longitude_start",
+        "latitude_end",
+        "longitude_end",
+        "from_station_id",
+        "to_station_id",
+        "hour",
+        "month",
+        "week",
+        "year"
+    ]
+
+    X = X.drop(columns=[c for c in redundant_cols if c in X.columns])
+
+    # -------------------------------------------------
+    # 🔟 Scale numeric features
+    # -------------------------------------------------
+    numeric_cols = X.select_dtypes(include=["float64", "int64"]).columns.tolist()
+
+    exclude_cols = [
+        "tripduration",
+        "is_weekend",
+        "is_rush_hour",
+        "is_cold",
+        "is_hot",
+        "same_station"
+    ]
+
+    numeric_cols = [c for c in numeric_cols if c not in exclude_cols]
+    
+    X["tripduration"] = np.log1p(X["tripduration"])
+
+    scaler = StandardScaler()
+    X[numeric_cols] = scaler.fit_transform(X[numeric_cols])
+
+    return X
 ```
 
-### In plain English
+**Main idea**
 
-Instead of only giving the model start and end coordinates, we also give it the **change in position**, which can help it understand the trip better.
+This is the heart of the feature engineering step. It turns raw trip data into more useful numbers that the neural network can learn from.
 
-### Simple caption
+**`manhattan_distance(...)` explained**
 
-**Caption:** This section turns raw trip records into smarter clues for the model.
+- It measures travel distance like city blocks: north-south distance plus east-west distance.
+- `dlat` and `dlon` compute how far apart the start and end points are.
+- The code converts degrees of latitude and longitude into kilometers.
+- It returns `lat_km + lon_km` as the estimated trip distance.
 
----
+**`build_features(X)` explained step by step**
 
-## 7) Train / validation / test split
+- Make a copy of the data so the original table is not changed by accident.
+- Drop columns that are not useful for learning, like row IDs and station names.
+- Create `distance_km`, `delta_lat`, and `delta_lon` so the model understands movement.
+- Create `capacity_diff` and `capacity_ratio` to compare station capacities.
+- Turn hour, month, and week into sine/cosine pairs. This helps the model understand cycles, like 23:00 being close to 00:00.
+- Create easy yes/no flags like weekend, rush hour, cold weather, hot weather, and same start/end station.
+- One-hot encode text categories such as user type, gender, and weather events. That means turning words into columns of 0s and 1s.
+- Drop redundant raw columns after the engineered versions exist.
+- Choose numeric columns for scaling.
+- Exclude some yes/no columns from scaling because they are already in a clean 0/1 form.
+- Apply `np.log1p` to `tripduration`. This shrinks very large values and makes training more stable.
+- Use `StandardScaler()` so many numeric features have similar ranges.
 
-The notebook later shows a split where validation and test come from a temporary dataset split.
+**Why this analysis matters**
+
+The project plan says Team 2 should create temporal and spatial feature families and then use them in the models. This feature engineering cell does exactly that. fileciteturn0file0
+
+## Cell 14: Build features and separate target
 
 ```python
+X = build_features(df)
+y = X["tripduration"]
+X = X.drop(columns = ["tripduration"])
+
+
+print("Feature shape:", X.shape)
+print("Target shape:", y.shape)
+```
+
+- `X = build_features(df)` runs the feature engineering function on the full dataset.
+- `y = X["tripduration"]` saves the target column as the answer the model should predict.
+- `X = X.drop(columns=["tripduration"])` removes the target from the inputs so the model cannot cheat.
+- The `print` lines show the final input size and target size.
+
+## Cell 15: Import train-test split tool
+
+```python
+from sklearn.model_selection import train_test_split
+```
+
+This imports `train_test_split`, a tool that randomly breaks the data into parts.
+
+## Cell 16: Split data into train, validation, and test
+
+```python
+# First split (70% train, 30% temp)
+# This will split into Training set and Temp (Validation + Test/Holdout)
+X_train, X_temp, y_train, y_temp = train_test_split(
+    X,
+    y,
+    test_size=0.3,
+    random_state=42
+)
+
+# Second split (temp → 50% val, 50% test)
 X_val, X_test, y_val, y_test = train_test_split(
     X_temp,
     y_temp,
@@ -745,28 +879,27 @@ print("Validation size:", X_val.shape)
 print("Test size:", X_test.shape)
 ```
 
-### What each line does
+- The first split makes training data and a temporary set.
+- The second split divides the temporary set into validation and test.
+- Training data teaches the model.
+- Validation data helps pick the best settings during tuning.
+- Test data is saved for final judging at the end.
 
-* `train_test_split(...)` divides the temporary data into validation and test sets.
-* `test_size=0.5` means half goes to validation and half goes to test.
-* `random_state=42` makes the split repeatable.
-* the `print(...)` lines show the sizes.
+That matches the course FAQ idea that validation should be used for tuning and the final test set should stay untouched until the end. fileciteturn1file11
 
-### Why this matters
+One thing to notice: this notebook uses a **70 / 15 / 15** split, which matches the project spec example. fileciteturn0file2
 
-The project requires a **clean evaluation process**:
+## Cell 17: Random seed tools
 
-* **training set** = used to learn
-* **validation set** = used to choose hyperparameters
-* **test set** = used once at the end for final performance
+```python
+import numpy as np
+import random
+import tensorflow as tf
+```
 
-### Simple caption
+This imports NumPy, Python's `random`, and TensorFlow again so the notebook can control randomness.
 
-**Caption:** This is like separating practice questions, quiz questions, and final exam questions.
-
----
-
-## 8) TensorFlow / Keras imports
+## Cell 18: Keras imports for building neural networks
 
 ```python
 import tensorflow as tf
@@ -776,29 +909,30 @@ from tensorflow.keras.regularizers import l2
 from tensorflow.keras.optimizers import Adam
 ```
 
-### What this means
+- `Sequential` builds a layer-by-layer neural network.
+- `Dense` means a regular fully connected layer.
+- `Dropout` randomly turns off some neurons during training to reduce overfitting.
+- `l2` adds weight decay regularization.
+- `Adam` is the optimizer that updates the model weights.
 
-* `tensorflow` is the deep learning framework.
-* `Sequential` builds a layer-by-layer neural network.
-* `Dense` creates regular fully connected layers.
-* `Dropout` randomly turns off some neurons during training.
-* `l2` adds weight regularization.
-* `Adam` is the optimizer that updates the weights.
-
-### Simple caption
-
-**Caption:** These are the building blocks for the neural network itself.
-
----
-
-## 9) Building the neural network
+## Cell 19: Function to build a neural network from EA settings
 
 ```python
 def build_model(params, input_dim):
+    """
+    Builds a neural network based on EA hyperparameters
+    """
+
     model = Sequential()
 
+    # ========================================================
+    # INPUT + HIDDEN LAYERS
+    # ========================================================
+
     for i in range(params["n_layers"]):
+
         if i == 0:
+            # First layer needs input shape
             model.add(Dense(
                 units=params["neurons"],
                 activation=params["activation"],
@@ -812,48 +946,63 @@ def build_model(params, input_dim):
                 kernel_regularizer=l2(params["l2_reg"])
             ))
 
+        # Add dropout after each layer
         if params["dropout"] > 0:
             model.add(Dropout(params["dropout"]))
 
-    model.add(Dense(1))
+    # ========================================================
+    # OUTPUT LAYER
+    # ========================================================
+    model.add(Dense(1))  # regression
+
+    # ========================================================
+    # OPTIMIZER
+    # ========================================================
     optimizer = Adam(learning_rate=params["learning_rate"])
-    model.compile(optimizer=optimizer, loss="mse")
+
+    # ========================================================
+    # COMPILE
+    # ========================================================
+    model.compile(
+        optimizer=optimizer,
+        loss="mse"
+    )
+
     return model
 ```
 
-### Line-by-line explanation
+**How `build_model(params, input_dim)` works**
 
-* `def build_model(params, input_dim):` starts a function that creates a model from EA-chosen settings.
-* `model = Sequential()` starts an empty layer stack.
-* `for i in range(params["n_layers"]):` repeats for however many hidden layers the EA wants.
-* `if i == 0:` handles the first layer separately because it needs the input size.
-* `Dense(...)` adds a hidden layer.
+- It starts an empty neural network with `Sequential()`.
+- It loops `params["n_layers"]` times to add hidden layers.
+- The first hidden layer needs `input_shape=(input_dim,)` because the model must know how many input features exist.
+- Every hidden layer uses:
+  - a chosen number of neurons
+  - a chosen activation function
+  - L2 regularization
+- If dropout is greater than zero, a dropout layer is added after that hidden layer.
+- `model.add(Dense(1))` creates the final output layer for one number, since this is regression.
+- `Adam(learning_rate=...)` chooses the learning speed.
+- `model.compile(optimizer=optimizer, loss="mse")` tells the model to minimize mean squared error.
 
-  * `units=params["neurons"]` decides how many neurons are in that layer.
-  * `activation=params["activation"]` chooses a function like ReLU or tanh.
-  * `kernel_regularizer=l2(...)` adds weight penalty to reduce overfitting.
-  * `input_shape=(input_dim,)` tells the first layer how many input features exist.
-* the `else:` block adds the remaining hidden layers.
-* `if params["dropout"] > 0:` checks whether dropout should be used.
-* `model.add(Dropout(...))` adds dropout after each hidden layer.
-* `model.add(Dense(1))` adds the output layer for regression.
-* `optimizer = Adam(...)` creates the optimizer using the chosen learning rate.
-* `model.compile(...)` finalizes the model with MSE loss.
-* `return model` sends the finished model back.
+This design follows the project guidance that the neural network should use regularization like dropout and weight decay. fileciteturn0file0 fileciteturn0file1
 
-### In plain English
-
-This function says: “Give me a list of settings, and I will build the exact neural network described by those settings.”
-
-### Simple caption
-
-**Caption:** This function is the notebook's model factory. The EA gives the blueprint, and this function builds the network.
-
----
-
-## 10) EA configuration
+## Cell 21: EA settings, search space, and genetic operators
 
 ```python
+# ============================================================
+# EA CONFIGURATION
+# - What EA optimizes
+# - Explicit search ranges (continuous + discrete)
+# - Fixed population size, generations, mutation, crossover
+# ============================================================
+
+import numpy as np
+import copy
+
+# -----------------------------
+# FIXED EA CONTROL PARAMETERS
+# -----------------------------
 POPULATION_SIZE = 15
 GENERATIONS = 10
 CROSSOVER_RATE = 0.8
@@ -861,148 +1010,70 @@ MUTATION_RATE = 0.3
 ELITISM = 3
 EPOCHS = 20
 MAX_EVALUATIONS = 150
-```
 
-### What each setting means
 
-* `POPULATION_SIZE = 15` → 15 candidate solutions per generation.
-* `GENERATIONS = 10` → the search lasts 10 rounds.
-* `CROSSOVER_RATE = 0.8` → crossover usually happens.
-* `MUTATION_RATE = 0.3` → mutation happens fairly often.
-* `ELITISM = 3` → keep the best 3 unchanged.
-* `EPOCHS = 20` → each neural network trains for 20 epochs.
-* `MAX_EVALUATIONS = 150` → hard cap on total model tests.
+# ============================================================
+# WHAT THE EA OPTIMIZES
+# ============================================================
 
-### Why this matters
-
-These numbers define the **search behavior** of the EA.
-
-### Simple caption
-
-**Caption:** These are the rules of the evolutionary game.
-
----
-
-## 11) Choosing what the EA optimizes
-
-```python
 USE_FEATURE_SELECTION = True
 N_FEATURES = X.shape[1]
-```
 
-### What this means
 
-* `USE_FEATURE_SELECTION = True` tells the EA to evolve both:
+# ============================================================
+# SEARCH SPACE
+# ============================================================
 
-  * neural network hyperparameters
-  * which input features to keep
-* `N_FEATURES = X.shape[1]` stores how many columns/features exist.
-
-### Why this matters
-
-The EA is not only asking “What model settings work best?”
-It is also asking “Which features should the model even use?”
-
-### Simple caption
-
-**Caption:** The EA is searching for both a better brain and a better set of inputs.
-
----
-
-## 12) Search space
-
-```python
 SEARCH_SPACE = {
+
+    # -------- DISCRETE --------
     "n_layers": (1, 4),
     "neurons": (16, 256),
     "batch_size": [4096, 8192],
     "activation": ["relu", "tanh"],
+
+    # -------- CONTINUOUS --------
     "learning_rate": (1e-5, 1e-1),
     "dropout": (0.1, 0.5),
     "l2_reg": (1e-6, 1e-2)
 }
-```
 
-### What this does
 
-This dictionary sets the legal range for each gene.
+# ============================================================
+# RANDOM SAMPLING
+# ============================================================
 
-### In plain English
-
-The EA is only allowed to search inside these boundaries.
-
-### Why this matters
-
-Without search limits, the EA could waste time trying silly or unstable models.
-
-### Simple caption
-
-**Caption:** This is the sandbox. The EA can play anywhere inside it, but not outside it.
-
----
-
-## 13) Random sampling of hyperparameters
-
-```python
 def sample_hyperparameters():
     return {
-        "n_layers": np.random.randint(SEARCH_SPACE["n_layers"][0], SEARCH_SPACE["n_layers"][1] + 1),
-        "neurons": np.random.randint(SEARCH_SPACE["neurons"][0], SEARCH_SPACE["neurons"][1] + 1),
+        "n_layers": np.random.randint(
+            SEARCH_SPACE["n_layers"][0],
+            SEARCH_SPACE["n_layers"][1] + 1
+        ),
+        "neurons": np.random.randint(
+            SEARCH_SPACE["neurons"][0],
+            SEARCH_SPACE["neurons"][1] + 1
+        ),
         "batch_size": int(np.random.choice(SEARCH_SPACE["batch_size"])),
         "activation": np.random.choice(SEARCH_SPACE["activation"]),
         "learning_rate": 10 ** np.random.uniform(-5, -1),
-        "dropout": np.random.uniform(SEARCH_SPACE["dropout"][0], SEARCH_SPACE["dropout"][1]),
+        "dropout": np.random.uniform(
+            SEARCH_SPACE["dropout"][0],
+            SEARCH_SPACE["dropout"][1]
+        ),
         "l2_reg": 10 ** np.random.uniform(-6, -2)
     }
-```
 
-### What this does
 
-This function creates one random set of hyperparameters.
-
-### Important detail
-
-The code uses **log-scale sampling** for `learning_rate` and `l2_reg`, which is smart because values like `0.0001` and `0.01` can behave very differently.
-
-### Simple caption
-
-**Caption:** This function rolls the dice to create one brand-new model recipe.
-
----
-
-## 14) Feature mask sampling
-
-```python
 def sample_feature_mask():
     mask = np.random.randint(0, 2, size=N_FEATURES)
 
+    # Ensure at least one feature
     if mask.sum() == 0:
         mask[np.random.randint(0, N_FEATURES)] = 1
 
     return mask
-```
 
-### Line-by-line explanation
 
-* `np.random.randint(0, 2, size=N_FEATURES)` makes a 0/1 mask.
-* `0` means drop the feature.
-* `1` means keep the feature.
-* `if mask.sum() == 0:` checks whether all features were turned off.
-* if yes, it turns one random feature back on.
-
-### Why this matters
-
-A model cannot train with zero input features.
-
-### Simple caption
-
-**Caption:** This creates a feature on/off switch list and makes sure at least one switch stays on.
-
----
-
-## 15) Creating one EA individual
-
-```python
 def create_individual():
     individual = {
         "hyperparameters": sample_hyperparameters()
@@ -1012,44 +1083,102 @@ def create_individual():
         individual["feature_mask"] = sample_feature_mask()
 
     return individual
-```
 
-### What this means
 
-One individual contains:
+# ============================================================
+# INITIAL POPULATION
+# ============================================================
 
-* a neural network setup
-* optionally a feature mask
+def initialize_population():
+    return [create_individual() for _ in range(POPULATION_SIZE)]
 
-### In plain English
 
-An individual is one possible solution the EA wants to test.
+# ============================================================
+# MUTATION (FIXED + STABLE)
+# ============================================================
 
-### Simple caption
+def mutate(individual):
+    # Handle tuple bug
+    if isinstance(individual, tuple):
+        individual = individual[0]
 
-**Caption:** One individual is one “candidate student” with its own settings and feature choices.
+    individual = copy.deepcopy(individual)
 
----
+    params = individual["hyperparameters"]
 
-## 16) Crossover
+    # Small controlled mutations
+    if np.random.rand() < MUTATION_RATE:
+        params["neurons"] = int(
+            np.clip(
+                params["neurons"] + np.random.randint(-16, 17),
+                SEARCH_SPACE["neurons"][0],
+                SEARCH_SPACE["neurons"][1]
+            )
+        )
 
-```python
+    if np.random.rand() < MUTATION_RATE:
+        params["learning_rate"] *= 10 ** np.random.uniform(-0.5, 0.5)
+
+    if np.random.rand() < MUTATION_RATE:
+        params["dropout"] = float(
+            np.clip(
+                params["dropout"] + np.random.uniform(-0.1, 0.1),
+                SEARCH_SPACE["dropout"][0],
+                SEARCH_SPACE["dropout"][1]
+            )
+        )
+
+    if "batch_size" in params and np.random.rand() < MUTATION_RATE:
+        params["batch_size"] = int(np.random.choice(SEARCH_SPACE["batch_size"]))
+
+    # Feature mask mutation
+    if USE_FEATURE_SELECTION and "feature_mask" in individual:
+        mask = individual["feature_mask"].copy()
+
+        for i in range(len(mask)):
+            if np.random.rand() < 0.05:
+                mask[i] = 1 - mask[i]
+
+        # Ensure valid mask
+        if np.sum(mask) == 0:
+            mask[np.random.randint(len(mask))] = 1
+
+        individual["feature_mask"] = mask
+
+    return individual
+
+
+# ============================================================
+# CROSSOVER (SAFE)
+# ============================================================
+
 def crossover(parent1, parent2):
+    # Handle tuple bug
+    if isinstance(parent1, tuple):
+        parent1 = parent1[0]
+    if isinstance(parent2, tuple):
+        parent2 = parent2[0]
+
     child1 = copy.deepcopy(parent1)
     child2 = copy.deepcopy(parent2)
 
     if np.random.rand() < CROSSOVER_RATE:
+
+        # Hyperparameter mixing
         for key in parent1["hyperparameters"]:
             if np.random.rand() < 0.5:
                 child1["hyperparameters"][key] = parent2["hyperparameters"][key]
                 child2["hyperparameters"][key] = parent1["hyperparameters"][key]
 
+        # Feature mask crossover
         if USE_FEATURE_SELECTION:
             point = np.random.randint(1, N_FEATURES - 1)
+
             child1["feature_mask"] = np.concatenate([
                 parent1["feature_mask"][:point],
                 parent2["feature_mask"][point:]
             ])
+
             child2["feature_mask"] = np.concatenate([
                 parent2["feature_mask"][:point],
                 parent1["feature_mask"][point:]
@@ -1058,36 +1187,61 @@ def crossover(parent1, parent2):
     return child1, child2
 ```
 
-### What this does
+**What this cell defines**
 
-This mixes two parents to make children.
+- `POPULATION_SIZE = 15`: each generation has 15 candidate solutions.
+- `GENERATIONS = 10`: the EA runs for 10 rounds.
+- `CROSSOVER_RATE = 0.8`: most of the time, two parents are mixed.
+- `MUTATION_RATE = 0.3`: sometimes a child is changed randomly.
+- `ELITISM = 3`: the best 3 solutions survive directly.
+- `EPOCHS = 20`: each neural network trains for 20 passes through the data.
+- `MAX_EVALUATIONS = 150`: the compute budget cap.
+- `USE_FEATURE_SELECTION = True`: the EA also chooses which input features to keep.
 
-### Two kinds of crossover here
+**Search space**
 
-1. **Hyperparameter crossover**
+- Discrete settings: number of layers, number of neurons, batch size, activation function.
+- Continuous settings: learning rate, dropout, and L2 regularization.
 
-   * each hyperparameter may come from either parent
-2. **Feature mask crossover**
+**Functions in this cell**
 
-   * the mask is split at one point and swapped
+- `sample_hyperparameters()` randomly creates one neural-network setup.
+- `sample_feature_mask()` makes a 0/1 list showing which features are kept.
+- `create_individual()` combines hyperparameters and, if enabled, a feature mask into one EA individual.
+- `initialize_population()` creates the first group of individuals.
+- `mutate(individual)` slightly changes an individual.
+  - It may change neuron count, learning rate, dropout, or batch size.
+  - It may flip bits in the feature mask.
+  - It makes sure at least one feature stays selected.
+- `crossover(parent1, parent2)` mixes two parents.
+  - For hyperparameters, it swaps values randomly.
+  - For the feature mask, it uses one-point crossover, meaning it cuts at one place and swaps the tails.
 
-### Why `deepcopy` matters
+This matches textbook EA building blocks: encoding, initial population, fitness function, selection, mutation, crossover, and termination criterion. fileciteturn1file3
 
-Without it, changing a child might accidentally change a parent too.
+The code uses one-point crossover for feature masks and mutation by flipping bits, which are classic EA ideas. fileciteturn1file17 fileciteturn1file12
 
-### Simple caption
+## Cell 22: TensorFlow import repeated
 
-**Caption:** Crossover is like taking traits from two parents and combining them into children.
+```python
+import tensorflow as tf
+```
 
----
+TensorFlow is imported again. This is repeated setup code.
 
-## 17) Fitness cache and unique keys
+## Cell 23: Fitness cache and model evaluation counter reset
 
 ```python
 fitness_cache = {}
 MODEL_EVAL_COUNT = 0
+```
 
+- `fitness_cache = {}` stores results that were already computed, so the same individual does not need to be trained twice.
+- `MODEL_EVAL_COUNT = 0` resets the counter.
 
+## Cell 24: Turn an individual into a cache key
+
+```python
 def individual_to_key(individual):
     params = tuple(sorted(individual["hyperparameters"].items()))
 
@@ -1098,22 +1252,13 @@ def individual_to_key(individual):
     return params
 ```
 
-### What this does
+This function converts an individual into a stable key that can be stored in the cache.
 
-* `fitness_cache = {}` makes a dictionary for saved results.
-* `individual_to_key(...)` turns an individual into a hashable key.
+- It sorts hyperparameters into a tuple.
+- If feature selection is on, it also stores the feature mask.
+- This helps avoid wasting time retraining the exact same setup.
 
-### Why this matters
-
-If the same candidate shows up twice, the notebook does **not** need to retrain it again.
-
-### Simple caption
-
-**Caption:** This is the notebook's memory. It remembers old answers to save time.
-
----
-
-## 18) Custom R² function
+## Cell 25: Custom R² function
 
 ```python
 def r2_score(y_true, y_pred):
@@ -1126,114 +1271,67 @@ def r2_score(y_true, y_pred):
     return 1 - ss_res / (ss_tot + 1e-8)
 ```
 
-### What this means
+This is a custom implementation of the R² score.
 
-This calculates the **R² score**, which tells us how well predictions match the real values.
+- `ss_res` is the leftover error.
+- `ss_tot` is the total variation in the true answers.
+- `1 - ss_res / ss_tot` gives R².
+- A tiny `1e-8` is added to avoid division by zero.
 
-### Simple explanation of R²
-
-* near **1.0** = very good
-* near **0** = not much better than guessing the average
-* below **0** = worse than the average baseline
-
-### Why add `1e-8`
-
-It prevents division by zero.
-
-### Simple caption
-
-**Caption:** This function grades how well the model predicts trip duration.
-
----
-
-## 19) Evaluating one individual
+## Cell 27: Evaluate one individual
 
 ```python
 def evaluate_individual(individual, X_train, y_train, X_val, y_val):
     global MODEL_EVAL_COUNT, fitness_cache
 
     key = individual_to_key(individual)
+
     if key in fitness_cache:
         return fitness_cache[key]
 
+    # =============================
+    # Compute budget (relaxed)
+    # =============================
     if MODEL_EVAL_COUNT >= MAX_EVALUATIONS:
-        return -1.0, 1e6
-```
+        return -1.0, 1e6   # 🔥 was -inf
 
-### What happens first
-
-* the function checks whether the individual has already been tested
-* if yes, it returns the saved result
-* if the budget is used up, it returns a penalty score
-
-### Why this matters
-
-This protects runtime and keeps the search fair.
-
----
-
-### Feature selection inside evaluation
-
-```python
     params = individual["hyperparameters"]
     feature_mask = individual.get("feature_mask", None)
 
     X_train_used = X_train
     X_val_used = X_val
 
+    # =============================
+    # FEATURE SELECTION (FIXED)
+    # =============================
     if USE_FEATURE_SELECTION and feature_mask is not None:
         mask = feature_mask == 1
+
+        # 🔥 FIX: ensure at least one feature
         if np.sum(mask) == 0:
             mask[np.random.randint(len(mask))] = 1
 
         X_train_used = X_train.loc[:, mask]
         X_val_used = X_val.loc[:, mask]
-```
 
-### What this does
-
-* gets the candidate's settings
-* gets the feature mask
-* filters columns if feature selection is active
-* makes sure at least one feature is selected
-
-### Simple caption
-
-**Caption:** This block decides which columns the model is allowed to see.
-
----
-
-### Data conversion and deterministic seeds
-
-```python
+    # =============================
+    # Convert to numpy
+    # =============================
     X_train_used = X_train_used.values.astype(np.float32)
     X_val_used = X_val_used.values.astype(np.float32)
+
     y_train_used = y_train.values.astype(np.float32)
     y_val_used = y_val.values.astype(np.float32)
 
+    # =============================
+    # Deterministic
+    # =============================
     tf.random.set_seed(42)
     np.random.seed(42)
-```
 
-### What this does
-
-* converts pandas data into NumPy arrays
-* changes data type to `float32`
-* resets random seeds for reproducibility
-
-### Why this matters
-
-This makes sure differences in score come from the **candidate settings**, not random luck.
-
-### Simple caption
-
-**Caption:** This block keeps the training fair and repeatable.
-
----
-
-### Training the model and making predictions
-
-```python
+    # =============================
+    # Train model
+    # =============================
     model = build_model(params, X_train_used.shape[1])
 
     model.fit(
@@ -1246,30 +1344,16 @@ This makes sure differences in score come from the **candidate settings**, not r
     )
 
     preds = model.predict(X_val_used, verbose=0).flatten()
-```
 
-### What this does
-
-* builds a neural network from the candidate's settings
-* trains it on the training set
-* predicts on the validation set
-
-### Why `shuffle=False` stands out
-
-This keeps training behavior deterministic.
-
-### Simple caption
-
-**Caption:** This is the moment where the candidate is actually tested.
-
----
-
-### Stability checks and metrics
-
-```python
+    # =============================
+    # NaN handling (FIXED)
+    # =============================
     if np.isnan(preds).any():
         return -1.0, 1e6
 
+    # =============================
+    # Metrics (robust)
+    # =============================
     r2 = r2_score(y_val_used, preds)
 
     if not np.isfinite(r2):
@@ -1280,57 +1364,163 @@ This keeps training behavior deterministic.
     return r2, mape
 ```
 
-### What this does
+**This is the fitness function for the EA.**
 
-* checks for broken predictions like `NaN`
-* computes `r2`
-* fixes impossible values
-* computes `MAPE`
-* returns both scores
+- Check the cache first. If this individual was already tested, return the old result immediately.
+- Stop early if the compute budget is already used up.
+- Read the individual's hyperparameters and optional feature mask.
+- If feature selection is on, keep only the chosen columns.
+- Convert pandas tables to NumPy arrays because TensorFlow trains faster on arrays.
+- Reset random seeds so evaluation is more reproducible.
+- Build a model using `build_model(...)`.
+- Train the model on the training set for the chosen batch size and a fixed number of epochs.
+- Predict on the validation set.
+- If predictions contain NaN, punish that individual with a very bad score.
+- Compute validation R² and MAPE.
+- Return `(r2, mape)`.
 
-### Why return both?
+The notebook uses **validation R² as the main fitness score** and tracks **MAPE** as a second measure. That follows the team plan and FAQ. fileciteturn0file0 fileciteturn1file0
 
-* `R²` is the **main fitness score**
-* `MAPE` is a helpful secondary error measure
+**Important note:** the model is trained with a fixed `epochs=EPOCHS` and no early stopping. That keeps the code simple, but it can increase the risk of overfitting.
 
-### Simple caption
-
-**Caption:** This block turns predictions into a grade the EA can use.
-
----
-
-## 20) Tournament selection
+## Cell 29: Tournament selection
 
 ```python
+# ============================================================
+# TOURNAMENT SELECTION
+# ============================================================
 def tournament_selection(population, fitnesses, k=3):
     selected = []
 
     for _ in range(len(population)):
         indices = np.random.choice(len(population), k, replace=False)
+
         best_idx = indices[np.argmax([fitnesses[i] for i in indices])]
+
+        # ✅ ONLY append individual
         selected.append(population[best_idx])
 
     return selected
 ```
 
-### Line-by-line explanation
+Tournament selection works like a mini contest.
 
-* `k=3` means each tournament compares 3 random individuals.
-* `np.random.choice(...)` picks competitors.
-* `np.argmax(...)` finds the best fitness among them.
-* the winner gets copied into the selected pool.
+- Randomly pick `k=3` individuals.
+- Compare their fitness values.
+- Copy the winner into the selected list.
+- Repeat until enough parents are chosen.
 
-### In plain English
+The textbook notes that tournament selection is a common and efficient EA selection method. fileciteturn1file6
 
-Instead of comparing everyone to everyone, the notebook runs many small contests.
+## Cell 30: Utility imports
 
-### Simple caption
+```python
+import json
+import os
+import random
+```
 
-**Caption:** This is survival of the fittest, but in mini-tournaments.
+These imports support saving results and handling randomness.
 
----
+## Cell 31: Stable cache key helper
 
-## 21) Cache key helper
+```python
+def make_cache_key(ind):
+    params = ind["hyperparameters"]
+
+    # Convert hyperparameters → sorted tuple (stable)
+    param_tuple = tuple(sorted(params.items()))
+
+    # Handle feature mask
+    feature_mask = ind.get("feature_mask", None)
+    if feature_mask is not None:
+        mask_tuple = tuple(feature_mask.tolist())
+    else:
+        mask_tuple = None
+
+    return (param_tuple, mask_tuple)
+```
+
+This is another helper to make a stable cache key. It is very similar to Cell 24, but explicitly converts the feature mask to a list/tuple form.
+
+## Cell 33: Reproduction with elitism, crossover, and mutation
+
+```python
+def reproduce(selected, population, fitnesses):
+    import copy
+
+    new_population = []
+
+    # =====================================================
+    # 🔥 CLEAN selected (remove tuples)
+    # =====================================================
+    cleaned_selected = []
+    for ind in selected:
+        if isinstance(ind, tuple):
+            ind = ind[0]
+        cleaned_selected.append(ind)
+
+    selected = cleaned_selected
+
+    # =====================================================
+    # STRICT ELITISM
+    # =====================================================
+    best_idx = np.argsort(fitnesses)[::-1][:ELITISM]
+    elites = [copy.deepcopy(population[i]) for i in best_idx]
+
+    new_population.extend(elites)
+
+    # =====================================================
+    # Generate offspring
+    # =====================================================
+    while len(new_population) < POPULATION_SIZE:
+        p1, p2 = np.random.choice(len(selected), 2, replace=False)
+
+        parent1 = selected[p1]
+        parent2 = selected[p2]
+
+        # 🔥 ensure parents are dicts
+        if isinstance(parent1, tuple):
+            parent1 = parent1[0]
+        if isinstance(parent2, tuple):
+            parent2 = parent2[0]
+
+        # -------------------------
+        # Crossover
+        # -------------------------
+        if np.random.rand() < CROSSOVER_RATE:
+            child = crossover(parent1, parent2)
+        else:
+            child = copy.deepcopy(parent1)
+
+        # 🔥 ensure child is dict
+        if isinstance(child, tuple):
+            child = child[0]
+
+        # -------------------------
+        # Mutation
+        # -------------------------
+        child = mutate(child)
+
+        new_population.append(child)
+
+    return new_population
+```
+
+`reproduce(...)` makes the next generation.
+
+- It first cleans the selected list in case tuple-shaped values appear.
+- It keeps the top `ELITISM` individuals exactly as they are. That is **elitism**.
+- It then keeps generating new children until the population is full again.
+- Two parents are chosen from the selected set.
+- With probability `CROSSOVER_RATE`, crossover is used.
+- Otherwise, the child is just a copy of one parent.
+- After that, mutation is applied.
+- The finished child is added to the new population.
+
+Elitism is one of the standard EA ideas mentioned in the textbook and the course material. fileciteturn1file6
+
+## Cell 35: Main evolutionary loop
 
 ```python
 def make_cache_key(ind):
@@ -1344,248 +1534,652 @@ def make_cache_key(ind):
         mask_tuple = None
 
     return (param_tuple, mask_tuple)
-```
 
-### What this does
 
-This is another helper that creates a stable identifier for each individual.
-
-### Why it matters
-
-Stable keys are necessary for caching, saving, and comparing individuals.
-
-### Simple caption
-
-**Caption:** This gives each individual a unique fingerprint.
-
----
-
-## 22) Reproduction with elitism
-
-```python
-def reproduce(selected, population, fitnesses):
-    import copy
-    new_population = []
-
-    cleaned_selected = []
-    for ind in selected:
-        if isinstance(ind, tuple):
-            ind = ind[0]
-        cleaned_selected.append(ind)
-    selected = cleaned_selected
-
-    best_idx = np.argsort(fitnesses)[::-1][:ELITISM]
-    elites = [copy.deepcopy(population[i]) for i in best_idx]
-    new_population.extend(elites)
-
-    while len(new_population) < POPULATION_SIZE:
-        p1, p2 = np.random.choice(len(selected), 2, replace=False)
-        parent1 = selected[p1]
-        parent2 = selected[p2]
-
-        if isinstance(parent1, tuple):
-            parent1 = parent1[0]
-        if isinstance(parent2, tuple):
-            parent2 = parent2[0]
-
-        if np.random.rand() < CROSSOVER_RATE:
-            child = crossover(parent1, parent2)
-        else:
-            child = copy.deepcopy(parent1)
-
-        if isinstance(child, tuple):
-            child = child[0]
-
-        child = mutate(child)
-        new_population.append(child)
-
-    return new_population
-```
-
-### What this whole function does
-
-This creates the next generation.
-
-### Main ideas inside it
-
-* clean up weird tuple formats
-* keep the top `ELITISM` individuals unchanged
-* choose parents from selected candidates
-* sometimes crossover, sometimes clone
-* always mutate the child
-* keep going until the new population is full
-
-### Important note
-
-`crossover(...)` seems to return two children in another section, but here the code stores the result in one variable called `child`. That is something your team may want to double-check for consistency.
-
-### Simple caption
-
-**Caption:** This function builds the next generation by protecting winners and creating new kids.
-
----
-
-## 23) The main evolutionary loop
-
-```python
 def run_ea():
     import time, os, json
     from joblib import Parallel, delayed
 
     global MODEL_EVAL_COUNT
+
     start_time = time.time()
+
+    # ====================================================
+    # 🔥 SAMPLE TRAINING DATA (NEW)
+    # ====================================================
+    # SAMPLE_SIZE = 20000
+
+    # np.random.seed(42)
+    # idx = np.random.choice(len(X_train), SAMPLE_SIZE, replace=False)
+
+    # X_train_sample = X_train.iloc[idx] if hasattr(X_train, "iloc") else X_train[idx]
+    # y_train_sample = y_train.iloc[idx] if hasattr(y_train, "iloc") else y_train[idx]
+    X_train_sample = X_train
+    y_train_sample = y_train
+
+    print(f"Using sample of size: {len(X_train_sample)}")
+
+    # ====================================================
+    population = initialize_population()
+
+    best_overall = None
+    best_fitness = -np.inf
+
+    r2_history = []
+    mape_history = []
+
+    # =============================
+    # Evaluation wrapper
+    # =============================
+    def evaluate_wrapper(ind):
+        key = make_cache_key(ind)
+
+        if key in fitness_cache:
+            return key, fitness_cache[key]
+
+        fitness, mape = evaluate_individual(
+            ind,
+            X_train_sample,   # 🔥 USE SAMPLE
+            y_train_sample,   # 🔥 USE SAMPLE
+            X_val,
+            y_val
+        )
+
+        print("fitness=", fitness,
+              ", mape=",mape,
+             ind)
+
+        return key, (fitness, mape)
+
+    # =============================
+    # Evolution loop
+    # =============================
+    for gen in range(GENERATIONS):
+        print(f"\nGeneration {gen}")
+
+        # results = Parallel(n_jobs=N_JOBS, backend="threading")(
+        #     delayed(evaluate_wrapper)(ind) for ind in population
+        # )
+        results = [evaluate_wrapper(ind) for ind in population]
+
+        fitnesses = []
+        mapes = []
+
+        for key, (fitness, mape) in results:
+            if key not in fitness_cache:
+                fitness_cache[key] = (fitness, mape)
+                MODEL_EVAL_COUNT += 1
+
+            fitnesses.append(fitness)
+            mapes.append(mape)
+
+        # =============================
+        # Track best
+        # =============================
+        gen_best_idx = np.argmax(fitnesses)
+        gen_best_fit = fitnesses[gen_best_idx]
+
+        r2_history.append(gen_best_fit)
+        mape_history.append(mapes[gen_best_idx])
+
+        print("Best R² this gen:", gen_best_fit)
+
+        if gen_best_fit > best_fitness:
+            best_fitness = gen_best_fit
+            best_overall = population[gen_best_idx]
+
+        # Selection + reproduction
+        selected = tournament_selection(population, fitnesses)
+        population = reproduce(selected, population, fitnesses)
+
+    # ====================================================
+    # FINAL METRICS
+    # ====================================================
+    total_time = time.time() - start_time
+
+    print("\n==============================")
+    print("FINAL RESULTS")
+    print("==============================")
+    print("Best Fitness (R²):", best_fitness)
+    print("Total Evaluations:", MODEL_EVAL_COUNT)
+    print("Cache Size:", len(fitness_cache))
+    print("Total Runtime (sec):", total_time)
+
+    # ====================================================
+    # 🔥 FINAL MODEL (FULL DATA — unchanged)
+    # ====================================================
+    print("\nSaving best model...")
+
+    params = best_overall["hyperparameters"]
+    feature_mask = best_overall.get("feature_mask", None)
+
+    X_train_used = X_train
+    X_val_used = X_val
+
+    if USE_FEATURE_SELECTION and feature_mask is not None:
+        mask = feature_mask == 1
+        X_train_used = X_train.loc[:, mask]
+        X_val_used = X_val.loc[:, mask]
+
+    X_train_used = X_train_used.values.astype(np.float32)
+    y_train_used = y_train.values.astype(np.float32)
+
+    tf.random.set_seed(42)
+    np.random.seed(42)
+
+    best_model = build_model(params, X_train_used.shape[1])
+
+    best_model.fit(
+        X_train_used,
+        y_train_used,
+        epochs=EPOCHS,
+        batch_size=params["batch_size"],
+        verbose=0,
+        shuffle=False
+    )
+    # ====================================================
+    # 🔥 VALIDATION PERFORMANCE (FINAL MODEL)
+    # ====================================================
+    X_val_eval = X_val_used.values.astype(np.float32)
+    y_val_eval = y_val.values.astype(np.float32)
+
+    preds = best_model.predict(X_val_eval, verbose=0).flatten()
+
+    from sklearn.metrics import r2_score
+
+    val_r2 = r2_score(y_val_eval, preds)
+    val_mape = np.mean(np.abs((y_val_eval - preds) / (y_val_eval + 1e-8))) * 100
+
+    print("\n==============================")
+    print("FINAL VALIDATION PERFORMANCE")
+    print("==============================")
+    print("R²:", val_r2)
+    print("MAPE:", val_mape)
+
+    os.makedirs("results", exist_ok=True)
+    best_model.save("results/best_model.h5")
+
+    results_json = {
+        "best_fitness_r2": float(best_fitness),
+        "runtime_sec": float(total_time),
+        "total_evaluations": int(MODEL_EVAL_COUNT),
+        "hyperparameters": params,
+        "feature_mask": feature_mask.tolist() if feature_mask is not None else None
+    }
+
+    with open("results/best_model_info.json", "w") as f:
+        json.dump(results_json, f, indent=4)
+
+    return best_overall, best_fitness, r2_history, mape_history, val_r2, val_mape
 ```
 
-### What this starts
+**This is the main EA engine.**
 
-This is the master controller for the whole EA search.
+**What `run_ea()` does**
 
-### Simple caption
+- Start the timer.
+- Use the whole training set as the sample. The commented-out code suggests the author once considered using a smaller sample.
+- Initialize the first population.
+- Keep track of the best individual found so far.
+- For each generation:
+-   - evaluate every individual
+-   - update the cache and evaluation count
+-   - record the best R² and matching MAPE for that generation
+-   - update the overall best individual if needed
+-   - run selection and reproduction to create the next generation
+- After the EA loop, print total runtime and total evaluations.
+- Train the best model one more time on the chosen training features.
+- Evaluate it on the validation set.
+- Save the model to `results/best_model.h5`.
+- Save metadata such as best fitness, runtime, evaluation count, hyperparameters, and feature mask into `results/best_model_info.json`.
 
-**Caption:** This is the main game loop that runs the full evolution process.
+This follows the project requirement to log convergence, compute usage, and final chosen settings. fileciteturn0file0
 
----
+**One design choice to notice**
 
-### What `run_ea()` does conceptually
+The best final model is retrained on `X_train` only, not on `X_train + X_val`. That is okay, but some teams would retrain on both after tuning to squeeze out a little more performance.
 
-Inside the loop, the notebook:
-
-1. starts with a population
-2. evaluates every individual
-3. records the best result of the generation
-4. updates the best overall result
-5. runs tournament selection
-6. creates the next generation with reproduction
-7. repeats for all generations
-8. trains the final best model and saves it
-
-### Simple caption
-
-**Caption:** This is the repeated cycle of test, choose, improve, repeat.
-
----
-
-## 24) Final model saving
-
-The notebook description says the best model is saved as:
-
-* an `.h5` file for the trained model
-* a `.json` file for the chosen parameters and feature mask
-
-### Why this matters
-
-That makes the result:
-
-* reproducible
-* auditable
-* reusable later
-
-### Simple caption
-
-**Caption:** This is the “save your best work” step.
-
----
-
-# Extra Simple Code Walkthrough
-
-## A tiny toy example of mutation
-
-Below is a small teaching example that is easier than the notebook code, but shows the idea.
+## Cell 36: Run the EA and draw a combined convergence plot
 
 ```python
-student = {
-    "learning_rate": 0.001,
-    "layers": 2,
-    "dropout": 0.2
-}
+best, fitness, r2_hist, mape_hist, val_r2, val_mape = run_ea()
 
-# Example mutation
-student["dropout"] = 0.3
+import matplotlib.pyplot as plt
+
+plt.figure()
+plt.plot(r2_hist, label="R² (higher is better)")
+plt.plot(mape_hist, label="MAPE (lower is better)")
+plt.xlabel("Generation")
+plt.ylabel("Metric")
+plt.title("GA Convergence")
+plt.legend()
+plt.grid()
+plt.show()
+
+print("\nFinal Validation Metrics:")
+print("R²:", val_r2)
+print("MAPE:", val_mape)
 ```
 
-### What happened?
+- `best, fitness, r2_hist, mape_hist, val_r2, val_mape = run_ea()` runs the full EA.
+- The plotting code then draws both R² and MAPE on the same chart.
+- The `print` lines show the final validation metrics.
 
-The candidate changed a little. That small random change may make the model better or worse.
+[IMAGE PLACEHOLDER: combined GA convergence plot]
 
-**Caption:** Mutation is a small random tweak.
-
----
-
-## A tiny toy example of feature masking
+## Cell 37: Draw R²-only convergence plot
 
 ```python
-features = ["hour", "distance", "temperature", "wind"]
-mask = [1, 0, 1, 0]
+import matplotlib.pyplot as plt
 
-selected = [f for f, m in zip(features, mask) if m == 1]
-print(selected)
+plt.figure(figsize=(8, 5))
+
+plt.plot(range(len(r2_hist)), r2_hist, marker='o', label="R²")
+
+plt.xlabel("Generation")
+plt.ylabel("R² Score")
+plt.title("EA Convergence (R² vs Generation)")
+plt.grid(True)
+plt.legend()
+
+plt.show()
 ```
 
-### Output
+This cell makes a cleaner chart that shows only R² by generation.
+
+[IMAGE PLACEHOLDER: R² convergence chart]
+
+## Cell 39: Draw MAPE-only convergence plot
 
 ```python
-['hour', 'temperature']
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(8, 5))
+
+plt.plot(range(len(mape_hist)), mape_hist, marker='s', label="MAPE")
+
+plt.xlabel("Generation")
+plt.ylabel("MAPE (%)")
+plt.title("EA Convergence (MAPE vs Generation)")
+plt.grid(True)
+plt.legend()
+
+plt.show()
 ```
 
-### What happened?
+This cell makes a cleaner chart that shows only MAPE by generation.
 
-The mask kept some features and dropped others.
+[IMAGE PLACEHOLDER: MAPE convergence chart]
 
-**Caption:** The feature mask is like choosing which clues the model can use.
+## Cell 41: Load the best saved EA model
 
----
+```python
+from tensorflow.keras.models import load_model
+import json
 
-# Why this notebook fits the course project
+model = load_model("results/best_model.h5")
 
-This notebook matches the project expectations because it:
+with open("results/best_model_info.json") as f:
+    info = json.load(f)
+```
 
-* uses a neural network as the base model
-* uses an evolutionary algorithm to optimize it
-* keeps training, validation, and test roles separate
-* uses a fixed compute budget
-* focuses on reproducibility
-* supports feature selection and hyperparameter tuning together
+- `load_model(...)` loads the saved EA model from disk.
+- The JSON file is opened so the notebook can also read the saved settings.
 
----
+## Cell 43: Load the Phase 1 model
 
-# Main strengths of the notebook
+```python
+model_phase1 = tf.keras.models.load_model("best_nn_checkpoint.keras")
+```
 
-* clear reproducibility controls
-* fixed EA budget
-* validation-safe tuning process
-* robust handling of bad predictions
-* feature selection built into the search
-* caching to avoid repeated work
+This loads the earlier Phase 1 neural network so the notebook can compare the old model and the EA-tuned model.
 
----
+## Cell 44: Load saved feature mask
 
-# Things worth checking as a team
+```python
+import json
+import numpy as np
 
-These are not necessarily errors, but they are smart review points for GitHub discussion:
+with open("results/best_model_info.json", "r") as f:
+    results = json.load(f)
 
-## 1. `MAX_EVALUATIONS` appears in more than one place
+feature_mask = results["feature_mask"]
 
-Make sure only one final value is being used.
+if feature_mask is not None:
+    feature_mask = np.array(feature_mask)
+```
 
-## 2. `crossover()` returns two children, but `reproduce()` appears to treat the result like one child
+This cell reads the saved feature mask from the JSON file and converts it into a NumPy array.
 
-That may need cleanup depending on the exact final notebook version.
+## Cell 45: Apply the feature mask to the datasets
 
-## 3. `MODEL_EVAL_COUNT` should clearly increase after each new model evaluation
+```python
+if feature_mask is not None:
+    mask = feature_mask == 1
 
-Make sure the final notebook increments it correctly.
+    X_train_used = X_train.loc[:, mask]
+    X_val_used   = X_val.loc[:, mask]
+    X_test_used  = X_test.loc[:, mask]
+else:
+    X_train_used = X_train
+    X_val_used   = X_val
+    X_test_used  = X_test
+```
 
-## 4. Final test-set evaluation should happen only once at the end
+This applies the feature mask.
 
-That helps prevent data leakage.
+- If a mask exists, only the selected columns are kept for train, validation, and test.
+- If no mask exists, all columns are used.
 
----
+This is important because the EA may decide that some features hurt more than they help.
 
-# Short Summary
+## Cell 46: Bootstrap comparison between EA model and Phase 1 model
 
-This notebook uses an evolutionary algorithm to improve a neural network for trip duration prediction. It loads a fixed dataset, engineers useful features, builds a neural network from candidate hyperparameters, evaluates each candidate using validation R², and evolves better solutions through selection, crossover, mutation, and elitism. It also supports feature selection, caching, and reproducible model training.
+```python
+# ==========================================
+# Bootstrap Comparison: model vs model_phase1
+# ==========================================
 
----
+import numpy as np
+import pandas as pd
+import tensorflow as tf
 
-# Phase 3 fuzzy systems implementation
-coming soon
+# ------------------------------------------
+# 1️⃣ Prepare Test Data
+# ------------------------------------------
+X_test_np = X_test_used.values.astype(np.float32)
+#X_test_np1 = X_test.values.astype(np.float32)
+y_true_log = np.asarray(y_test).astype(float).reshape(-1)
+
+# ------------------------------------------
+# 2️⃣ Generate Predictions
+# ------------------------------------------
+pred_model_log = model.predict(X_test_np, verbose=0).reshape(-1)
+pred_phase1_log = model_phase1.predict(
+    X_test.values.astype(np.float32),
+    verbose=0
+).reshape(-1)
+
+
+# ------------------------------------------
+# 3️⃣ Bootstrap Parameters
+# ------------------------------------------
+B = 1000
+rng = np.random.default_rng(42)
+n = len(y_true_log)
+
+diffs = np.zeros(B)
+
+# ------------------------------------------
+# 4️⃣ Bootstrap Loop
+# ------------------------------------------
+for b in range(B):
+    
+    # Sample indices with replacement
+    idx = rng.integers(0, n, n)
+    
+    y_sample = y_true_log[idx]
+    model_sample = pred_model_log[idx]
+    phase1_sample = pred_phase1_log[idx]
+    
+    # Absolute errors
+    err_model = np.abs(y_sample - model_sample)
+    err_phase1 = np.abs(y_sample - phase1_sample)
+    
+    # Difference in MAE (phase1 - model)
+    # Positive → current model is better
+    diffs[b] = np.mean(err_phase1 - err_model)
+
+# ------------------------------------------
+# 5️⃣ Statistics
+# ------------------------------------------
+mean_diff = diffs.mean()
+ci_lower = np.percentile(diffs, 2.5)
+ci_upper = np.percentile(diffs, 97.5)
+
+# One-sided p-value
+p_value = np.mean(diffs <= 0)
+
+# ------------------------------------------
+# 6️⃣ Output Results
+# ------------------------------------------
+results_df = pd.DataFrame([[
+    "model vs model_phase1",
+    mean_diff,
+    ci_lower,
+    ci_upper,
+    p_value
+]], columns=[
+    "Comparison",
+    "Mean Abs Error Diff (Phase1 - Model)",
+    "95% CI Lower",
+    "95% CI Upper",
+    "p-value"
+])
+
+print("====================================")
+print("Bootstrap Comparison Results")
+print("====================================")
+
+try:
+    display(results_df)
+except:
+    print(results_df)
+```
+
+**What this bootstrap analysis is doing**
+
+- Get test predictions from the EA model and the Phase 1 model.
+- Repeat 1000 times:
+  - sample test examples with replacement
+  - compute the absolute error for both models
+  - save the difference in average error
+- At the end, compute:
+  - the average difference
+  - a 95% confidence interval
+  - a one-sided p-value
+
+This matches the FAQ guidance that performance differences should be checked with repeated evaluation or bootstrap confidence intervals. fileciteturn1file0
+
+[IMAGE PLACEHOLDER: bootstrap comparison table or chart]
+
+## Cell 47: Compute final test metrics for both models
+
+```python
+# ==========================================
+# Evaluate model & model_phase1 on TEST SET
+# (WITH feature masks applied correctly)
+# ==========================================
+
+import numpy as np
+import pandas as pd
+import json
+from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+
+# ------------------------------------------
+# 1️⃣ Load feature masks
+# ------------------------------------------
+
+# Load best model mask
+with open("results/best_model_info.json", "r") as f:
+    results_model = json.load(f)
+
+mask_model = np.array(results_model["feature_mask"])
+
+# ------------------------------------------
+# 2️⃣ Apply masks to test data
+# ------------------------------------------
+
+X_test_model = X_test.loc[:, mask_model == 1]
+X_test_phase1 = X_test
+
+# Convert to numpy
+X_test_model_np = X_test_model.values.astype(np.float32)
+X_test_phase1_np = X_test_phase1.values.astype(np.float32)
+
+# Targets (log scale)
+y_true_log = np.asarray(y_test).astype(float).reshape(-1)
+y_true_original = np.expm1(y_true_log)
+
+# ------------------------------------------
+# 3️⃣ Predictions
+# ------------------------------------------
+
+pred_model_log = model.predict(X_test_model_np, verbose=0).reshape(-1)
+pred_phase1_log = model_phase1.predict(X_test_phase1_np, verbose=0).reshape(-1)
+
+# Convert to original scale
+pred_model_original = np.expm1(pred_model_log)
+pred_phase1_original = np.expm1(pred_phase1_log)
+
+# ------------------------------------------
+# 4️⃣ Metric function
+# ------------------------------------------
+
+def compute_metrics(y_true_log, y_pred_log, y_true_orig, y_pred_orig):
+    
+    rmse = np.sqrt(mean_squared_error(y_true_log, y_pred_log))
+    mae = mean_absolute_error(y_true_log, y_pred_log)
+    r2 = r2_score(y_true_log, y_pred_log)
+
+    # Safe MAPE (avoid explosion)
+    mask = y_true_orig > 1
+    mape = np.mean(
+        np.abs((y_true_orig[mask] - y_pred_orig[mask]) / y_true_orig[mask])
+    ) * 100
+
+    return rmse, mae, r2, mape
+
+# ------------------------------------------
+# 5️⃣ Compute metrics
+# ------------------------------------------
+
+metrics_model = compute_metrics(
+    y_true_log, pred_model_log,
+    y_true_original, pred_model_original
+)
+
+metrics_phase1 = compute_metrics(
+    y_true_log, pred_phase1_log,
+    y_true_original, pred_phase1_original
+)
+
+# ------------------------------------------
+# 6️⃣ Create results table
+# ------------------------------------------
+
+performance_df = pd.DataFrame([
+    ["Model (Final)", *metrics_model],
+    ["Model Phase 1", *metrics_phase1]
+], columns=[
+    "Model",
+    "RMSE (log)",
+    "MAE (log)",
+    "R² (log)",
+    "MAPE (%)"
+])
+
+print("====================================")
+print("Model Performance (TEST SET)")
+print("====================================")
+
+try:
+    display(performance_df)
+except:
+    print(performance_df)
+```
+
+This is the final test-set performance comparison.
+
+- It reloads the saved feature mask for the EA model.
+- It keeps all features for the Phase 1 model.
+- It predicts in log space.
+- It converts predictions back to the original scale with `np.expm1(...)`.
+- It computes:
+  - RMSE in log space
+  - MAE in log space
+  - R² in log space
+  - MAPE on the original scale
+- Then it builds a table called `performance_df`.
+
+The FAQ says R² is good for unitless comparison and MAPE is useful across scales, with care taken for small denominators. This cell follows that advice by masking tiny true values when computing MAPE. fileciteturn1file11
+
+## Cell 48: Make a bar chart for model comparison
+
+```python
+import matplotlib.pyplot as plt
+
+# ------------------------------------------
+# Rename model
+# ------------------------------------------
+performance_df["Model"] = performance_df["Model"].replace({
+    "Model (Final)": "EA Model NN"
+})
+
+# ------------------------------------------
+# Select metrics (exclude MAPE due to scale)
+# ------------------------------------------
+metrics = ["RMSE (log)", "MAE (log)", "R² (log)"]
+
+# Set index
+df_plot = performance_df.set_index("Model")[metrics]
+
+# ------------------------------------------
+# Plot
+# ------------------------------------------
+plt.figure()
+df_plot.plot(kind='bar')
+
+plt.title("Model Performance Comparison")
+plt.ylabel("Score")
+plt.xlabel("Model")
+plt.xticks(rotation=0)
+
+plt.tight_layout()
+plt.show()
+```
+
+This cell turns the final metric table into a bar chart.
+
+- It renames `Model (Final)` to `EA Model NN` so the chart is easier to read.
+- It leaves out MAPE in the bar chart.
+- It makes a bar chart for RMSE, MAE, and R².
+
+[IMAGE PLACEHOLDER: final bar chart comparing EA model vs Phase 1]
+
+## What the analysis means in plain English
+
+- The notebook is not evolving raw model weights directly. It is evolving the **settings** of the neural network and the **choice of features**.
+- The main score the EA tries to maximize is **validation R²**. That means it wants a model that explains more of the variation in trip duration on unseen validation data.
+- MAPE is tracked as a second measure so the team can also talk about percent error.
+- The cache is important because training neural networks is expensive. If the same candidate appears twice, the notebook reuses the old result.
+- The compute budget matters because EA can become very expensive. This notebook keeps the search limited with population size, generation count, and maximum evaluations.
+- The bootstrap section is important because a small improvement might happen just by luck. Bootstrap testing helps check whether the EA model is really better.
+
+## Strengths of this notebook
+
+- It follows the project idea of using an EA to optimize NN hyperparameters under a fixed compute budget. fileciteturn0file0
+- It uses feature engineering, feature selection, validation-based fitness, and a final test comparison. fileciteturn0file2 fileciteturn1file11
+- It saves the best model and metadata for reproducibility.
+- It includes statistical comparison using bootstrap, which is stronger than only reporting one number.
+
+## Things to improve or mention honestly in the wiki
+
+- The notebook repeats some imports and helper functions, which makes it a little harder to read.
+- The code trains each candidate for a fixed 20 epochs with no early stopping. That is simple, but it may waste compute or overfit.
+- The dataset split is 70/15/15, while the team implementation plan mentions a different process using a 50% final holdout with a development split. If this notebook is the final submission, that difference should be explained clearly. fileciteturn0file0
+- The feature engineering fits encoders and scalers before the train/validation/test split. In a perfect pipeline, those should be fit only on the training set to avoid data leakage.
+- The final comparison computes RMSE and MAE in log space, which is okay, but readers should be told that these are not in original minutes.
+- The EA loop is serial, even though some commented code suggests parallel evaluation was considered.
+
+## Short summary
+
+This notebook builds a stronger neural network by using an evolutionary algorithm as a search strategy. It creates many candidate neural-network setups, tests them on validation data, keeps the better ones, mixes and mutates them, and repeats. After that, it saves the best model, checks convergence plots, and compares the EA-tuned model against the earlier Phase 1 neural network using bootstrap analysis and final test metrics.
+
+## Suggested wiki image captions
+
+- Figure 1. Overview of the EA process used to tune the neural network.
+- Figure 2. Feature engineering steps used to transform raw Divvy trip data.
+- Figure 3. Validation R² across generations.
+- Figure 4. Validation MAPE across generations.
+- Figure 5. Final test-set comparison between the EA-tuned model and the Phase 1 neural network.
