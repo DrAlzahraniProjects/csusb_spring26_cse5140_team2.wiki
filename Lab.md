@@ -525,6 +525,62 @@ This indicates:
 
 <a id="phase-2"></a>
 # Phase 2 Evolutionary Algorithms
+
+<table style="width: 100%;">
+<tr>
+<td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
+
+# 📑 Phase 2: Table of Contents
+
+1. [Step 1: Introduction to Evolutionary Algorithms](#step-1-introduction-to-evolutionary-algorithms)
+   - [What Is an Algorithm?](#11-what-is-an-algorithm-?)
+   - [What Is an Evolutionary Algorithm (EA)?](#12-what-is-an-evolutionary-algorithm-EA-?)
+2. [Step 2: Biological Foundations](#step-2-biological-foundations)
+   - [Natural Selection](#21-natural-selection)
+   - [Population](#22-population)
+   - [Chromosome and Genes](#23-chromosome-and-genes)
+   - [Mutation](#24-mutation)
+   - [Crossover](#25-crossover)
+3. [Step 3: Types of Evolutionary Algorithms](#step-3-types-of-evolutionary-algorithms)
+   - [Genetic Algorithms (GA)](#31-genetic-algorithms-GA)  
+   - [Genetic Programming (GP)](#32-hypothesis-testing-GP)
+   - [Evolution Strategies (ES)](#33-evolution-strategies-ES)
+4. [Step 4: Defining the Problem](#step-4-defining-the-problem)
+   - [Objective Function](#41-objective-function)  
+   - [Representation Choice](#42-representation-choice)
+5. [Step 5: Initialization](#step-5-initialization)
+   - [Random Initialization](#51-random-initialization)
+6. [Step 6: Selection Methods](#step-6-selection-methods)
+   - [Tournament Selection](#61-tournament-selection)  
+   - [Roulette Wheel Selection](#62-roulette-wheel-selection)
+7. [Step 7: Evolution Process](#step-7-evolution-process)
+   - [Full Genetic Algorithm Example](#71-full-genetic-algorithm-example)
+8. [Step 8: Optimization Concepts](#step-8-optimization-concepts)
+   - [Maximization vs Minimization](#81-maximization-vs-minimization)  
+   - [Search Space](#82-search-space)
+   - [Local vs Global Optimum](#83-local-vs-global-optimum)
+9. [Step 9: Parameters](#step-9-Parameters)
+   - [Population Size](#91-population-size)  
+   - [Mutation Rate](#92-mutation-rate)
+   - [Crossover Rate](#93-crossover-rate)
+10. [Step 10: Applications](#step-10-applications)
+   - [Where EAs Are Used](#101-where-eas-are-used)  
+11. [Step 11: Final Summary](#step-11-final-summary)
+
+---
+</td>
+<td style="text-align: center; width: 50%; font-size: 18px;">
+
+**Flow Chart**
+
+<p align="center">
+  <img src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/raw/main/docs/images/reference/evolAlgo_tableOfContents.png" style="max-width:100%; height:auto;">
+</p> 
+
+</td>
+</tr>
+</table>
+
 # EA Optimization Notebook Explained
 
 > This page explains the `EA_optimization.ipynb` notebook in simple language. It is written so someone with a high-school background can follow the big ideas and the code.
