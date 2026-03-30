@@ -1782,9 +1782,6 @@ print("MAPE:", val_mape)
 
 ## Cell 37: Draw R²-only convergence plot
 
-<img width="709" height="469" alt="image" src="https://github.com/user-attachments/assets/2c842732-f791-4e8d-893d-7ed450342dcd" />
-
-*Figure. Validation R² across generations. Higher values indicate better fit.*
 
 ```python
 import matplotlib.pyplot as plt
@@ -1804,13 +1801,13 @@ plt.show()
 
 This cell makes a cleaner chart that shows only R² by generation.
 
-[IMAGE PLACEHOLDER: R² convergence chart]
+<img width="709" height="469" alt="image" src="https://github.com/user-attachments/assets/2c842732-f791-4e8d-893d-7ed450342dcd" />
+
+*Figure. Validation R² across generations. Higher values indicate better fit.*
 
 ## Cell 39: Draw MAPE-only convergence plot
 
-<img width="691" height="468" alt="image" src="https://github.com/user-attachments/assets/ac2f3eed-5dd9-4e43-886f-7373187b1bc9" />
 
-*Figure. Validation MAPE across generations. Lower values indicate smaller prediction error.*
 
 ```python
 import matplotlib.pyplot as plt
@@ -1830,7 +1827,9 @@ plt.show()
 
 This cell makes a cleaner chart that shows only MAPE by generation.
 
-[IMAGE PLACEHOLDER: MAPE convergence chart]
+<img width="691" height="468" alt="image" src="https://github.com/user-attachments/assets/ac2f3eed-5dd9-4e43-886f-7373187b1bc9" />
+
+*Figure. Validation MAPE across generations. Lower values indicate smaller prediction error.*
 
 ## Cell 41: Load the best saved EA model
 
