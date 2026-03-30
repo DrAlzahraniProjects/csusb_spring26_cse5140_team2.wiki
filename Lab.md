@@ -1781,6 +1781,10 @@ print("MAPE:", val_mape)
 
 ## Cell 37: Draw R²-only convergence plot
 
+<img width="709" height="469" alt="image" src="https://github.com/user-attachments/assets/2c842732-f791-4e8d-893d-7ed450342dcd" />
+
+*Figure. Validation R² across generations. Higher values indicate better fit.*
+
 ```python
 import matplotlib.pyplot as plt
 
