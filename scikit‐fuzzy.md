@@ -1,5 +1,5 @@
-# 📘 Scikit-Fuzzy GitHub Wiki Guide
-Scikit-Fuzzy is a Python library that allows you to build systems using fuzzy logic, which means making decisions based on degrees rather than simple yes-or-no rules. Instead of treating values as completely true or false, it works with values between 0 and 1 to represent partial truth, similar to how humans think in everyday situations. This makes it useful for handling real-world problems that involve uncertainty, such as controlling temperature, adjusting speed, or making intelligent decisions in AI systems.
+# 📘 Introduction to scikit-fuzzy
+Scikit-fuzzy is a Python library that allows you to build systems using fuzzy logic, which means making decisions based on degrees rather than simple yes-or-no rules. Instead of treating values as completely true or false, it works with values between 0 and 1 to represent partial truth, similar to how humans think in everyday situations. This makes it useful for handling real-world problems that involve uncertainty, such as controlling temperature, adjusting speed, or making intelligent decisions in AI systems.
 ## 🏠 1. Home
 ### 1.1 What is scikit-fuzzy?
 * 🧠 A Python library for fuzzy logic systems
