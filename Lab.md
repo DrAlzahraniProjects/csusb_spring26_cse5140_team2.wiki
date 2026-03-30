@@ -548,6 +548,8 @@ The course FAQ also says EA is a good fit when the search space mixes continuous
 
 ## Big-picture flow
 
+<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/8b1bb3e1-5d10-4bfe-bfe3-7ba9adbcea14" />
+
 1. Download and load the first 1,000,000 rows of the dataset.
 2. Create better input features from the raw trip data.
 3. Split the data into training, validation, and test sets.
