@@ -2188,23 +2188,14 @@ This cell turns the final metric table into a bar chart.
 - The cache is important because training neural networks is expensive. If the same candidate appears twice, the notebook reuses the old result.
 - The compute budget matters because EA can become very expensive. This notebook keeps the search limited with population size, generation count, and maximum evaluations.
 - The bootstrap section is important because a small improvement might happen just by luck. Bootstrap testing helps check whether the EA model is really better.
+### Overall Interpretation
 
-## Strengths of this notebook
+* The final model shows **minor improvements in predictive consistency (RMSE, R²)**.
+* The Phase 1 model performs **slightly better on error magnitude metrics (MAE, MAPE)**.
+* Bootstrap results confirm that **these differences are negligible and not practically significant**.
 
-- It follows the project idea of using an EA to optimize NN hyperparameters under a fixed compute budget. fileciteturn0file0
-- It uses feature engineering, feature selection, validation-based fitness, and a final test comparison. fileciteturn0file2 fileciteturn1file11
-- It saves the best model and metadata for reproducibility.
-- It includes statistical comparison using bootstrap, which is stronger than only reporting one number.
-
-## Things to improve or mention honestly in the wiki
-
-- The notebook repeats some imports and helper functions, which makes it a little harder to read.
-- The code trains each candidate for a fixed 20 epochs with no early stopping. That is simple, but it may waste compute or overfit.
-- The dataset split is 70/15/15, while the team implementation plan mentions a different process using a 50% final holdout with a development split. If this notebook is the final submission, that difference should be explained clearly. fileciteturn0file0
-- The feature engineering fits encoders and scalers before the train/validation/test split. In a perfect pipeline, those should be fit only on the training set to avoid data leakage.
-- The final comparison computes RMSE and MAE in log space, which is okay, but readers should be told that these are not in original minutes.
-- The EA loop is serial, even though some commented code suggests parallel evaluation was considered.
-
+👉 **Conclusion:**
+Both models demonstrate comparable performance, and the improvements in the final model are **incremental rather than substantial**. Either model could be used reliably, depending on whether priority is given to variance explanation (final model) or minimizing average error (Phase 1 model).
 ## Short summary
 
 This notebook builds a stronger neural network by using an evolutionary algorithm as a search strategy. It creates many candidate neural-network setups, tests them on validation data, keeps the better ones, mixes and mutates them, and repeats. After that, it saves the best model, checks convergence plots, and compares the EA-tuned model against the earlier Phase 1 neural network using bootstrap analysis and final test metrics.
