@@ -2111,6 +2111,13 @@ except:
     print(performance_df)
 ```
 
+### Test Set Performance
+
+| Model         | RMSE (log) | MAE (log) | R² (log) | MAPE (%) |
+| ------------- | ---------- | --------- | -------- | -------- |
+| Final Model   | 0.2785     | 0.1927    | 0.7494   | 21.58    |
+| Model Phase 1 | 0.2800     | 0.1898    | 0.7468   | 20.42    |
+
 This is the final test-set performance comparison.
 
 - It reloads the saved feature mask for the EA model.
