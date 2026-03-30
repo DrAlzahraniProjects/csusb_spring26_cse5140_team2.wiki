@@ -1581,16 +1581,9 @@ That helps prevent data leakage.
 
 ---
 
-# Short Summary for a GitHub Wiki
+# Short Summary
 
 This notebook uses an evolutionary algorithm to improve a neural network for trip duration prediction. It loads a fixed dataset, engineers useful features, builds a neural network from candidate hyperparameters, evaluates each candidate using validation R², and evolves better solutions through selection, crossover, mutation, and elitism. It also supports feature selection, caching, and reproducible model training.
-
----
-
-# Suggested Wiki Footer
-
-**Team 2 Note:** This page explains the logic of `EA_optimization.py` in simple language for documentation, review, and presentation prep.
-
 
 ---
 
