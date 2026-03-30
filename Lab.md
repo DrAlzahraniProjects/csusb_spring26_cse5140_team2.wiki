@@ -1,8 +1,8 @@
 # 🧪 Lab – CSE 5140 (Spring 2026) – Team 2
 
-- **[Phase 1: Neural Networks (NN)](#-phase-1-neural-networks-implementation-guide)**
-- **[Phase 2: Evolutionary Algorithms (EA)](#-phase-2-evolutionary-algorithms-implementation-guide)**
-- **[Phase 3: Fuzzy Systems (FS)](#-phase-3-fuzzy-systems-implementation-guide)**
+- **[Phase 1: Neural Networks (NN)](#phase-1)**
+- **[Phase 2: Evolutionary Algorithms (EA)](#phase-2)**
+- **[Phase 3: Fuzzy Systems (FS)](#phase-3)**
 
 
 <table style="width: 100%;">
@@ -56,7 +56,8 @@
 **Model Type:** Regression (Neural Network vs Linear Baselines)
 
 ---
-
+<a id="phase-1"></a>
+# 🧪 Lab: Neural Network Analysis for Trip Duration Prediction
 # 📌 1. Lab Overview
 
 In this lab, we build and evaluate a **Neural Network regression model** to predict the **log-transformed trip duration** using engineered spatial and temporal features.
@@ -522,6 +523,7 @@ This indicates:
 ---
 
 
+<a id="phase-2"></a>
 # Phase 2 Evolutionary Algorithms
 # EA Optimization Notebook Explained
 
