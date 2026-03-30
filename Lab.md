@@ -2003,7 +2003,7 @@ except:
 
 This matches the FAQ guidance that performance differences should be checked with repeated evaluation or bootstrap confidence intervals. fileciteturn1file0
 
-[IMAGE PLACEHOLDER: bootstrap comparison table or chart]
+<img width="1206" height="216" alt="image" src="https://github.com/user-attachments/assets/7519fb44-984c-4a45-a00d-ebd9e6903849" />
 
 ## Cell 47: Compute final test metrics for both models
 
