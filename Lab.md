@@ -2128,9 +2128,7 @@ The FAQ says R² is good for unitless comparison and MAPE is useful across scale
 
 ## Cell 48: Make a bar chart for model comparison
 
-<img width="630" height="470" alt="image" src="https://github.com/user-attachments/assets/a3a0364c-614d-4d26-89fa-360e18b194e2" />
 
-*Figure. Final test-set comparison between the EA-tuned neural network and the Phase 1 neural network.*
 
 ```python
 import matplotlib.pyplot as plt
@@ -2171,7 +2169,9 @@ This cell turns the final metric table into a bar chart.
 - It leaves out MAPE in the bar chart.
 - It makes a bar chart for RMSE, MAE, and R².
 
-[IMAGE PLACEHOLDER: final bar chart comparing EA model vs Phase 1]
+<img width="630" height="470" alt="image" src="https://github.com/user-attachments/assets/a3a0364c-614d-4d26-89fa-360e18b194e2" />
+
+*Figure. Final test-set comparison between the EA-tuned neural network and the Phase 1 neural network.*
 
 ## What the analysis means in plain English
 
