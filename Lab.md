@@ -1807,6 +1807,10 @@ This cell makes a cleaner chart that shows only R² by generation.
 
 ## Cell 39: Draw MAPE-only convergence plot
 
+<img width="691" height="468" alt="image" src="https://github.com/user-attachments/assets/ac2f3eed-5dd9-4e43-886f-7373187b1bc9" />
+
+*Figure. Validation MAPE across generations. Lower values indicate smaller prediction error.*
+
 ```python
 import matplotlib.pyplot as plt
 
