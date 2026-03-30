@@ -993,6 +993,10 @@ This design follows the project guidance that the neural network should use regu
 
 ## Cell 21: EA settings, search space, and genetic operators
 
+<img width="1024" height="558" alt="image" src="https://github.com/user-attachments/assets/5eb27cb4-b26a-4367-823d-b59571bff224" />
+
+*Figure. Example of one EA individual showing encoded neural network hyperparameters and search ranges.*
+
 ```python
 # ============================================================
 # EA CONFIGURATION
