@@ -169,8 +169,10 @@ print("Fan fast level:", fan_fast)
 2. Rule evaluation
 3. Aggregation
 4. Defuzzification
-###🔹 7.2 Concept
+
+### 🔹 7.2 Concept
 * Converts inputs → decision
+
 ### 🔹 7.3 Simple Flow Code
 ```python
 temperature = 30
