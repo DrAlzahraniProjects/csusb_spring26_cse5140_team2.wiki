@@ -467,6 +467,130 @@ By the end of Phase 1, you should have:
 </table>
 
 ---
-# 🧠 Phase 3: Fuzzy Systems Implementation Guide
+# 🧠 Phase 3: Fuzzy Logic Implementation Guide
 
-Coming soon!
+<table style="width: 100%;">
+<tr>
+<td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
+
+# 📑 Phase 3: Table of Contents
+
+1. [Step 1: Introduction to Fuzzy Logic](#Step-1-introduction-to-fuzzy-log)
+   - [What Is Fuzzy Logic?](#11-what-is-fuzzy-logic?)   
+2. [Step 2: Why use Fuzzy Logic](#Step-2-why-use-fuzzy-logic)
+3. [Step 3: Core Concepts](#Step-3-core-concept)
+4. [Step 4: Fuzzy System Architecture](#step-4-fuzzy-system-architecture)
+6. [Step 5: Membership Functions](#step-5-membership-functions)    
+6. [Step 6: Rule Based System](#step-6-rule-based-systems)
+7. [Step 7: Defuzzification Methods](#step-7-defuzzification-methods) 
+8. [Step 8: Notebook Application](#step-8-notebook-application)
+9. [Step 9: Fuzzy Logic Applications](#step-9-applications)
+
+---
+</td>
+<td style="text-align: center; width: 50%; font-size: 18px;">
+
+**Flow Chart**
+
+<p align="center">
+  <img src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/FuzzyLogicImplementation.png" style="max-width:100%; height:auto;">
+</p> 
+
+</td>
+</tr>
+</table>
+
+# Step-1-Introduction to Fuzzy Logic
+
+## What Is Fuzzy Logic?
+
+- **Fuzzy logic** is a way of handling uncertainity by allowing values between 0 and 1 instead of just true/false
+
+- Unlike **clasical logic**  (0 or 1), fuzzy logic works with **degrees of truth**
+
+## Example: Temperature = 75°F
+
+- Cold = 0.1
+- Warm = 0.7
+- Hot = 0.3
+
+---
+
+# Step 2: Why use Fuzzy Logic?
+
+- Handles **uncertainity and vagueness**
+- More **human like reasoning**
+
+## **Work well when:**
+
+- Data is noisy
+- Rules are approximate
+- Exact models are hard
+
+👉 **Compare to EA:**
+
+- EA = search/optimization
+- Fuzzy = reasoning/decision-making
+
+# Step 3: Core Concepts
+
+- **Fuzzy Set**
+
+    A set where elements have degrees of membership
+
+- **Membership Function**
+
+    Defines how much something belongs (0-1)
+
+- **Linguistic Variables**
+
+    Works like **low**, **medium**, **high**
+
+- **Rules (IF-THEN)**
+
+    Example: If temperature is hot THEN fan speed is high
+
+---
+
+# Step 4: Fuzzy System Architecture 
+
+## Process:
+
+1. Fuzzification
+
+2. Rule Evaluation (Inference Engine)
+
+3. Aggregation
+
+4. Defuzzification
+
+### Fuzzy System Architecture
+
+<img width="768" height="512" alt="ChatGPT Image Feb 26, 2026, 09_49_15 AM" src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/FuzzyLogicArchitecture.png" />
+
+# Step 5: Membership Functions
+
+Common shapes:
+
+- Triangular
+- Trapezoidal
+- Gaussian
+
+# Step 6: Rule-Based System
+
+- IF (condition) THEN (output)
+- AND (Intersection)
+- OR (Union)
+- NOT (Negation)
+Multiple rules can activate at the same time, each contributing partially to the final decision.
+
+---
+# Step 7: Defuzzification Methods
+
+---
+
+# Step 8: Notebook Example
+
+---
+
+# Step 9: Fuzzy Logic Applications
