@@ -484,8 +484,7 @@ By the end of Phase 1, you should have:
 4. [Fuzzy System Architecture](fuzzy-system-architecture)
 6. [Membership Functions](membership-functions)    
 6. [Rule Based System](rule-based-systems)
-7. [Defuzzification Methods](defuzzification-methods) 
-8. [Notebook Application](notebook-application)
+8. [Sensitivity Analysis of Project's Fuzzy System](sensitivity_analysis_of_project's_fuzzy_system)
 9. [Fuzzy Logic Applications](fuzzy-logic-applications)
 
 ---
@@ -527,11 +526,11 @@ By the end of Phase 1, you should have:
 - EA = search/optimization
 - Fuzzy = reasoning/decision-making
 
-# Step 3: Core Concepts
+# Core Concepts
 
 - **Fuzzy Set:** a set where elements have degrees of membership  
 - **Membership Function:** defines how much something belongs (0-1)
-- **Linguistic Variables: ** works like **low**, **medium**, **high** 
+- **Linguistic Variables:** works like **low**, **medium**, **high** 
 - **Rules (IF-THEN): If** temperature is hot **THEN** fan speed is high.
 
 ---
@@ -563,29 +562,37 @@ Is a way a computer "speaks" human words. Like warm or fast instead or using exa
 
 <img width="768" height="512" alt="Fuzzy System Architecture" src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/FuzzyLogicArchitecture.png" />
 
-# Step 5: Membership Functions
+# Membership Functions
 
 -Common shapes include **triangular, trapezoidal, and bell curves**.  These convex functions mathematically represent imprecise linguistic terms like "tall".
 -project used **trapezoidal/triangular** functions with overlapping terms for smooth interpretable fuzzy representation.
 
 ---
 
-# Step 6: Rule-Based System
+# Rule-Based System
 
 1. **Graded Membership:** Values range 0-1, allowig partial truth and flexible classification.
-2. **Linguistic Variables:** Words like "hot" mapped to numerical values via fuzzy sets.
+2. **Linguistic Variables:** Words like **"hot"** mapped to **numerical values** via fuzzy sets.
 3. **AND/OR RULEs (T-Norms, T-Cornorms):** combine comditions using min/max-based logical operations.
 4. **Control Loop (Fuzzification / Defuzzification):** convert crisp inputs to fuzzy, then back to precise outputs.
 5. **If-Then Logic:** rules map inputs to outputs using descriptive or mathematical relationships.
 6. **Learning Rule (Hybrid System):** systems improve using neural networks or evolutionary optimization techniques.
 
+## Project's Rule Based Construction
+
+<img width="768" height="512" alt="Fuzzy System Architecture" src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/ruleBasedConstruction.png" />
+
+- **Note:** Implements Mamdani pipeline using scikit-fuzzy; all steps remain transparent.
+
 ---
 
-# Step 7: Defuzzification Methods
+# Sensitivity Analysis of Project's Fuzzy System
 
----
-
-# Step 8: Notebook Example
+👉 ##Interpretation
+ - Distance dominates the model.
+ - Temperature matters somewhat.
+ - Time has a small influence.
+ - Weekend & rush hour currently do nothing
 
 ---
 
