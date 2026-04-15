@@ -593,7 +593,7 @@ Include **triangular, trapezoidal, and bell curves**.  These convex functions ma
 
 # Sensitivity Analysis of Project's Fuzzy System
 
-👉 ##Interpretation
+## 👉 Interpretation
  - Distance dominates the model.
  - Temperature matters somewhat.
  - Time has a small influence.
