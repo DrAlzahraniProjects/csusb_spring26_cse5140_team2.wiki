@@ -601,7 +601,7 @@ Include **triangular, trapezoidal, and bell curves**.  These convex functions ma
 
 ---
 
-# Step 9: Fuzzy Logic Applications
+# Fuzzy Logic Applications
 
 1. **Automotive Systems:** these systems can automate complex driving tasks, such as a modeling braking distances based on imprecise variables like how "wet" a road is.
 
