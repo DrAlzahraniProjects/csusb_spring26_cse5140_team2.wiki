@@ -549,7 +549,7 @@ Is a way a computer "speaks" human words. Like warm or fast instead or using exa
 - **Mapping** connects each word to a mathematical fuzzy set.  The above temperature example warm = 0.6.
 - **Project's variables**
 
-<img src=mg width="768" height="512" src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/fuzzySystemVariables.png" >
+<img width="768" height="512" alt="Fuzzy System Architecture" src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/fuzzySystemVariables.png" />
 
 ## Process:
 
@@ -561,28 +561,26 @@ Is a way a computer "speaks" human words. Like warm or fast instead or using exa
 
 4. **Output(Crisp Value):** a single precise value derived from fuzzy results. 
 
-4. Defuzzification
-
-
-<img width="768" height="512" alt="ChatGPT Image Feb 26, 2026, 09_49_15 AM" src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/FuzzyLogicArchitecture.png" />
+<img width="768" height="512" alt="Fuzzy System Architecture" src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/FuzzyLogicArchitecture.png" />
 
 # Step 5: Membership Functions
 
-Common shapes:
+-Common shapes include **triangular, trapezoidal, and bell curves**.  These convex functions mathematically represent imprecise linguistic terms like "tall".
+-project used **trapezoidal/triangular** functions with overlapping terms for smooth interpretable fuzzy representation.
 
-- Triangular
-- Trapezoidal
-- Gaussian
+---
 
 # Step 6: Rule-Based System
 
-- IF (condition) THEN (output)
-- AND (Intersection)
-- OR (Union)
-- NOT (Negation)
-Multiple rules can activate at the same time, each contributing partially to the final decision.
+1. **Graded Membership:** Values range 0-1, allowig partial truth and flexible classification.
+2. **Linguistic Variables:** Words like "hot" mapped to numerical values via fuzzy sets.
+3. **AND/OR RULEs (T-Norms, T-Cornorms):** combine comditions using min/max-based logical operations.
+4. **Control Loop (Fuzzification / Defuzzification):** convert crisp inputs to fuzzy, then back to precise outputs.
+5. **If-Then Logic:** rules map inputs to outputs using descriptive or mathematical relationships.
+6. **Learning Rule (Hybrid System):** systems improve using neural networks or evolutionary optimization techniques.
 
 ---
+
 # Step 7: Defuzzification Methods
 
 ---
