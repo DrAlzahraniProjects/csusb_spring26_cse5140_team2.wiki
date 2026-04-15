@@ -475,10 +475,10 @@ By the end of Phase 1, you should have:
 
 # 📑 Phase 3: Table of Contents
 
-1. [Introduction to Fuzzy Logic](#Step-1-introduction-to-fuzzy-log)
+1. [Introduction to Fuzzy Logic](introduction-to-fuzzy-log)
    - [What Is Fuzzy Logic?](#11-what-is-fuzzy-logic?)   
-2. [Step 2: Why use Fuzzy Logic](#Step-2-why-use-fuzzy-logic)
-3. [Step 3: Core Concepts](#Step-3-core-concept)
+2. [Why use Fuzzy Logic](why-use-fuzzy-logic)
+3. [Core Concepts](core-concepts)
 4. [Step 4: Fuzzy System Architecture](#step-4-fuzzy-system-architecture)
 6. [Step 5: Membership Functions](#step-5-membership-functions)    
 6. [Step 6: Rule Based System](#step-6-rule-based-systems)
@@ -508,18 +508,17 @@ By the end of Phase 1, you should have:
 
 - Unlike **clasical logic** which assign values to either 0 or 1, fuzzy logic works with **degrees of truth**
 
-<img width="768" height="512" alt="ChatGPT Image Feb 26, 2026, 09_49_15 AM" src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/fuzzySystem_assignmentVariable.png" />
+<img width="350" height="240" alt="Fuzzy Images Assign Values to Descriptive Wording" src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/fuzzySystem_assignmentVariable.png" />
 ---
 
-# Step 2: Why use Fuzzy Logic?
+# Why use Fuzzy Logic?
 
-- Handles **uncertainity and vagueness**
-- More **human like reasoning**
-## **Work well when:**
+👉 **Fuzzy System** Applications
 
-- Data is noisy
-- Rules are approximate
-- Exact models are hard
+- Handles **uncertainity and vagueness**. Models imprecise human language and vague terms.
+- **Missing Models:** works when precise mathematical models are unavailable.
+- **Approximate Reasoning: provides understandable results with plausible reasoning.
+- **Uncertain Data:** effectively handles **subjective, noisy, or imprecise** data.
 
 👉 **Compare to EA:**
 
