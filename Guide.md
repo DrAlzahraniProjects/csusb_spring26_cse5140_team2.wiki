@@ -539,6 +539,7 @@ By the end of Phase 1, you should have:
 # Fuzzy System Architecture 
 
 ## Fuzzy Sysem Variables
+
 Is a way a computer "speaks" human words. Like warm or fast instead or using exact numbers.  It is a five part system consisting of:
 
 - **Name:** an example would be cloudy.  
@@ -548,11 +549,11 @@ Is a way a computer "speaks" human words. Like warm or fast instead or using exa
 - **Mapping** connects each word to a mathematical fuzzy set.  The above temperature example warm = 0.6.
 - **Project's variables**
 
-<img src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/fuzzySystemVariables.png" style="max-width:40%; height:auto;">
+<img src=mg width="768" height="512" src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/fuzzySystemVariables.png" >
 
 ## Process:
 
-1. **Fuzzification:**tranforming precise **inputs** into **fuzzy membership degrees.**
+1. **Fuzzification:** tranforming precise **inputs** into **fuzzy membership degrees.**
 
 2. **Rule Evaluation** (Inference Engine): Calculates rule firing strengths using fuzzified input values.
 
@@ -561,10 +562,6 @@ Is a way a computer "speaks" human words. Like warm or fast instead or using exa
 4. **Output(Crisp Value):** a single precise value derived from fuzzy results. 
 
 4. Defuzzification
-
-
-
-
 
 
 <img width="768" height="512" alt="ChatGPT Image Feb 26, 2026, 09_49_15 AM" src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/FuzzyLogicArchitecture.png" />
