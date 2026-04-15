@@ -517,7 +517,7 @@ By the end of Phase 1, you should have:
 
 👉 **Fuzzy System** Applications
 
-- Handles **uncertainity and vagueness**. Models imprecise human language and vague terms.
+- Handles **uncertainity and vagueness.**  Models imprecise human language and vague terms.
 - **Missing Models:** works when precise mathematical models are unavailable.
 - **Approximate Reasoning:** provides understandable results with plausible reasoning.
 - **Uncertain Data:** effectively handles **subjective, noisy, or imprecise** data.
@@ -529,21 +529,10 @@ By the end of Phase 1, you should have:
 
 # Step 3: Core Concepts
 
-- **Fuzzy Set**
-
-    A set where elements have degrees of membership
-
-- **Membership Function**
-
-    Defines how much something belongs (0-1)
-
-- **Linguistic Variables**
-
-    Works like **low**, **medium**, **high**
-
-- **Rules (IF-THEN)**
-
-    Example: If temperature is hot THEN fan speed is high
+- **Fuzzy Set:** a set where elements have degrees of membership  
+- **Membership Function:** defines how much something belongs (0-1)
+- **Linguistic Variables: ** works like **low**, **medium**, **high** 
+- **Rules (IF-THEN): If** temperature is hot **THEN** fan speed is high.
 
 ---
 
@@ -553,13 +542,13 @@ By the end of Phase 1, you should have:
 Is a way a computer "speaks" human words. Like warm or fast instead or using exact numbers.  It is a five part system consisting of:
 
 - **Name:** an example would be cloudy.  
-- **Term Set:**describes cloudy like partly,  
+- **Term Set:** describes cloudy like partly,  
 - **Universe:** range of real numbers  involved like 0%-100%.
 - **Grammer:** rules that let us create more complex ideas
 - **Mapping** connects each word to a mathematical fuzzy set.  The above temperature example warm = 0.6.
 - **Project's variables**
 
-<img src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/fuzzySystemVariables.png" style="max-width:100%; height:auto;">
+<img src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/fuzzySystemVariables.png" style="max-width:40%; height:auto;">
 
 ## Process:
 
