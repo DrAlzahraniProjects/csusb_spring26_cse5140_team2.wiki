@@ -478,13 +478,15 @@ By the end of Phase 1, you should have:
 1. [Introduction to Fuzzy Logic](introduction-to-fuzzy-log)
    - [What Is Fuzzy Logic?](#11-what-is-fuzzy-logic?)   
 2. [Why use Fuzzy Logic](why-use-fuzzy-logic)
+   - [Fuzzy Systems Applications](#21-fuzzy_systems_applications)
+   - [Compare to EA](#22-compare-to-ea)
 3. [Core Concepts](core-concepts)
-4. [Step 4: Fuzzy System Architecture](#step-4-fuzzy-system-architecture)
-6. [Step 5: Membership Functions](#step-5-membership-functions)    
-6. [Step 6: Rule Based System](#step-6-rule-based-systems)
-7. [Step 7: Defuzzification Methods](#step-7-defuzzification-methods) 
-8. [Step 8: Notebook Application](#step-8-notebook-application)
-9. [Step 9: Fuzzy Logic Applications](#step-9-applications)
+4. [Fuzzy System Architecture](fuzzy-system-architecture)
+6. [Membership Functions](membership-functions)    
+6. [Rule Based System](rule-based-systems)
+7. [Defuzzification Methods](defuzzification-methods) 
+8. [Notebook Application](notebook-application)
+9. [Fuzzy Logic Applications](fuzzy-logic-applications)
 
 ---
 </td>
@@ -517,7 +519,7 @@ By the end of Phase 1, you should have:
 
 - Handles **uncertainity and vagueness**. Models imprecise human language and vague terms.
 - **Missing Models:** works when precise mathematical models are unavailable.
-- **Approximate Reasoning: provides understandable results with plausible reasoning.
+- **Approximate Reasoning:** provides understandable results with plausible reasoning.
 - **Uncertain Data:** effectively handles **subjective, noisy, or imprecise** data.
 
 👉 **Compare to EA:**
@@ -545,19 +547,36 @@ By the end of Phase 1, you should have:
 
 ---
 
-# Step 4: Fuzzy System Architecture 
+# Fuzzy System Architecture 
+
+## Fuzzy Sysem Variables
+Is a way a computer "speaks" human words. Like warm or fast instead or using exact numbers.  It is a five part system consisting of:
+
+- **Name:** an example would be cloudy.  
+- **Term Set:**describes cloudy like partly,  
+- **Universe:** range of real numbers  involved like 0%-100%.
+- **Grammer:** rules that let us create more complex ideas
+- **Mapping** connects each word to a mathematical fuzzy set.  The above temperature example warm = 0.6.
+- **Project's variables**
+
+<img src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/fuzzySystemVariables.png" style="max-width:100%; height:auto;">
 
 ## Process:
 
-1. Fuzzification
+1. **Fuzzification:**tranforming precise **inputs** into **fuzzy membership degrees.**
 
-2. Rule Evaluation (Inference Engine)
+2. **Rule Evaluation** (Inference Engine): Calculates rule firing strengths using fuzzified input values.
 
-3. Aggregation
+3. **Aggregation:** Combining rules **results** into a single fuzzy set.
+
+4. **Output(Crisp Value):** a single precise value derived from fuzzy results. 
 
 4. Defuzzification
 
-### Fuzzy System Architecture
+
+
+
+
 
 <img width="768" height="512" alt="ChatGPT Image Feb 26, 2026, 09_49_15 AM" src="https://github.com/DrAlzahraniProjects/csusb_spring26_cse5140_team2/blob/main/docs/images/reference/FuzzyLogicArchitecture.png" />
 
