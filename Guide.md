@@ -564,11 +564,11 @@ Is a way a computer "speaks" human words. Like warm or fast instead or using exa
 
 # Membership Functions
 
-##Common shapes 
+## Common shapes 
 
 Include **triangular, trapezoidal, and bell curves**.  These convex functions mathematically represent imprecise linguistic terms like "tall".
 
-##Project used
+## Project used:
 
 **trapezoidal/triangular** functions with overlapping terms for smooth interpretable fuzzy representation.
 
@@ -593,7 +593,7 @@ Include **triangular, trapezoidal, and bell curves**.  These convex functions ma
 
 # Sensitivity Analysis of Project's Fuzzy System
 
-👉 ## Interpretation
+👉 ##Interpretation
  - Distance dominates the model.
  - Temperature matters somewhat.
  - Time has a small influence.
