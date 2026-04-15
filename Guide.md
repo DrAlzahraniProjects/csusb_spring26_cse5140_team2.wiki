@@ -564,8 +564,13 @@ Is a way a computer "speaks" human words. Like warm or fast instead or using exa
 
 # Membership Functions
 
--Common shapes include **triangular, trapezoidal, and bell curves**.  These convex functions mathematically represent imprecise linguistic terms like "tall".
--project used **trapezoidal/triangular** functions with overlapping terms for smooth interpretable fuzzy representation.
+##Common shapes 
+
+Include **triangular, trapezoidal, and bell curves**.  These convex functions mathematically represent imprecise linguistic terms like "tall".
+
+##Project used
+
+**trapezoidal/triangular** functions with overlapping terms for smooth interpretable fuzzy representation.
 
 ---
 
@@ -588,7 +593,7 @@ Is a way a computer "speaks" human words. Like warm or fast instead or using exa
 
 # Sensitivity Analysis of Project's Fuzzy System
 
-👉 ##Interpretation
+👉 ## Interpretation
  - Distance dominates the model.
  - Temperature matters somewhat.
  - Time has a small influence.
@@ -597,3 +602,7 @@ Is a way a computer "speaks" human words. Like warm or fast instead or using exa
 ---
 
 # Step 9: Fuzzy Logic Applications
+
+1. **Automotive Systems:** these systems can automate complex driving tasks, such as a modeling braking distances based on imprecise variables like how "wet" a road is.
+
+2. **Climate Control:** Fuzzy rules can describe the behavior of an air conditioner, using scaling factors to distinguish between temperatures near an "optimal" range versus those that are "much too hot" or "much too cold".
