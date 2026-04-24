@@ -3138,7 +3138,7 @@ This notebook is not just “a fuzzy model.” It is a full pipeline that:
 The clearest story of the notebook is this: **it sacrifices some predictive accuracy in exchange for transparency, traceability, and human-readable rules**. 
 ---
 
-<img width="1990" height="553" alt="image" src="https://github.com/user-attachments/assets/523b2680-a955-470e-a0fa-861df6aa374f" />
+<img width="1990" alt="image" src="https://github.com/user-attachments/assets/523b2680-a955-470e-a0fa-861df6aa374f" />
 
 **Figure:** Comparison of model performance across project phases on the test set, showing that the EA-optimized neural network (Phase 2) achieves the best overall accuracy, while the fuzzy system (Phase 3) trades some predictive performance for improved interpretability.
 
