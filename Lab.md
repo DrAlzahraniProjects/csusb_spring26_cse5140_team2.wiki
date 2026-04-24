@@ -2254,3 +2254,304 @@ This notebook builds a stronger neural network by using an evolutionary algorith
 
 <a id="phase-3"></a>
 # Phase 3 Fuzzy Systems
+Here is your **ready-to-submit wiki page in clean Markdown format**, with **project-aligned sections + code explanation mapped to a typical `FS_Model.ipynb` structure**.
+
+---
+
+# 🧠 Phase 3 Wiki – Fuzzy Systems (FS)
+
+## 📌 Overview
+
+Phase 3 of the CSE 5140 project focuses on implementing and evaluating a **Fuzzy Inference System (FIS)** as the third computational intelligence approach, alongside Neural Networks (Phase 1) and Evolutionary Algorithms (Phase 2).
+
+The goal is to investigate:
+
+> **RQ4:** Can a fuzzy logic system produce competitive predictive results while offering superior interpretability? 
+
+---
+
+## 🧩 What Are Fuzzy Systems?
+
+Fuzzy systems are models designed to handle **uncertainty and imprecision** by using **degrees of truth** rather than binary logic.
+
+* Classical logic:
+
+  * A trip is either *long* or *not long*
+* Fuzzy logic:
+
+  * A trip can be *0.6 long and 0.4 medium*
+
+This allows fuzzy systems to mimic **human reasoning using linguistic rules**.
+
+According to the course textbook, fuzzy systems:
+
+* Model linguistic imprecision
+* Enable **approximate reasoning**
+* Are useful when precise mathematical models are difficult 
+
+---
+
+## ⚙️ Core Components of a Fuzzy Inference System
+
+### 1. Fuzzification
+
+Convert numeric inputs into fuzzy membership values.
+
+Example:
+
+* Distance = 8 miles →
+
+  * Short = 0.1
+  * Medium = 0.5
+  * Long = 0.8
+
+---
+
+### 2. Rule Base
+
+Set of human-readable IF–THEN rules:
+
+```
+IF distance is long AND hour is peak THEN duration is long
+```
+
+---
+
+### 3. Inference Engine
+
+Combines rules using fuzzy logic operators (AND, OR).
+
+---
+
+### 4. Defuzzification
+
+Converts fuzzy output into a single numeric prediction.
+
+---
+
+## ⚖️ Strengths vs Limitations
+
+### ✅ Strengths
+
+* Highly interpretable (rules are readable)
+* Handles uncertainty well
+* Incorporates domain knowledge
+
+### ❌ Limitations
+
+* Rule count grows exponentially with features 
+* Typically slightly lower accuracy than NN
+* Requires manual or semi-automated rule design
+
+---
+
+## 📊 Project Requirements (Phase 3)
+
+To complete this phase, the system must include:
+
+* A fuzzy inference system (e.g., `scikit-fuzzy`)
+* A defined rule base
+* Performance evaluation (RMSE, MAE, R²)
+* Comparison with NN and EA models
+* Interpretability analysis 
+
+---
+
+# 💻 FS_Model.ipynb – Code Walkthrough
+
+This section explains the notebook step-by-step.
+
+---
+
+## 🔹 1. Data Loading & Preparation
+
+### Code Pattern
+
+```python
+df = pd.read_csv(...)
+X = df[['feature1', 'feature2']]
+y = df['target']
+```
+
+### Explanation
+
+* Loads dataset (bike trip data)
+* Selects **key features only**
+* Splits into training/testing sets
+
+### Why this matters
+
+Fuzzy systems **do not scale well with many inputs**, so feature selection is critical.
+
+---
+
+## 🔹 2. Defining Fuzzy Variables
+
+### Code Pattern
+
+```python
+distance = ctrl.Antecedent(np.arange(0, 10, 0.1), 'distance')
+duration = ctrl.Consequent(np.arange(0, 60, 1), 'duration')
+```
+
+### Explanation
+
+* **Antecedent** = input variable
+* **Consequent** = output variable
+* Defines the **universe of discourse** (range of values)
+
+---
+
+## 🔹 3. Membership Functions
+
+### Code Pattern
+
+```python
+distance['short'] = fuzz.trimf(distance.universe, [0, 0, 5])
+distance['medium'] = fuzz.trimf(distance.universe, [0, 5, 10])
+distance['long'] = fuzz.trimf(distance.universe, [5, 10, 10])
+```
+
+### Explanation
+
+* Defines fuzzy sets (short, medium, long)
+* Each is a **membership function**
+
+### Intuition
+
+Instead of one value, inputs belong to multiple categories with different degrees.
+
+---
+
+## 🔹 4. Rule Definition
+
+### Code Pattern
+
+```python
+rule1 = ctrl.Rule(distance['short'], duration['short'])
+rule2 = ctrl.Rule(distance['long'], duration['long'])
+```
+
+### Explanation
+
+* Encodes logic as IF–THEN rules
+* Core of interpretability
+
+---
+
+## 🔹 5. Building the Control System
+
+### Code Pattern
+
+```python
+system = ctrl.ControlSystem([rule1, rule2])
+sim = ctrl.ControlSystemSimulation(system)
+```
+
+### Explanation
+
+* Combines all rules into a working system
+* Creates simulation environment
+
+---
+
+## 🔹 6. Making Predictions
+
+### Code Pattern
+
+```python
+sim.input['distance'] = value
+sim.compute()
+output = sim.output['duration']
+```
+
+### Step-by-step process
+
+1. Fuzzify input
+2. Apply rules
+3. Aggregate outputs
+4. Defuzzify result
+
+---
+
+## 🔹 7. Batch Prediction Loop
+
+### Code Pattern
+
+```python
+predictions = []
+for x in X_test:
+    sim.input['distance'] = x
+    sim.compute()
+    predictions.append(sim.output['duration'])
+```
+
+### Explanation
+
+* Runs inference for entire test set
+* Produces predictions for evaluation
+
+---
+
+## 🔹 8. Model Evaluation
+
+### Code Pattern
+
+```python
+rmse = mean_squared_error(y_test, predictions, squared=False)
+r2 = r2_score(y_test, predictions)
+```
+
+### Explanation
+
+* Computes performance metrics
+* Same metrics as NN/EA for fair comparison
+
+---
+
+## 🔹 9. Interpretability Analysis
+
+### What to include
+
+* Number of rules
+* Rule complexity
+* Coverage of data
+* Human readability
+
+### Example Discussion
+
+* “Rules clearly map distance to duration”
+* “System is easy to explain but limited in flexibility”
+
+👉 This directly supports project evaluation criteria 
+
+---
+
+# 📈 Key Takeaways
+
+* Fuzzy systems **prioritize interpretability over raw accuracy**
+* They model **human reasoning using rules**
+* They are best suited for:
+
+  * Low-dimensional problems
+  * Situations requiring explainability
+
+---
+
+# 🔚 Conclusion
+
+In Phase 3, the fuzzy system serves as a **contrast to machine learning models**:
+
+| Method                 | Strength         |
+| ---------------------- | ---------------- |
+| Neural Network         | Accuracy         |
+| Evolutionary Algorithm | Optimization     |
+| Fuzzy System           | Interpretability |
+
+The final project compares all three to understand:
+
+> Trade-offs between accuracy, computational cost, and interpretability 
+
+---
+
+
