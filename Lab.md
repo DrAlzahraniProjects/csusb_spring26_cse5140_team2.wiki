@@ -2538,6 +2538,10 @@ r2 = r2_score(y_test, predictions)
 
 ---
 
+<img width="1990" height="553" alt="image" src="https://github.com/user-attachments/assets/fa19fbe1-82c4-4106-8563-6cc88fb8eed5" />
+
+
+---
 # 🔚 Conclusion
 
 In Phase 3, the fuzzy system serves as a **contrast to machine learning models**:
@@ -2553,5 +2557,16 @@ The final project compares all three to understand:
 > Trade-offs between accuracy, computational cost, and interpretability 
 
 ---
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>Here’s a <strong>clean, ready-to-paste raw Markdown section</strong> for your wiki/report:</p><hr><h1>📊 Results &amp; Discussion – Model Comparison</h1><h2>📌 Overview</h2><p>The figure compares the performance of three models across four evaluation metrics on the test set:</p><ul><li><p><strong>Phase 1:</strong> Neural Network (NN)</p></li><li><p><strong>Phase 2:</strong> Evolutionary Algorithm–Optimized Neural Network (EA-NN)</p></li><li><p><strong>Phase 3:</strong> Fuzzy System (FS)</p></li></ul><p>Metrics evaluated:</p><ul><li><p>RMSE (log) ↓</p></li><li><p>MAE (log) ↓</p></li><li><p>R² (log) ↑</p></li><li><p>MAPE (%) ↓</p></li></ul><hr><h2>🔍 Metric-by-Metric Analysis</h2><h3>1. RMSE (log)</h3>
+Model | Value
+-- | --
+Phase 1 (NN) | 0.2810
+Phase 2 (EA-NN) | 0.2785
+Phase 3 (FS) | 0.3148
 
+<hr><h2>🧠 Key Insights</h2><h3>1. Evolutionary Optimization Improves Performance</h3><p>The EA-NN (Phase 2) consistently outperforms the standard NN (Phase 1), demonstrating that evolutionary algorithms can effectively optimize neural network parameters.</p><hr><h3>2. Neural Networks Provide Strong Predictive Power</h3><p>Both Phase 1 and Phase 2 significantly outperform the fuzzy system, confirming that neural networks are better suited for high-accuracy prediction tasks.</p><hr><h3>3. Fuzzy Systems Highlight Interpretability Trade-Off</h3><p>Although Phase 3 performs worst in accuracy:</p><ul><li><p>It offers <strong>transparent, rule-based reasoning</strong></p></li><li><p>It is easier to interpret and explain compared to black-box models</p></li></ul><p>This supports the research question:</p><blockquote><p>Fuzzy systems are less competitive in predictive accuracy but provide superior interpretability.</p></blockquote><hr><h2>🎯 Final Takeaway</h2><p>The <strong>EA-optimized Neural Network (Phase 2)</strong> achieves the best overall performance, demonstrating the value of evolutionary optimization.</p><p>However, the <strong>Fuzzy System (Phase 3)</strong> remains valuable for its interpretability, highlighting a key trade-off:</p><blockquote><p><strong>Accuracy vs. Explainability</strong></p></blockquote><hr><p>If you want next, I can merge this directly into your full Phase 3 wiki or write the <strong>final conclusion section (RQ5/RQ6)</strong>.</p></body></html><!--EndFragment-->
+</body>
+</html>
 
