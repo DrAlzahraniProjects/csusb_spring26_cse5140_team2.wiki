@@ -2254,7 +2254,29 @@ This notebook builds a stronger neural network by using an evolutionary algorith
 
 <a id="phase-3"></a>
 # Phase 3 Fuzzy Systems
-Here is your **ready-to-submit wiki page in clean Markdown format**, with **project-aligned sections + code explanation mapped to a typical `FS_Model.ipynb` structure**.
+<table style="width: 100%;">
+<tr>
+<td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
+
+START
+1. [Data Preparation]
+2. [Define Linguistic Variables]
+3. [Feature Suitability Scoring]
+4. [Rule Base Construction]
+5. [Fuzzy Inference (TSK)]
+6. [Aggregation & Defuzzifcation]
+7. [Model Evalualtion]
+
+
+
+</td>
+<td style="text-align: center; width: 50%; font-size: 18px;">
+<p align="center">
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/8fc12d16-e474-41dd-8487-5f48e64972a2" />
+</p>
+</td>
+</tr>
+</table>
 
 ---
 
