@@ -2260,313 +2260,863 @@ Here is your **ready-to-submit wiki page in clean Markdown format**, with **proj
 
 # 🧠 Phase 3 Wiki – Fuzzy Systems (FS)
 
-## 📌 Overview
+# FS_Model.ipynb — Cell-by-Cell Explanation
 
-Phase 3 of the CSE 5140 project focuses on implementing and evaluating a **Fuzzy Inference System (FIS)** as the third computational intelligence approach, alongside Neural Networks (Phase 1) and Evolutionary Algorithms (Phase 2).
-
-The goal is to investigate:
-
-> **RQ4:** Can a fuzzy logic system produce competitive predictive results while offering superior interpretability? 
+This page explains the attached notebook cell by cell in clear, GitHub-wiki-friendly Markdown. The notebook builds and evaluates a fuzzy-system model for predicting Chicago Divvy bike trip duration. One important note up front: the early narrative cells describe a **Mamdani** fuzzy system, but the later implementation actually uses a **TSK zero-order** fuzzy system with a larger, data-driven rule base. That shift is part of the notebook’s story. 
 
 ---
 
-## 🧩 What Are Fuzzy Systems?
+## Big picture
 
-Fuzzy systems are models designed to handle **uncertainty and imprecision** by using **degrees of truth** rather than binary logic.
+The notebook follows this arc:
 
-* Classical logic:
-
-  * A trip is either *long* or *not long*
-* Fuzzy logic:
-
-  * A trip can be *0.6 long and 0.4 medium*
-
-This allows fuzzy systems to mimic **human reasoning using linguistic rules**.
-
-According to the course textbook, fuzzy systems:
-
-* Model linguistic imprecision
-* Enable **approximate reasoning**
-* Are useful when precise mathematical models are difficult 
+1. Introduce fuzzy-system ideas and the project goal.
+2. Load and preprocess 1 million bike-trip rows.
+3. Select a small feature set using a **fuzzy suitability score**.
+4. Build membership functions for the selected features.
+5. Generate a **data-driven TSK rule base**.
+6. Run fuzzy inference on validation and test sets.
+7. Measure both **accuracy** and **interpretability**.
+8. Compare the fuzzy model against earlier neural-network phases. 
 
 ---
 
-## ⚙️ Core Components of a Fuzzy Inference System
+## Cell 0 — Glossary and metric definitions *(Markdown)*
 
-### 1. Fuzzification
+**What it does:**
+Introduces core fuzzy-logic terms such as fuzzy set, membership function, firing strength, aggregation, and defuzzification, then defines evaluation metrics like RMSE, MAE, R², and MAPE.
 
-Convert numeric inputs into fuzzy membership values.
+**Underlying idea:**
+This cell gives readers the vocabulary needed to understand the rest of the notebook. Fuzzy systems use words like “Short” or “Cold” instead of only hard numeric thresholds.
 
-Example:
-
-* Distance = 8 miles →
-
-  * Short = 0.1
-  * Medium = 0.5
-  * Long = 0.8
+**Why it matters:**
+It makes the notebook more accessible to readers who are new to fuzzy logic.
 
 ---
 
-### 2. Rule Base
+## Cell 1 — Notebook summary and workflow *(Markdown)*
 
-Set of human-readable IF–THEN rules:
+**What it does:**
+Summarizes the notebook as a Phase 3 fuzzy-systems project for bike-trip prediction and outlines design, implementation, and evaluation steps.
 
-```
-IF distance is long AND hour is peak THEN duration is long
-```
+**Underlying idea:**
+A notebook is easier to follow when readers know the destination before reading the details.
 
----
-
-### 3. Inference Engine
-
-Combines rules using fuzzy logic operators (AND, OR).
+**Important note:**
+This summary describes an earlier **Mamdani** plan, but the later code implements a more advanced **TSK** approach instead. 
 
 ---
 
-### 4. Defuzzification
+## Cell 2 — What a fuzzy inference system is *(Markdown)*
 
-Converts fuzzy output into a single numeric prediction.
+**What it does:**
+Explains the four classic fuzzy-system stages: fuzzification, rule evaluation, aggregation, and defuzzification.
 
----
+**Underlying idea:**
+Instead of saying an input is only “in” or “out” of a category, fuzzy logic lets one value partially belong to several categories at once.
 
-## ⚖️ Strengths vs Limitations
-
-### ✅ Strengths
-
-* Highly interpretable (rules are readable)
-* Handles uncertainty well
-* Incorporates domain knowledge
-
-### ❌ Limitations
-
-* Rule count grows exponentially with features 
-* Typically slightly lower accuracy than NN
-* Requires manual or semi-automated rule design
+**Example:**
+A distance of 3.2 km might be partly “Short” and partly “Medium.”
 
 ---
 
-## 📊 Project Requirements (Phase 3)
+## Cell 3 — Setup and imports overview *(Markdown)*
 
-To complete this phase, the system must include:
+**What it does:**
+Introduces `scikit-fuzzy` and explains that the random seed is fixed for reproducibility.
 
-* A fuzzy inference system (e.g., `scikit-fuzzy`)
-* A defined rule base
-* Performance evaluation (RMSE, MAE, R²)
-* Comparison with NN and EA models
-* Interpretability analysis 
+**Underlying idea:**
+Reproducibility means the same code should produce the same results when rerun.
 
 ---
 
-# 💻 FS_Model.ipynb – Code Walkthrough
+## Cell 4 — Install and import libraries *(Code)*
 
-This section explains the notebook step-by-step.
+**What it does:**
+Checks whether `scikit-fuzzy` is installed, installs it if needed, then imports NumPy, pandas, matplotlib, sklearn utilities, and other helpers. It also fixes the random seed at 42.
 
----
+**Underlying idea:**
+This is environment setup. Before modeling, the notebook makes sure all required tools are available and that experiments are repeatable.
 
-## 🔹 1. Data Loading & Preparation
-
-### Code Pattern
+**Helpful snippet:**
 
 ```python
-df = pd.read_csv(...)
-X = df[['feature1', 'feature2']]
-y = df['target']
+try:
+    import skfuzzy as fuzz
+except ImportError:
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "scikit-fuzzy", "-q"])
 ```
-
-### Explanation
-
-* Loads dataset (bike trip data)
-* Selects **key features only**
-* Splits into training/testing sets
-
-### Why this matters
-
-Fuzzy systems **do not scale well with many inputs**, so feature selection is critical.
 
 ---
 
-## 🔹 2. Defining Fuzzy Variables
+## Cell 5 — Data-loading and preprocessing overview *(Markdown)*
 
-### Code Pattern
+**What it does:**
+Explains that the notebook uses the same dataset, feature engineering, and train/validation/test split as the earlier EA notebook.
+
+**Underlying idea:**
+Keeping the same data pipeline makes model comparisons fair. If two models use different data processing, performance differences may not be meaningful.
+
+---
+
+## Cell 6 — Download and load the dataset *(Code)*
+
+**What it does:**
+Downloads a compressed CSV from GitHub, verifies its SHA256 checksum, and loads the first 1,000,000 rows.
+
+**Underlying idea:**
+Checksum verification makes sure the file has not changed or been corrupted. Limiting to 1 million rows keeps the experiment aligned with project constraints.
+
+**Helpful snippet:**
 
 ```python
-distance = ctrl.Antecedent(np.arange(0, 10, 0.1), 'distance')
-duration = ctrl.Consequent(np.arange(0, 60, 1), 'duration')
+file_path = pooch.retrieve(url=DATA_URL, known_hash=DATA_HASH)
+df = pd.read_csv(file_path, nrows=1_000_000, compression="gzip")
 ```
 
-### Explanation
-
-* **Antecedent** = input variable
-* **Consequent** = output variable
-* Defines the **universe of discourse** (range of values)
+**Result:**
+The notebook loads 1,000,000 rows and 23 columns. 
 
 ---
 
-## 🔹 3. Membership Functions
+## Cell 7 — Feature-engineering pipeline *(Code)*
 
-### Code Pattern
+**What it does:**
+Creates model-ready features from the raw trip data. This includes:
+
+* Manhattan-style trip distance
+* latitude/longitude changes
+* station-capacity differences
+* cyclical encodings for hour, month, and week
+* behavior flags such as weekend or rush hour
+* weather-derived indicators like `is_cold`
+* one-hot encoding for categorical fields
+* log-transforming trip duration
+
+**Underlying idea:**
+Raw data often does not present patterns in the most learnable form. Feature engineering turns raw columns into more informative signals.
+
+**Helpful snippet:**
 
 ```python
-distance['short'] = fuzz.trimf(distance.universe, [0, 0, 5])
-distance['medium'] = fuzz.trimf(distance.universe, [0, 5, 10])
-distance['long'] = fuzz.trimf(distance.universe, [5, 10, 10])
+X["distance_km"] = manhattan_distance(
+    X["latitude_start"], X["longitude_start"],
+    X["latitude_end"],   X["longitude_end"]
+)
+X["hour_sin"] = np.sin(2 * np.pi * X["hour"] / 24)
+X["hour_cos"] = np.cos(2 * np.pi * X["hour"] / 24)
 ```
 
-### Explanation
-
-* Defines fuzzy sets (short, medium, long)
-* Each is a **membership function**
-
-### Intuition
-
-Instead of one value, inputs belong to multiple categories with different degrees.
+**General-audience explanation:**
+The code is trying to describe a bike trip in ways that better reflect real travel behavior, such as “how far was it?” and “was it during rush hour?”
 
 ---
 
-## 🔹 4. Rule Definition
+## Cell 8 — Train/validation/test split *(Code)*
 
-### Code Pattern
+**What it does:**
+Splits the dataset into 70% training, 15% validation, and 15% test.
+
+**Underlying idea:**
+
+* **Training set:** used to build the model
+* **Validation set:** used to check and refine design choices
+* **Test set:** used once at the end for an honest final score
+
+**Helpful snippet:**
 
 ```python
-rule1 = ctrl.Rule(distance['short'], duration['short'])
-rule2 = ctrl.Rule(distance['long'], duration['long'])
+X_train, X_temp, y_train, y_temp = train_test_split(X, y, test_size=0.3, random_state=42)
+X_val, X_test, y_val, y_test = train_test_split(X_temp, y_temp, test_size=0.5, random_state=42)
 ```
-
-### Explanation
-
-* Encodes logic as IF–THEN rules
-* Core of interpretability
 
 ---
 
-## 🔹 5. Building the Control System
+## Cell 9 — Feature selection with fuzzy suitability scoring *(Markdown)*
 
-### Code Pattern
+**What it does:**
+Introduces a custom feature-selection method that scores each candidate feature on four fuzzy criteria: correlation, variability, interpretability, and non-redundancy.
+
+**Underlying idea:**
+A good feature for a fuzzy rule base should not just be predictive. It should also be understandable in human language.
+
+**Why this is interesting:**
+The notebook uses fuzzy logic not only for prediction, but also for deciding which inputs belong in the fuzzy system.
+
+---
+
+## Cell 10 — Build candidate features for scoring *(Code)*
+
+**What it does:**
+Creates a candidate-feature table in original, interpretable units and lists all potential features that could be selected.
+
+**Underlying idea:**
+For fuzzy rules, interpretability matters. Variables like `distance_km` are easier to describe linguistically than encoded values like `hour_sin`.
+
+**Helpful snippet:**
 
 ```python
-system = ctrl.ControlSystem([rule1, rule2])
-sim = ctrl.ControlSystemSimulation(system)
+ALL_CANDIDATES = [
+    "distance_km", "delta_lat", "delta_lon",
+    "temperature", "temp_squared", "is_cold", "is_hot",
+    ...
+]
 ```
 
-### Explanation
-
-* Combines all rules into a working system
-* Creates simulation environment
+**Result:**
+The notebook evaluates 24 candidate features. 
 
 ---
 
-## 🔹 6. Making Predictions
+## Cell 11 — Define fuzzy membership functions for feature suitability *(Code)*
 
-### Code Pattern
+**What it does:**
+Creates “Low,” “Medium,” and “High” membership functions over the range [0, 1] for each scoring criterion, and assigns criterion weights.
+
+**Underlying idea:**
+Instead of saying a feature is simply “good” or “bad,” fuzzy scoring allows graded judgments.
+
+**Helpful snippet:**
 
 ```python
-sim.input['distance'] = value
-sim.compute()
-output = sim.output['duration']
+MF_criterion = {
+    "correlation": lmh_mf(u01, 0.10, 0.40),
+    "variability": lmh_mf(u01, 0.15, 0.60),
+    ...
+}
 ```
 
-### Step-by-step process
-
-1. Fuzzify input
-2. Apply rules
-3. Aggregate outputs
-4. Defuzzify result
+**General-audience explanation:**
+This is like building a soft rubric for what makes a feature useful.
 
 ---
 
-## 🔹 7. Batch Prediction Loop
+## Cell 12 — Score every candidate feature *(Code)*
 
-### Code Pattern
+**What it does:**
+Computes, for each feature:
+
+* absolute correlation with the target
+* normalized variability
+* an expert-assigned interpretability score
+* non-redundancy with already chosen features
+
+Then combines these into a fuzzy suitability score and selects features above a threshold.
+
+**Underlying idea:**
+The notebook uses a weighted fuzzy average to rank features in a way that balances prediction quality with human readability.
+
+**Helpful snippet:**
 
 ```python
-predictions = []
-for x in X_test:
-    sim.input['distance'] = x
-    sim.compute()
-    predictions.append(sim.output['duration'])
+score, mu = fuzzy_suitability(corr, var_score, interp, nonred)
+if score >= SUITABILITY_THRESHOLD:
+    selected_so_far.append(feat)
 ```
 
-### Explanation
+**Selected features:**
+The final fuzzy-system inputs are:
 
-* Runs inference for entire test set
-* Produces predictions for evaluation
+* `distance_km`
+* `same_station`
+* `is_weekend`
+* `is_cold`
+
+These are all simple enough to express in plain-language rules. 
 
 ---
 
-## 🔹 8. Model Evaluation
+## Cell 13 — Visualize feature suitability *(Code)*
 
-### Code Pattern
+**What it does:**
+Creates a two-panel figure:
+
+* a bar chart of fuzzy suitability scores for all candidate features
+* plots of the “Low / Medium / High” criterion membership functions
+
+**Underlying idea:**
+Visualization helps verify that the scoring system behaves as intended.
+
+**General-audience explanation:**
+This cell shows both the grades each feature received and the grading scale itself.
+
+---
+
+## Cell 14 — Explain the feature-suitability figure *(Markdown)*
+
+**What it does:**
+Interprets the bar chart and membership-function plot from the previous cell.
+
+**Underlying idea:**
+The notebook pauses after major figures to explain what readers should notice.
+
+---
+
+## Cell 15 — Build train/val/test splits using only selected fuzzy features *(Code)*
+
+**What it does:**
+Creates new train, validation, and test subsets restricted to the selected fuzzy inputs and the log-transformed target.
+
+**Underlying idea:**
+After feature selection, the model should operate only on the chosen inputs.
+
+**Helpful snippet:**
 
 ```python
-rmse = mean_squared_error(y_test, predictions, squared=False)
-r2 = r2_score(y_test, predictions)
+Xfs = df_cand[FS_FEATURES]
+yfs = df_cand[TARGET_COL]
 ```
 
-### Explanation
-
-* Computes performance metrics
-* Same metrics as NN/EA for fair comparison
+**Result:**
+The fuzzy model uses 4 inputs, with 700,000 training rows and 150,000 rows each for validation and test. 
 
 ---
 
-## 🔹 9. Interpretability Analysis
+## Cell 16 — Membership-function design overview *(Markdown)*
 
-### What to include
+**What it does:**
+Explains design choices such as trapezoidal edge functions, triangular middle functions, binary terms for yes/no inputs, and padded universes.
 
-* Number of rules
-* Rule complexity
-* Coverage of data
-* Human readability
-
-### Example Discussion
-
-* “Rules clearly map distance to duration”
-* “System is easy to explain but limited in flexibility”
-
-👉 This directly supports project evaluation criteria 
+**Underlying idea:**
+Membership functions are the “vocabulary” of a fuzzy system. Their shapes determine how numeric values translate into words.
 
 ---
 
-# 📈 Key Takeaways
+## Cell 17 — Define membership functions for inputs and output *(Code)*
 
-* Fuzzy systems **prioritize interpretability over raw accuracy**
-* They model **human reasoning using rules**
-* They are best suited for:
+**What it does:**
+Builds actual fuzzy membership functions for the selected inputs and the output using **training-data percentiles**.
 
-  * Low-dimensional problems
-  * Situations requiring explainability
+**Underlying idea:**
+Percentile-based boundaries adapt to the real data distribution. That is especially useful when variables are skewed, such as trip distance.
+
+**Helpful snippet:**
+
+```python
+def percentile_mf_5(universe, series, labels):
+    p20, p40, p60, p80 = np.percentile(series, [20, 40, 60, 80])
+```
+
+**Why this matters:**
+If most bike trips are short, evenly spaced breakpoints would waste detail where the data are dense.
+
+**Result:**
+The output is divided into five fuzzy categories from “VeryShort” to “VeryLong.” 
+
+---
+
+## Cell 18 — Plot all membership functions *(Code)*
+
+**What it does:**
+Draws membership-function charts for every selected input plus the output.
+
+**Underlying idea:**
+This is a sanity check to make sure the linguistic categories overlap smoothly.
+
+**General-audience explanation:**
+A fuzzy system works best when categories blend into each other instead of having hard cliffs.
 
 ---
 
-<img width="1990" height="553" alt="image" src="https://github.com/user-attachments/assets/fa19fbe1-82c4-4106-8563-6cc88fb8eed5" />
+## Cell 19 — Explain the membership-function plots *(Markdown)*
 
+**What it does:**
+Explains how to read the plots and why continuous, binary, and output variables use different function types.
 
----
-# 🔚 Conclusion
-
-In Phase 3, the fuzzy system serves as a **contrast to machine learning models**:
-
-| Method                 | Strength         |
-| ---------------------- | ---------------- |
-| Neural Network         | Accuracy         |
-| Evolutionary Algorithm | Optimization     |
-| Fuzzy System           | Interpretability |
-
-The final project compares all three to understand:
-
-> Trade-offs between accuracy, computational cost, and interpretability 
+**Underlying idea:**
+Not every variable needs the same number of terms or the same shape.
 
 ---
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><p>Here’s a <strong>clean, ready-to-paste raw Markdown section</strong> for your wiki/report:</p><hr><h1>📊 Results &amp; Discussion – Model Comparison</h1><h2>📌 Overview</h2><p>The figure compares the performance of three models across four evaluation metrics on the test set:</p><ul><li><p><strong>Phase 1:</strong> Neural Network (NN)</p></li><li><p><strong>Phase 2:</strong> Evolutionary Algorithm–Optimized Neural Network (EA-NN)</p></li><li><p><strong>Phase 3:</strong> Fuzzy System (FS)</p></li></ul><p>Metrics evaluated:</p><ul><li><p>RMSE (log) ↓</p></li><li><p>MAE (log) ↓</p></li><li><p>R² (log) ↑</p></li><li><p>MAPE (%) ↓</p></li></ul><hr><h2>🔍 Metric-by-Metric Analysis</h2><h3>1. RMSE (log)</h3>
-Model | Value
--- | --
-Phase 1 (NN) | 0.2810
-Phase 2 (EA-NN) | 0.2785
-Phase 3 (FS) | 0.3148
 
-<hr><h2>🧠 Key Insights</h2><h3>1. Evolutionary Optimization Improves Performance</h3><p>The EA-NN (Phase 2) consistently outperforms the standard NN (Phase 1), demonstrating that evolutionary algorithms can effectively optimize neural network parameters.</p><hr><h3>2. Neural Networks Provide Strong Predictive Power</h3><p>Both Phase 1 and Phase 2 significantly outperform the fuzzy system, confirming that neural networks are better suited for high-accuracy prediction tasks.</p><hr><h3>3. Fuzzy Systems Highlight Interpretability Trade-Off</h3><p>Although Phase 3 performs worst in accuracy:</p><ul><li><p>It offers <strong>transparent, rule-based reasoning</strong></p></li><li><p>It is easier to interpret and explain compared to black-box models</p></li></ul><p>This supports the research question:</p><blockquote><p>Fuzzy systems are less competitive in predictive accuracy but provide superior interpretability.</p></blockquote><hr><h2>🎯 Final Takeaway</h2><p>The <strong>EA-optimized Neural Network (Phase 2)</strong> achieves the best overall performance, demonstrating the value of evolutionary optimization.</p><p>However, the <strong>Fuzzy System (Phase 3)</strong> remains valuable for its interpretability, highlighting a key trade-off:</p><blockquote><p><strong>Accuracy vs. Explainability</strong></p></blockquote><hr><p>If you want next, I can merge this directly into your full Phase 3 wiki or write the <strong>final conclusion section (RQ5/RQ6)</strong>.</p></body></html><!--EndFragment-->
-</body>
-</html>
+## Cell 20 — Rule-base and inference-architecture overview *(Markdown)*
+
+**What it does:**
+Explains why the notebook moves away from earlier Mamdani-style ideas and instead uses a **TSK weighted-average** model.
+
+**Underlying idea:**
+When many rules fire at once, Mamdani aggregation can blur them together too much. TSK avoids that by letting each rule contribute a crisp number.
+
+**Key concept:**
+This is where the notebook’s implementation clearly shifts from the earlier summary cells.
+
+---
+
+## Cell 21 — Build the TSK rule base *(Code)*
+
+**What it does:**
+Generates a multi-tier rule base directly from the training data:
+
+* **Tier 0:** 4-condition rules using all top features
+* **Tier 1:** 3-condition rules
+* **Tier 2:** anchor pair rules
+* **Tier 3:** optional filtered pair rules
+
+For each rule, it computes:
+
+* the condition combination
+* the mean target value for matching rows
+* reliability and weight
+* tier metadata
+
+**Underlying idea:**
+This is a **data-driven rule base**. Instead of manually writing rules, the notebook extracts typical patterns from the training set.
+
+**Helpful snippet:**
+
+```python
+def make_rule(conditions, y_cell, avg_corr, tier_weight, tier):
+    cond_mean = float(y_cell.mean())
+    ...
+```
+
+**Result:**
+The notebook builds **55 rules** total: 17 quad rules, 12 triplet rules, and 26 anchor-pair rules. 
+
+---
+
+## Cell 22 — Visualize the rule base *(Code)*
+
+**What it does:**
+Creates heatmaps for pairwise rules and printed tables for triplet and quad rules.
+
+**Underlying idea:**
+A fuzzy rule base is easier to inspect when readers can see how combinations like “VeryShort distance + Weekend” map to typical output values.
+
+**General-audience explanation:**
+Think of this as a map of “if these conditions are true, trips usually last about this long.”
+
+---
+
+## Cell 23 — Explain the rule-base heatmaps *(Markdown)*
+
+**What it does:**
+Explains how to interpret the colors and numbers in the heatmaps.
+
+**Underlying idea:**
+The notebook is trying to show that its rule base is not a black box; humans can inspect it.
+
+---
+
+## Cell 24 — TSK inference-engine overview *(Markdown)*
+
+**What it does:**
+Introduces the TSK formula used to combine rule outputs.
+
+**Underlying idea:**
+Each rule produces a crisp estimate, and the final prediction is a weighted average of those estimates.
+
+**Core formula:**
+
+```text
+ŷ = Σᵢ (αᵢ · wᵢ · cᵢ) / Σᵢ (αᵢ · wᵢ)
+```
+
+where `αᵢ` is rule firing strength, `wᵢ` is rule weight, and `cᵢ` is the rule’s crisp output.
+
+---
+
+## Cell 25 — Implement the TSK inference engine *(Code)*
+
+**What it does:**
+Defines functions to:
+
+* fuzzify one input sample
+* evaluate all rules for one sample
+* compute the weighted TSK prediction
+* run batch inference over a whole dataset
+
+It uses a **geometric-mean T-norm** instead of a raw product.
+
+**Underlying idea:**
+A raw product can unfairly punish longer rules because multiplying several numbers below 1 quickly becomes tiny. The geometric mean keeps longer rules competitive.
+
+**Helpful snippet:**
+
+```python
+alpha = prod ** (1.0 / n_cond)
+```
+
+**General-audience explanation:**
+This keeps a 4-condition rule from being automatically weaker just because it has more conditions.
+
+---
+
+## Cell 26 — Demo inference for one sample *(Code)*
+
+**What it does:**
+Runs the fuzzy inference engine on a representative sample and visualizes which rules fire and how much each contributes.
+
+**Underlying idea:**
+One major strength of fuzzy systems is traceability: you can inspect how a prediction was formed.
+
+**Why it matters:**
+This is the notebook’s “show your work” moment.
+
+---
+
+## Cell 27 — Explain the demo-inference figure *(Markdown)*
+
+**What it does:**
+Walks readers through the single-sample inference visualization.
+
+**Underlying idea:**
+The notebook emphasizes interpretability, not just final accuracy numbers.
+
+---
+
+## Cell 28 — Validation-evaluation overview *(Markdown)*
+
+**What it does:**
+Explains that the validation set is used for checking performance before the test set is unlocked.
+
+**Underlying idea:**
+Validation is for tuning and sanity checks; test data are for final reporting.
+
+---
+
+## Cell 29 — Run fuzzy inference on the validation set *(Code)*
+
+**What it does:**
+Applies the TSK model to all 150,000 validation samples and reports progress while running.
+
+**Underlying idea:**
+Large fuzzy systems can still require significant computation when every sample is evaluated rule by rule.
+
+**Result:**
+Validation inference processes the full set and reports throughput and average rules fired. 
+
+---
+
+## Cell 30 — Compute validation metrics *(Code)*
+
+**What it does:**
+Calculates RMSE, MAE, R², MAPE, coverage, and average number of fired rules on the validation set.
+
+**Underlying idea:**
+Different metrics reveal different strengths and weaknesses:
+
+* RMSE punishes large errors more
+* MAE is easier to interpret
+* R² shows explained variance
+* MAPE shows percentage error on the original scale
+
+**Helpful snippet:**
+
+```python
+val_rmse = np.sqrt(mean_squared_error(y_val_true, val_preds))
+val_r2 = r2_score(y_val_true, val_preds)
+```
+
+**Validation results:**
+
+* RMSE: 0.3170
+* MAE: 0.2323
+* R²: 0.6753
+* MAPE: 26.77%
+* Coverage: 100%
+* Average fired rules: 8.24 
+
+---
+
+## Cell 31 — Create validation diagnostic plots *(Code)*
+
+**What it does:**
+Builds three validation plots:
+
+* predicted vs. actual
+* residual histogram
+* rule-activation distribution
+
+**Underlying idea:**
+Metrics are useful, but plots can reveal bias, spread, and unusual behavior more intuitively.
+
+---
+
+## Cell 32 — Explain the validation diagnostics *(Markdown)*
+
+**What it does:**
+Explains how to read the three validation plots.
+
+**Underlying idea:**
+A good model should produce a cloud near the diagonal in predicted-vs-actual space and residuals centered near zero.
+
+---
+
+## Cell 33 — Final test-evaluation overview *(Markdown)*
+
+**What it does:**
+States that the test set is being unlocked once for final H3 evaluation.
+
+**Underlying idea:**
+Using the test set only once helps preserve an unbiased estimate of real-world performance.
+
+---
+
+## Cell 34 — Run inference on the locked test set *(Code)*
+
+**What it does:**
+Applies batch inference to the 150,000 test samples and reports progress.
+
+**Underlying idea:**
+This is the notebook’s final generalization check.
+
+---
+
+## Cell 35 — Compute final test metrics *(Code)*
+
+**What it does:**
+Calculates the same metrics as on validation, but now on the held-out test set.
+
+**Underlying idea:**
+The test set answers the key question: how well does this fuzzy system work on unseen data?
+
+**Test results:**
+
+* RMSE: 0.3148
+* MAE: 0.2314
+* R²: 0.6800
+* MAPE: 26.71%
+* Coverage: 100%
+* Average fired rules: 8.23 out of 55 
+
+---
+
+## Cell 36 — Create test diagnostic plots *(Code)*
+
+**What it does:**
+Builds test-set versions of the diagnostic plots.
+
+**Underlying idea:**
+Comparing validation and test plots helps detect overfitting.
+
+---
+
+## Cell 37 — Explain the test diagnostics *(Markdown)*
+
+**What it does:**
+Explains how to interpret the test-set scatter, residuals, and original-scale prediction plots.
+
+**Underlying idea:**
+The test plots show whether model behavior stays stable on unseen data.
+
+---
+
+## Cell 38 — Interpretability-analysis overview *(Markdown)*
+
+**What it does:**
+Introduces three kinds of interpretability analysis:
+
+1. structural complexity
+2. per-rule activation rates
+3. feature sensitivity
+
+**Underlying idea:**
+For fuzzy systems, interpretability is a deliverable, not just a side note.
+
+---
+
+## Cell 39 — Compute structural interpretability metrics *(Code)*
+
+**What it does:**
+Measures rule-base size and complexity, including:
+
+* number of input variables
+* number of linguistic terms
+* total rules
+* average conditions per rule
+* coverage and average firing count
+
+**Underlying idea:**
+Interpretability can be partly quantified. A system with fewer, shorter rules is generally easier to audit.
+
+**Results:**
+
+* Inputs: 4
+* Input terms: 11
+* Output terms: 5
+* Total rules: 55
+* Average conditions per rule: 2.84
+* Coverage: 100% 
+
+---
+
+## Cell 40 — Per-rule activation-rate overview *(Markdown)*
+
+**What it does:**
+Explains why the notebook measures how often each rule fires.
+
+**Underlying idea:**
+A rule that never fires is dead weight. A rule that fires constantly may be the model’s backbone.
+
+---
+
+## Cell 41 — Measure per-rule activation on the test set *(Code)*
+
+**What it does:**
+Iterates through the test set, checks which rules activate, and computes each rule’s activation percentage. It then plots a long bar chart and prints summary statistics.
+
+**Underlying idea:**
+This shows which rules actually matter in practice, not just in theory.
+
+**Highlights:**
+
+* No rules are completely dead
+* 25 rules fire on at least 10% of samples
+* 0 rules fire on at least 50% of samples 
+
+**Why this is useful:**
+It suggests the rule base is being used broadly rather than relying on only one or two dominant rules.
+
+---
+
+## Cell 42 — Explain the activation-rate figure *(Markdown)*
+
+**What it does:**
+Explains how to read the activation-rate bar chart by rule tier and condition structure.
+
+**Underlying idea:**
+Broader pair rules should generally fire more often than highly specific 4-condition rules.
+
+---
+
+## Cell 43 — Feature-sensitivity-analysis overview *(Markdown)*
+
+**What it does:**
+Introduces a sweep-based sensitivity analysis where one feature changes while all others stay at their median.
+
+**Underlying idea:**
+This is similar to a simple partial-dependence plot: it asks how much the prediction moves when one input changes.
+
+---
+
+## Cell 44 — Run feature sensitivity analysis *(Code)*
+
+**What it does:**
+Sweeps each selected input across its range, predicts the output, measures the size of the output swing, and plots one curve per feature.
+
+**Underlying idea:**
+This reveals which features the fuzzy system depends on most strongly.
+
+**Helpful snippet:**
+
+```python
+for feat in FS_FEATURES:
+    sweep = np.linspace(lo_v, hi_v, 60)
+    ...
+    sensitivity[feat] = float(max(outs) - min(outs))
+```
+
+**Main finding:**
+`distance_km` dominates the model’s behavior by far; the other three inputs have much smaller marginal effects. 
+
+---
+
+## Cell 45 — Explain the sensitivity plots *(Markdown)*
+
+**What it does:**
+Explains how to read flat vs. steep curves and why non-monotonic behavior can appear.
+
+**Underlying idea:**
+A fuzzy system can “switch rules” as an input moves through different linguistic regions.
+
+---
+
+## Cell 46 — Cross-phase comparison overview *(Markdown)*
+
+**What it does:**
+Introduces a comparison between this fuzzy-system model and the earlier neural-network phases on the same test split.
+
+**Underlying idea:**
+This places the fuzzy system in the broader project context: accuracy versus interpretability.
+
+---
+
+## Cell 47 — Build a self-contained performance summary *(Code)*
+
+**What it does:**
+Creates a comparison table using hardcoded metrics from Phase 1 and Phase 2 notebooks, then adds this Phase 3 fuzzy-system result.
+
+**Underlying idea:**
+The notebook makes the final comparison self-contained so readers do not need to open earlier notebooks.
+
+**Comparison values included:**
+
+* Phase 1 NN baseline
+* Phase 2 EA-optimized NN
+* Phase 3 fuzzy system
+
+**Key takeaway:**
+The fuzzy system is less accurate than the neural models, but it is explicitly marked as interpretable. 
+
+---
+
+## Cell 48 — Plot the model comparison *(Code)*
+
+**What it does:**
+Creates four bar charts comparing RMSE, MAE, R², and MAPE across the three project phases.
+
+**Underlying idea:**
+Visual comparison makes trade-offs easier to see than a table alone.
+
+---
+
+## Cell 49 — Explain the cross-phase comparison figure *(Markdown)*
+
+**What it does:**
+Summarizes the comparison results.
+
+**Underlying idea:**
+The notebook is honest about the trade-off: fuzzy systems can be more transparent even when they are less accurate than black-box models.
+
+---
+
+## Cell 50 — Summary and conclusions overview *(Markdown)*
+
+**What it does:**
+Summarizes what the notebook built: a TSK zero-order fuzzy inference system with fuzzy suitability-based feature selection, percentile-based membership functions, and a data-driven rule base.
+
+**Underlying idea:**
+A good conclusion reminds readers what the final design was and why it matters.
+
+---
+
+## Cell 51 — Print final notebook summary *(Code)*
+
+**What it does:**
+Prints a compact end-of-notebook report describing:
+
+* model type
+* number of features
+* membership-function style
+* number of rules by tier
+* average rule length
+* inference details
+* random seed
+* final test metrics
+
+**Underlying idea:**
+This acts like an executive summary for someone who wants the final answer without rereading the whole notebook.
+
+**Bottom line:**
+The notebook ends by presenting the model as a reproducible, interpretable TSK fuzzy system with 4 selected features, 55 rules, and a final test R² of 0.6800. 
+
+---
+
+# Final takeaway
+
+This notebook is not just “a fuzzy model.” It is a full pipeline that:
+
+* starts from 1 million trip records
+* engineers candidate features
+* uses fuzzy logic to pick interpretable inputs
+* builds percentile-based membership functions
+* learns a multi-tier TSK rule base from data
+* evaluates both predictive performance and interpretability
+* compares the result against neural-network baselines
+
+The clearest story of the notebook is this: **it sacrifices some predictive accuracy in exchange for transparency, traceability, and human-readable rules**. 
+---
+
+<img width="1990" height="553" alt="image" src="https://github.com/user-attachments/assets/523b2680-a955-470e-a0fa-861df6aa374f" />
+
 
