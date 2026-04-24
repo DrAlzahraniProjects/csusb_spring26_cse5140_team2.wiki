@@ -2260,7 +2260,6 @@ Here is your **ready-to-submit wiki page in clean Markdown format**, with **proj
 
 # 🧠 Phase 3 Wiki – Fuzzy Systems (FS)
 
-# FS_Model.ipynb — Cell-by-Cell Explanation
 
 This page explains the attached notebook cell by cell in clear, GitHub-wiki-friendly Markdown. The notebook builds and evaluates a fuzzy-system model for predicting Chicago Divvy bike trip duration. One important note up front: the early narrative cells describe a **Mamdani** fuzzy system, but the later implementation actually uses a **TSK zero-order** fuzzy system with a larger, data-driven rule base. That shift is part of the notebook’s story. 
 
