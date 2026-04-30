@@ -2258,32 +2258,34 @@ This notebook builds a stronger neural network by using an evolutionary algorith
 <tr>
 <td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
 
-1. [Load and Preprocess Data] 
+[Introduction](#phase-3-intro)
+
+1. [Load and Preprocess Data](#phase-3-load-data)
    - Normalize features
    - Select subset
-2. [Feature Suitability Scoring]
+2. [Feature Suitability Scoring](#phase-3-suit-scoring)
    - Interpretability (manual)
    - Non-redundancy (computed)
-3. [Define Fuzzy Variables]
+3. [Define Fuzzy Variables](#phase-3-fuzzy-var)
    - Membership functions
    - Linguistic labels
-4. [Build Rule Base]
+4. [Build Rule Base](#phase-3-rules)
    - IF–THEN rules
-5. [Fuzzy Inference (TSK)]
+5. [Fuzzy Inference (TSK)](#phase-3-inference)
    -  TSK (Takagi-Sugeno-Kang) zero-order inference engine
    - Compute rule firing strengths
    - Apply rule weights
-6. [Defuzzified Prediction / Aggregate Outputs]
+6. [Defuzzified Prediction / Aggregate Outputs](#phase-3-outputs)
    - Weighted average (TSK)
    - Why TSK instead of Mamdani?
      - Mamdani inference suffered from aggregation collapse
-7. [Model Evaluation]
+7. [Model Evaluation](#phase-3-eval)
    - RMSE, MAE, R², MAPE
-8. [Interpretability Analysis]
+8. [Interpretability Analysis](#phase-3-interpret-analysis)
    - Structural metrics
    - Rule activation analysis
    - Feature sensitivity
-9. [Cross-Phase Model Comparison]
+9. [Cross-Phase Model Comparison](#cross-phase-comparison)
    - Phase 1 (NN)
    - Phase 2 (EA)
    - Phase 3 (FS) *this phase
@@ -2300,6 +2302,7 @@ This notebook builds a stronger neural network by using an evolutionary algorith
 
 ---
 
+<a id="phase-3-intro"></a>
 # 🧠 Phase 3 Wiki – Fuzzy Systems (FS)
 
 
@@ -2390,6 +2393,7 @@ except ImportError:
 
 ---
 
+<a id="phase-3-load-data"></a>
 ## Cell 5 — Data-loading and preprocessing overview *(Markdown)*
 
 **What it does:**
@@ -2472,7 +2476,7 @@ X_val, X_test, y_val, y_test = train_test_split(X_temp, y_temp, test_size=0.5, r
 ```
 
 ---
-
+<a id="phase-3-suit-scoring"></a>
 ## Cell 9 — Feature selection with fuzzy suitability scoring *(Markdown)*
 
 **What it does:**
@@ -2592,7 +2596,7 @@ Interprets the bar chart and membership-function plot from the previous cell.
 The notebook pauses after major figures to explain what readers should notice.
 
 ---
-
+<a id="phase-3-fuzzy-var"></a>
 ## Cell 15 — Build train/val/test splits using only selected fuzzy features *(Code)*
 
 **What it does:**
@@ -2668,7 +2672,7 @@ Explains how to read the plots and why continuous, binary, and output variables 
 Not every variable needs the same number of terms or the same shape.
 
 ---
-
+<a id="phase-3-rules"></a>
 ## Cell 20 — Rule-base and inference-architecture overview *(Markdown)*
 
 **What it does:**
@@ -2737,7 +2741,7 @@ Explains how to interpret the colors and numbers in the heatmaps.
 The notebook is trying to show that its rule base is not a black box; humans can inspect it.
 
 ---
-
+<a id="phase-3-inference"></a>
 ## Cell 24 — TSK inference-engine overview *(Markdown)*
 
 **What it does:**
@@ -2781,7 +2785,7 @@ alpha = prod ** (1.0 / n_cond)
 This keeps a 4-condition rule from being automatically weaker just because it has more conditions.
 
 ---
-
+<a id="phase-3-outputs"></a>
 ## Cell 26 — Demo inference for one sample *(Code)*
 
 **What it does:**
@@ -2804,7 +2808,7 @@ Walks readers through the single-sample inference visualization.
 The notebook emphasizes interpretability, not just final accuracy numbers.
 
 ---
-
+<a id="phase-3-eval"></a>
 ## Cell 28 — Validation-evaluation overview *(Markdown)*
 
 **What it does:**
@@ -2941,7 +2945,7 @@ Explains how to interpret the test-set scatter, residuals, and original-scale pr
 The test plots show whether model behavior stays stable on unseen data.
 
 ---
-
+<a id="phase-3-interpret-analysis"></a>
 ## Cell 38 — Interpretability-analysis overview *(Markdown)*
 
 **What it does:**
@@ -3142,7 +3146,7 @@ This acts like an executive summary for someone who wants the final answer witho
 The notebook ends by presenting the model as a reproducible, interpretable TSK fuzzy system with 4 selected features, 55 rules, and a final test R² of 0.6800. 
 
 ---
-
+<a id="cross-phase-comparison"></a>
 # Final takeaway
 
 This notebook is not just “a fuzzy model.” It is a full pipeline that:
