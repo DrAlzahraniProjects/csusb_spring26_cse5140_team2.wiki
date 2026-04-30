@@ -2258,21 +2258,41 @@ This notebook builds a stronger neural network by using an evolutionary algorith
 <tr>
 <td style="vertical-align: top; text-align: left; width: 50%; font-size: 18px;">
 
-START
-1. [Data Preparation]
-2. [Define Linguistic Variables]
-3. [Feature Suitability Scoring]
-4. [Rule Base Construction]
+1. [Load and Preprocess Data] 
+   - Normalize features
+   - Select subset
+2. [Feature Suitability Scoring]
+   - Interpretability (manual)
+   - Non-redundancy (computed)
+3. [Define Fuzzy Variables]
+   - Membership functions
+   - Linguistic labels
+4. [Build Rule Base]
+   - IF–THEN rules
 5. [Fuzzy Inference (TSK)]
-6. [Aggregation & Defuzzifcation]
-7. [Model Evalualtion]
-
-
+   -  TSK (Takagi-Sugeno-Kang) zero-order inference engine
+   - Compute rule firing strengths
+   - Apply rule weights
+6. [Defuzzified Prediction / Aggregate Outputs]
+   - Weighted average (TSK)
+   - Why TSK instead of Mamdani?
+     - Mamdani inference suffered from aggregation collapse
+7. [Model Evaluation]
+   - RMSE, MAE, R², MAPE
+8. [Interpretability Analysis]
+   - Structural metrics
+   - Rule activation analysis
+   - Feature sensitivity
+9. [Cross-Phase Model Comparison]
+   - Phase 1 (NN)
+   - Phase 2 (EA)
+   - Phase 3 (FS) *this phase
 
 </td>
 <td style="text-align: center; width: 50%; font-size: 18px;">
 <p align="center">
-<img width="400" alt="image" src="https://github.com/user-attachments/assets/8fc12d16-e474-41dd-8487-5f48e64972a2" />
+<img height="900" alt="image" src="https://github.com/user-attachments/assets/b12f6ef3-17c7-46c7-8faf-27148896f262" />
+
 </p>
 </td>
 </tr>
